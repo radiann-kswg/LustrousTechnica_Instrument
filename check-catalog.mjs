@@ -25,6 +25,10 @@ const pages = query(`query($endCursor: String) {
   }
 }`, true);
 
+const feedbackForm = 'vrchat-feedback.yml';
+const feedback = 'https://github.com/' + hub + '/issues/new?template=' + feedbackForm;
+assert(existsSync(new URL('.github/ISSUE_TEMPLATE/' + feedbackForm, import.meta.url)), 'Missing VRChat issue form');
+assert(readme.includes('](' + feedback + ')'), 'Missing VRChat feedback link in README');
 const published = new Set();
 for (const page of pages) {
   const project = page.data.user.projectV2;
@@ -64,7 +68,8 @@ for (const match of (readme + guide).matchAll(/\]\(https:\/\/github\.com\/([^)]+
   } else if (kind === 'blob') {
     docs.add(match[1]);
   } else {
-    assert(name === hub && kind === 'issues' && !rest.length, 'Unexpected URL at ' + line);
+    assert((name === hub && kind === 'issues' && !rest.length) || 'https://github.com/' + match[1] === feedback,
+      'Unexpected URL at ' + line);
   }
 }
 
@@ -85,7 +90,7 @@ const journal = ['4000-series', 'decimalist-processor', 'multivalued-logic-packa
 assert(existsSync(new URL('RIGHTS.md', import.meta.url)), 'RIGHTS.md is missing');
 assert(readme.includes('](' + siteUrl + 'ic/)') && existsSync(new URL('docs/ic/index.html', import.meta.url)));
 const navigation = ['ic/', projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl + '/blob/main/RIGHTS.md', hubUrl,
-  authorSite, ...journal];
+  authorSite, ...journal, feedback];
 for (const url of navigation) assert(links.includes(url), 'Missing site link: ' + url);
 const products = links.filter(url => !navigation.includes(url));
 assert.deepEqual(products, [...listed].map(name => 'https://github.com/' + name),

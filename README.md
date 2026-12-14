@@ -19,7 +19,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
 | 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進） |
 | 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
-| VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示) |
+| VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
 ## 製品一覧
 
@@ -65,6 +65,14 @@ Meaning forever as lustrous, our machines' signals continue.
 | --- | --- |
 | [7400 シリーズ IC ショールーム](https://vrchat.com/home/world/wrld_73cbc541-fe4e-4240-a223-2687be5748ae) | 7400 シリーズ IC を触って確かめる 3 階建ての展示 |
 | [MultiValueLogic 多値論理科学館](https://vrchat.com/home/world/wrld_9ec21691-7082-486c-80fb-dd223316a031) | n 値論理を触りながら学ぶ 3 階建ての科学館 |
+
+「8点のひみつ」を含む [3館の紹介と入口](https://www.numbertales-radiann.net/#vrchat-worlds) は作者のサイトにあります。
+
+### 3館の意見箱
+
+[展示の感想・改善案・不具合を送る](https://github.com/radiann-kswg/LustrousTechnica_Instrument/issues/new?template=vrchat-feedback.yml)には、GitHub にログインして館を選び、気づいたことを書いてください。館名が分からない場合や、複数の館に共通するご意見も受け付けています。
+
+**投稿は公開されます。** GitHub のアカウント名・本文・添付画像は誰でも閲覧できます。個人情報やほかの来館者の名札、限定のインスタンス URL は載せないでください。
 
 ## 関連資料
 

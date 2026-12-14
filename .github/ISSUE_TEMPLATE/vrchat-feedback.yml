@@ -1,0 +1,43 @@
+name: VRChat 3館の意見箱
+description: 展示の感想、改善のアイデア、操作や表示の不具合をお寄せください。
+title: "[VRChat] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご来館ありがとうございます。短い感想も歓迎します。タイトルには「階段から案内板が見えにくい」など、気づいたことを一言で書いてください。
+
+        **ここは公開の意見箱です。** GitHub のアカウント名、投稿内容、添付画像は誰でも閲覧できます。
+        個人情報、VRChat のユーザー名・名札、インスタンスの URL、非公開の資料は載せないでください。画像は必要な部分だけに切り取ってください。
+  - type: dropdown
+    id: museum
+    attributes:
+      label: どの展示館ですか？
+      options:
+        - 7400 シリーズ IC ショールーム
+        - MultiValueLogic 多値論理科学館
+        - 8点のひみつ
+        - 複数の館・3館共通
+        - 館名が分からない
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 場所や目印
+      description: 階や展示名が分からなければ、見えていたものだけでも構いません。
+      placeholder: 例）入口から左に進み、階段を上がったところ
+  - type: textarea
+    id: feedback
+    attributes:
+      label: 気づいたこと
+      description: 面白かったところや改善案を教えてください。不具合の場合は、何をしたらどうなったか、どうなるとよいかも分かる範囲でお願いします。
+      placeholder: 例）分かれ道で、どちらに進むと元の部屋へ戻れるのか迷いました。床に矢印があると助かります。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 見たときの状況
+      description: 操作や見え方に関する場合は、遊び方や視点、訪問日などが分かると再現に役立ちます。
+      placeholder: 例）PC の VR モードで、座って右側から見たとき
