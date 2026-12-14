@@ -23,16 +23,16 @@ async function get(url, text=false) {
   if (!response.ok) throw Error('HTTP '+response.status+' '+url);
   return text ? response.text() : response.json();
 }
-async function series(n) {
+async function series(n, apiRead) {
   const collection = n+'SeriesCollection';
   const structures = n===7400?'7400SeriesStructures':'4000SeriesStructure';
   const api = 'https://api.github.com/repos/radiann-kswg/';
   const source = api+collection;
-  const commit = await get(source+'/commits/main');
+  const commit = await apiRead(source+'/commits/main');
   const rev = commit.sha;
   async function tree(repo,sha,recursive=false) {
     assert(/^[a-f0-9]{40}$/.test(sha));
-    const result = await get(api+repo+'/git/trees/'+sha+(recursive?'?recursive=1':''));
+    const result = await apiRead(api+repo+'/git/trees/'+sha+(recursive?'?recursive=1':''));
     assert(result.truncated===false && result.tree.length>0,'Incomplete public tree');
     return new Map(result.tree.map(x=>[x.path,x]));
   }
@@ -58,8 +58,8 @@ async function series(n) {
   assert(rows.some(x=>x.structure),'Check structure paths');
   return {info,rows,license};
 }
-export async function catalog() {
-  const sets = await Promise.all([series(7400),series(4000)]);
+export async function catalog(apiRead=get) {
+  const sets = await Promise.all([series(7400,apiRead),series(4000,apiRead)]);
   const rows = sets.flatMap(x=>x.rows);
   assert.equal(new Set(rows.map(x=>x.p)).size,rows.length,'Duplicate part number');
   assert.equal(sets[0].license.trim(),sets[1].license.trim(),'Review licenses');

@@ -1,4 +1,5 @@
 // Local operator tool. No arguments = read only. Never run in public CI.
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,8 @@ import { readFileSync } from 'node:fs';
 const projectId = 'PVT_kwHOBDTrAc4BvwSI';
 const start = Date.parse('2026-12-14T06:20:00Z');
 const owner = 'radiann-kswg';
-const flags = new Set(process.argv.slice(2));
+const main = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const flags = new Set(main ? process.argv.slice(2) : []);
 for (const f of flags) assert(['--apply', '--daily', '--test'].includes(f), 'Unknown option');
 const apply = flags.has('--apply');
 const daily = flags.has('--daily');
@@ -64,12 +66,14 @@ function targets() {
 function items() {
   return collect(c => project(`items(first:100,after:${quote(c)}){
     ${page} nodes{id type isArchived
+      part:fieldValueByName(name:"PartNumber"){...on ProjectV2ItemFieldTextValue{text}}
+      rarity:fieldValueByName(name:"Rarity"){...on ProjectV2ItemFieldSingleSelectValue{name}}
       status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
       series:fieldValueByName(name:"系列"){...on ProjectV2ItemFieldSingleSelectValue{name}}
       priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
       iteration:fieldValueByName(name:"Iteration"){...on ProjectV2ItemFieldIterationValue{title}}
       focus:fieldValueByName(name:"Focus"){...on ProjectV2ItemFieldSingleSelectValue{name}}
-      content{...on Issue{id} ...on PullRequest{id} ...on DraftIssue{title body}}
+      content{...on Issue{id} ...on PullRequest{id} ...on DraftIssue{id title body}}
     }
   }`).items);
 }
@@ -111,7 +115,7 @@ function compare(entries, board) {
     index.delete(source.id);
     if (!item && eligible(source)) pending.push({source});
     else if (item?.isArchived && !source.closed) pending.push({source, restore:item.id});
-    else if (item && (item.series || (!item.isArchived &&
+    else if (item && (item.part || item.series || (!item.isArchived &&
       (!item.status || source.closed !== (item.status.name === 'Done'))))) conflicts.push(source);
   }
   assert(!index.size, 'Items from unexpected repositories');
@@ -135,6 +139,7 @@ function attach({source,restore}) {
   assert(result[action]?.item?.id, 'Mutation not confirmed');
 }
 
+export { projectId, project, query, items, catalog };
 function catalog(drafts) {
   const text = readFileSync(new URL('README.md', import.meta.url), 'utf8');
   const groups = text.split(/^## 製品一覧\r?$/m)[1].split(/^## /m)[0].split(/^### /m).slice(1);
@@ -148,6 +153,8 @@ function catalog(drafts) {
   const seen = new Set();
   let invalid = 0;
   for (const d of drafts) {
+    if(d.part && !d.series && d.content?.body?.includes('<!-- lti-ic:'+(d.part.text.startsWith('74x')?'7400':'4000')+':'+d.part.text+':')) continue;
+    if(d.part || d.rarity){ invalid++; continue; }
     const name = d.content?.title, product = expected.get(name);
     if (!product || seen.has(name) || d.series?.name !== product.series ||
         !d.content.body?.includes(product.url) || d.isArchived || d.focus || d.status || d.priority || d.iteration) invalid++;
@@ -193,8 +200,8 @@ function run() {
   if (result.pending.length || result.conflicts.length) process.exitCode = 2;
 }
 
-if (flags.has('--test')) test();
-else try { run(); } catch (e) {
+if (main && flags.has('--test')) test();
+else if (main) try { run(); } catch (e) {
   // gh errors can include private URLs and request details.
   console.error(e.code === 'ERR_ASSERTION' ? e.message.split('\n')[0] : 'GitHub access or operation failed. Recheck locally.');
   process.exitCode = 1;
