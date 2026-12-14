@@ -38,6 +38,10 @@ assert(readme.includes('](' + projectUrl + ')'), 'Project link missing');
 
 const guide = readFileSync(new URL('GUIDE.md', import.meta.url), 'utf8');
 assert(readme.includes('](GUIDE.md)'), 'Reading guide link missing');
+// Only catalog sections define entries. Shortcuts still need public destinations.
+const catalogSections = [...readme.matchAll(/^## (製品一覧|関連資料)\r?\n[\s\S]*?(?=^## |(?![\s\S]))/gm)];
+assert.deepEqual(catalogSections.map(section => section[1]), ['製品一覧', '関連資料'],
+  'Missing or duplicate catalog heading');
 const listed = new Set();
 const docs = new Set();
 for (const match of (readme + guide).matchAll(/\]\(https:\/\/github\.com\/([^)]+)\)/g)) {
@@ -53,6 +57,8 @@ for (const match of (readme + guide).matchAll(/\]\(https:\/\/github\.com\/([^)]+
   assert(published.has(name), 'Unlisted or non-public repository at ' + line);
   if (!kind) {
     assert(match.index < readme.length, 'Use a document link in GUIDE.md at ' + line);
+    if (!catalogSections.some(section => match.index >= section.index &&
+      match.index < section.index + section[0].length)) continue;
     assert(!listed.has(name), 'Duplicate catalog entry: ' + name);
     listed.add(name);
   } else if (kind === 'blob') {
