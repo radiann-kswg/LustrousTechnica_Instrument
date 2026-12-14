@@ -21,4 +21,8 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 ## 複数のリポジトリに関わる作業
 
-個別の修正は対象リポジトリの Issue や PR で扱います。複数の修正をまとめて追う場合は、このリポジトリに目的と完了条件を記した Issue を作り、各リポジトリの公開 Issue へリンクします。横断して追いたい Issue や PR を Projects のボードに追加します。リポジトリの連携と、ボードで追う作業の登録は別々に行います。
+個別の修正は対象リポジトリの Issue や PR で扱います。公開できる横断案件は、このリポジトリに目的と完了条件を記した Issue を作り、各リポジトリの公開 Issue へリンクします。非公開の案件は閲覧を許可された範囲で管理します。
+
+連携先の元の Issue と PR は [全件](https://github.com/users/radiann-kswg/projects/1/views/8) で扱います。非公開の項目には元の閲覧権限が必要です。[主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) は公開案件に Focus の Featured を指定して選びます。Issue を Done に移すと元の Issue も閉じます。
+
+製品一覧には系列を指定した案内用の下書きを 1 製品につき 1 枚置きます。製品カードの追加・更新は画面担当に引き継ぎます。通常の案件には系列を設定しません。詳しくは [GitHub Projects 運用要件](PROJECT-REQUIREMENTS.md) と [用語集](GLOSSARY.md) を参照してください。
