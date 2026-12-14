@@ -1,0 +1,201 @@
+// Local operator tool. No arguments = read only. Never run in public CI.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+const projectId = 'PVT_kwHOBDTrAc4BvwSI';
+const start = Date.parse('2026-12-14T06:20:00Z');
+const owner = 'radiann-kswg';
+const flags = new Set(process.argv.slice(2));
+for (const f of flags) assert(['--apply', '--daily', '--test'].includes(f), 'Unknown option');
+const apply = flags.has('--apply');
+const daily = flags.has('--daily');
+
+function query(source) {
+  const result = JSON.parse(execFileSync('gh', ['api', 'graphql', '--input', '-'], {
+    input: JSON.stringify({query: source}), encoding: 'utf8',
+    stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 16 * 1024 * 1024
+  }));
+  assert(!result.errors && result.data, 'Incomplete GitHub response');
+  return result.data;
+}
+
+const quote = JSON.stringify;
+const page = 'pageInfo { hasNextPage endCursor } totalCount';
+function collect(fetch) {
+  const rows = [];
+  let cursor = null, total;
+  do {
+    const batch = fetch(cursor);
+    total ??= batch.totalCount;
+    assert(batch.totalCount === total && batch.nodes.every(Boolean), 'Partial listing');
+    rows.push(...batch.nodes);
+    cursor = batch.pageInfo.hasNextPage ? batch.pageInfo.endCursor : null;
+    assert(!batch.pageInfo.hasNextPage || cursor, 'Missing cursor');
+  } while (cursor);
+  assert.equal(rows.length, total, 'Incomplete listing');
+  return rows;
+}
+
+function project(fields) {
+  const p = query(`query{user(login:"${owner}"){projectV2(number:1){id public closed ${fields}}}}`).user.projectV2;
+  assert(p.id === projectId && p.public && !p.closed, 'Project changed');
+  return p;
+}
+
+function targets() {
+  const repos = collect(c => project(`repositories(first:100,after:${quote(c)}){
+    ${page} nodes{id nameWithOwner visibility isArchived}
+  }`).repositories);
+  const readme = readFileSync(new URL('README.md', import.meta.url), 'utf8');
+  const allowed = new Set(['radiann-kswg/LustrousTechnica_Instrument',
+    ...Array.from(readme.matchAll(/\]\(https:\/\/github\.com\/(radiann-kswg\/[\w.-]+)\)/g), m => m[1])]);
+  // Fail closed if permissions hide a linked repository or the inventory changes.
+  assert(repos.filter(r => r.visibility === 'PRIVATE').length === 3, 'Check private coverage');
+  assert(repos.filter(r => r.visibility === 'PUBLIC').length === allowed.size, 'Check public coverage');
+  for (const r of repos) {
+    assert(!r.isArchived && r.nameWithOwner.startsWith(owner + '/') &&
+      (r.visibility === 'PUBLIC' ? allowed.has(r.nameWithOwner) :
+        r.visibility === 'PRIVATE' && !allowed.has(r.nameWithOwner)), 'Check linked repositories');
+  }
+  return repos;
+}
+
+function items() {
+  return collect(c => project(`items(first:100,after:${quote(c)}){
+    ${page} nodes{id type isArchived
+      status:fieldValueByName(name:"Status"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+      series:fieldValueByName(name:"系列"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+      priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+      iteration:fieldValueByName(name:"Iteration"){...on ProjectV2ItemFieldIterationValue{title}}
+      focus:fieldValueByName(name:"Focus"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+      content{...on Issue{id} ...on PullRequest{id} ...on DraftIssue{title body}}
+    }
+  }`).items);
+}
+
+const sourceFields = `id number createdAt closedAt closed
+  timelineItems(itemTypes:[REOPENED_EVENT],last:1){nodes{...on ReopenedEvent{createdAt}}}`;
+function sources(repos) {
+  const rows = [];
+  const connection = (kind,c) => `${kind}(first:100,after:${quote(c)}){${page} nodes{${sourceFields}}}`;
+  const first = query('query{' + repos.map((repo,i) =>
+    `r${i}:node(id:${quote(repo.id)}){...on Repository{visibility ${connection('issues',null)} ${connection('pullRequests',null)}}}`).join('\n') + '}');
+  for (const [i,repo] of repos.entries()) {
+    assert(first['r'+i].visibility === repo.visibility, 'Visibility changed');
+    for (const kind of ['issues','pullRequests']) {
+      const nodes = collect(c => !c ? first['r'+i][kind] :
+        query(`query{node(id:${quote(repo.id)}){...on Repository{${connection(kind,c)}}}}`).node[kind]);
+      for (const entry of nodes) rows.push({...entry, repo, kind});
+    }
+  }
+  assert.equal(new Set(rows.map(x=>x.id)).size, rows.length, 'Duplicate source ID');
+  return rows;
+}
+
+function eligible(x) {
+  return !x.closed || Date.parse(x.createdAt) >= start || Date.parse(x.closedAt) >= start ||
+    x.timelineItems.nodes.some(event => Date.parse(event.createdAt) >= start);
+}
+
+function compare(entries, board) {
+  const index = new Map(), pending = [], conflicts = [];
+  const drafts = board.filter(item => item.type === 'DRAFT_ISSUE');
+  for (const item of board) {
+    if (item.type === 'DRAFT_ISSUE') continue;
+    assert(item.content?.id && !index.has(item.content.id), 'Unreadable or duplicate project item');
+    index.set(item.content.id, item);
+  }
+  for (const source of entries) {
+    const item = index.get(source.id);
+    index.delete(source.id);
+    if (!item && eligible(source)) pending.push({source});
+    else if (item?.isArchived && !source.closed) pending.push({source, restore:item.id});
+    else if (item && (item.series || (!item.isArchived &&
+      (!item.status || source.closed !== (item.status.name === 'Done'))))) conflicts.push(source);
+  }
+  assert(!index.size, 'Items from unexpected repositories');
+  return {pending, conflicts, drafts};
+}
+
+// Only attach the original issue/PR or restore its project item. Never set Done.
+function attach({source,restore}) {
+  const repo = source.repo;
+  const current = query(`query{node(id:${quote(source.id)}){
+    ...on Issue{closed repository{id visibility}} ...on PullRequest{closed repository{id visibility}}
+  }}`).node;
+  assert(current.repository.id === repo.id && current.repository.visibility === repo.visibility &&
+    current.closed === source.closed, 'Source changed during reconciliation');
+  const existing = items().find(x=>x.content?.id === source.id);
+  if (existing && !existing.isArchived) return;
+  assert((existing?.id || undefined) === restore, 'Archive state changed');
+  const action = restore ? 'unarchiveProjectV2Item' : 'addProjectV2ItemById';
+  const key = restore ? 'itemId' : 'contentId';
+  const result = query(`mutation{${action}(input:{projectId:${quote(projectId)},${key}:${quote(restore || source.id)}}){item{id}}}`);
+  assert(result[action]?.item?.id, 'Mutation not confirmed');
+}
+
+function catalog(drafts) {
+  const text = readFileSync(new URL('README.md', import.meta.url), 'utf8');
+  const groups = text.split(/^## 製品一覧\r?$/m)[1].split(/^## /m)[0].split(/^### /m).slice(1);
+  const expected = new Map();
+  for (const group of groups) {
+    const series = group.split(' — ')[0];
+    for (const m of group.matchAll(/^\| \[([\w.-]+)\]\((https:\/\/github.com\/radiann-kswg\/[\w.-]+)\)/gm))
+      expected.set(m[1], {series, url:m[2]});
+  }
+  assert.equal(expected.size, 14, 'Review product baseline');
+  const seen = new Set();
+  let invalid = 0;
+  for (const d of drafts) {
+    const name = d.content?.title, product = expected.get(name);
+    if (!product || seen.has(name) || d.series?.name !== product.series ||
+        !d.content.body?.includes(product.url) || d.isArchived || d.focus || d.status || d.priority || d.iteration) invalid++;
+    else seen.add(name);
+  }
+  console.log('Catalog: %d/%d valid, %d to review',seen.size,expected.size,invalid);
+  return !invalid && seen.size === expected.size;
+}
+
+function test() {
+  const past = '2026-12-01T00:00:00Z', now = new Date(start).toISOString();
+  const old = {id:'old',closed:true,createdAt:past,closedAt:past,timelineItems:{nodes:[]}};
+  const open = {...old,id:'open',closed:false,closedAt:null};
+  const short = {...old,id:'short',createdAt:now,closedAt:now};
+  const reopened = {...old,id:'again',timelineItems:{nodes:[{createdAt:now}]}};
+  const card = {id:'card',type:'PULL_REQUEST',content:{id:'open'},status:{name:'Ready'}};
+  const draft = {type:'DRAFT_ISSUE',content:{title:'product'}};
+  assert.deepEqual(compare([old,open,short,reopened],[card,draft]).pending.map(p=>p.source.id),['short','again']);
+  assert.equal(compare([open],[{...card,isArchived:true}]).pending[0].restore,'card');
+  assert.equal(compare([open],[{...card,status:{name:'Done'}}]).conflicts.length,1);
+  assert.throws(()=>compare([open],[card,card]));
+  assert.throws(()=>compare([],[{type:'REDACTED'}]));
+  assert.equal(collect(c=>({nodes:[c?'b':'a'],totalCount:2,pageInfo:{hasNextPage:!c,endCursor:'next'}})).length,2);
+  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, duplicate, redaction, pagination');
+}
+
+function run() {
+  const repos = targets(), entries = sources(repos);
+  let result = compare(entries,items());
+  const count = result.pending.length;
+  console.log('%d repositories, %d eligible, %d missing/restorable, %d conflicts, %d drafts',
+    repos.length,entries.filter(eligible).length,count,result.conflicts.length,result.drafts.length);
+  for (const {source:s} of result.pending) {
+    if (s.repo.visibility === 'PUBLIC') console.log('Missing: %s#%d',s.repo.nameWithOwner,s.number);
+    else console.log('Private item pending: inspect locally with authorized access');
+  }
+  if (apply && count) {
+    for (const change of result.pending) attach(change);
+    result = compare(entries,items());
+    console.log('After write: %d pending, %d conflicts',result.pending.length,result.conflicts.length);
+  }
+  if (daily && !catalog(result.drafts)) process.exitCode = 3;
+  if (result.pending.length || result.conflicts.length) process.exitCode = 2;
+}
+
+if (flags.has('--test')) test();
+else try { run(); } catch (e) {
+  // gh errors can include private URLs and request details.
+  console.error(e.code === 'ERR_ASSERTION' ? e.message.split('\n')[0] : 'GitHub access or operation failed. Recheck locally.');
+  process.exitCode = 1;
+}
