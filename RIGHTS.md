@@ -12,6 +12,7 @@
 | Project の説明、製品カード、Issue・PR の本文、コメント、添付資料 | 投稿者、転載元と個別の利用条件を確認してください。カードへの掲載やリポジトリの連携によって、他の製品の条件は適用されません。 |
 | 製品のコード、技術文書、回路図、基板設計 | 下表の各製品の LICENSE と README、対象ファイルの注記を確認してください。 |
 | 数字の資料・引用・翻訳 | [CheatSheet-of_Numbers の LICENSE](https://github.com/radiann-kswg/CheatSheet-of_Numbers/blob/main/LICENSE) と各項目の出典を確認してください。 |
+| HTTP ステータスコードの資料・引用 | [CheatSheet-of_HttpResponceDataCode の LICENSE](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode/blob/main/LICENSE) と各ページの出典を確認してください。 |
 | VRChat の展示、Unity プロジェクト、モデル、テクスチャ、音源、フォント | 各制作元・配布元の条件、利用するサービスの規約、個別の契約を確認してください。 |
 
 本体の公開や GitHub の閲覧・フォーク機能だけから、外部での転載、改変、再配布の包括的な許諾を推定しないでください。[GitHub のライセンス案内](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)も参照できます。
@@ -43,6 +44,7 @@
 
 - **創作物と名称**　キャラクターの利用や二次創作には[百花繚乱研究所ガイドライン](https://github.com/radiann-kswg/100BeautiesLab_CreationsDB/blob/develop/guideline.md)を参照してください。会話用プロンプトの許諾を、キャラクターの画像、名称、ロゴ、公式の推薦を示唆する利用へ一律に広げることはできません。
 - **関連資料**　CheatSheet-of_Numbers は [CC BY-SA 4.0（表示・継承）](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) を表示しています。共有時のクレジット、ライセンスへのリンク、変更の明示、翻案物を共有する場合の継承条件を確認してください。[資料の出典別の説明](https://github.com/radiann-kswg/CheatSheet-of_Numbers#ライセンス)には、Wikidata、OEIS、古典資料などの扱いがあります。
+- **関連資料（HTTP ステータスコード）**　CheatSheet-of_HttpResponceDataCode は [MIT License](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode/blob/main/LICENSE) を表示しています。RFC や MDN などの本文は転載せず、要約と参照リンクを中心にする方針が README に書かれています。引用や出典は各ページで確認してください。
 - **回路と基板**　[7400SeriesCollection の設計データ](https://github.com/radiann-kswg/7400SeriesCollection#ライセンス)には MIT の適用範囲が明記されています。[7400SeriesStructures の注記](https://github.com/radiann-kswg/7400SeriesStructures#ライセンス)と [KiCad 標準ライブラリの例外規定](https://www.kicad.org/libraries/license/)では設計物・生成ファイルとライブラリ素材の扱いを確認できます。メーカーのデータシート、写真、図表、商標については各提供元の条件を参照してください。
 - **外部の依存物**　サブモジュール、フォント、外部ライブラリ、配布素材にはそれぞれの利用条件があります。実際に使用する版の LICENSE、NOTICE、配布ページを確認してください。
 - **展示・非公開の制作物**　ワールドへのリンクや入場、制作リポジトリへのアクセスは、素材の抽出や再配布に対する包括的な許諾を与えません。権限のある人は各制作リポジトリの個別表示と素材の入手時の条件を確認してください。SDK には [VRChat SDK License](https://hello.vrchat.com/legal/sdk) があります。内部資料や非公開 URL はここには掲載しません。

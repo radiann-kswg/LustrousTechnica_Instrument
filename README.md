@@ -70,6 +70,8 @@ Meaning forever as lustrous, our machines' signals continue.
 
 [CheatSheet-of_Numbers](https://github.com/radiann-kswg/CheatSheet-of_Numbers) では、数の数学的な性質と、科学・文化にまつわる出典を数字ごとに調べられます。
 
+[CheatSheet-of_HttpResponceDataCode](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode) では、HTTP ステータスコードの意味・よくある原因・レスポンス例を、コードごとに調べられます。
+
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
 ## 製品どうしのつながり
@@ -110,4 +112,4 @@ flowchart LR
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 14 製品のライセンス原文、会話用プロンプトの別条件、数字の関連資料、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 14 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
