@@ -7,6 +7,8 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
+![ラストラステクニカ・インストゥルメントの製品は 4 系列 14 件。7400 シリーズ 3、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7](docs/design/images/maker_overview.png)
+
 [製品サイト](https://radiann-kswg.github.io/LustrousTechnica_Instrument/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
 ## どこから見るか
