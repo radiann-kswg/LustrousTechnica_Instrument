@@ -1,0 +1,44 @@
+# 製品をつないで読む
+
+[製品一覧に戻る](README.md) · [自作 CPU](#自作-cpu) · [ロジック IC](#ロジック-ic) · [多値論理](#多値論理) · [位取りと算術](#位取りと算術)
+
+## 自作 CPU
+
+| 機種 | 計算を試す | 設計を読む |
+| --- | --- | --- |
+| **7400sCCP8** · 8 ビット CPU | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md) のエミュレータで `13 × 11` を計算し、ニキシー管用の表示出力 `00000143` を見る。 | [命令セット](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/docs/ARCHITECTURE.md) · [乗算器カード](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/mul/DESIGN.md) |
+| **X5Y2DP** · 十進 2 桁 CPU | [7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md) のシミュレータで `08 + 07` を計算し、`OUT` で `15` を表示する。 | [4 つの命令と表示](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/docs/ARCHITECTURE.md) · [回路の検証手順](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/hw/README.md) |
+
+機種ごとのリンクから README の「まず試す」を開くと、実行手順があります。上の表示例はソフトウェア上の結果です。実機での動作は未確認です。
+
+**十進 1 桁のしくみ**　[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/README.md) は X5Y2DP が使う 2×5 符号と一桁回路を扱います。たとえば 8 は「5 以上」と「5 で割った余り 3」の組です。[符号と桁上げ](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)から[電気設計](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ELECTRICAL.md)へ進めます。
+
+## ロジック IC
+
+| 系列 | 型番・使い方・資料の出典 | ゲートとトランジスタの構造 |
+| --- | --- | --- |
+| 7400 シリーズ | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/index.md) · [展示基板](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/pcb-demo/index.md) | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md) · [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
+| CMOS 4000 シリーズ | [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/index.md) | [4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) · [4000B](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000b/README.md) · [4000UB](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000ub/README.md) |
+
+- **4 ビットの演算器を 8 ビットに広げるには？**　[74x181 の使い方](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/10_arithmetic/74x181/74x181.md) → [内部の論理](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/parts/74x181.md) → [7400sCCP8 で 2 個を組み合わせる回路](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/alu8/DESIGN.md)
+- **NAND ゲートの中はどうなっている？**　[4011 の使い方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4011/4011.md) → [4011 の内部構造](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/parts/4011.md)
+
+## 多値論理
+
+真理値の数を選び、同じ入力に対して否定・連言・選言・含意がどう変わるかを演算表で比較できます。各パッケージは JavaScript、Unity C#、.NET C# で使えます。
+
+| 真理値 | パッケージ | 演算表 | 位取りの応用例 |
+| --- | --- | --- | --- |
+| 3 値 | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md) | [true・null・false](https://github.com/radiann-kswg/trit-logic/blob/main/docs/OPERATIONS.md) | [3 進](https://github.com/radiann-kswg/trit-logic/blob/main/cheatsheat/README.md) |
+| 4 値 | [quadit-logic](https://github.com/radiann-kswg/quadit-logic/blob/main/README.md) | [四元素](https://github.com/radiann-kswg/quadit-logic/blob/main/docs/OPERATIONS.md) | [4 進](https://github.com/radiann-kswg/quadit-logic/blob/main/cheatsheat/README.md) |
+| 5 値 | [quint-logic](https://github.com/radiann-kswg/quint-logic/blob/main/README.md) | [五行](https://github.com/radiann-kswg/quint-logic/blob/main/docs/OPERATIONS.md) | [5 進](https://github.com/radiann-kswg/quint-logic/blob/main/cheatsheat/README.md) |
+| 6 値 | [sext-logic](https://github.com/radiann-kswg/sext-logic/blob/main/README.md) | [光の六色](https://github.com/radiann-kswg/sext-logic/blob/main/docs/OPERATIONS.md) | [6 進](https://github.com/radiann-kswg/sext-logic/blob/main/cheatsheat/README.md) |
+| 7 値 | [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md) | [七つの美徳](https://github.com/radiann-kswg/sept-logic/blob/main/docs/OPERATIONS.md) | [7 進](https://github.com/radiann-kswg/sept-logic/blob/main/cheatsheat/README.md) |
+
+四元素や五行などは値の解釈の一例です。右端の `cheatsheat/` は、桁を使った計算を試す独立したサンプル集で、本体の公開 API には含まれません。
+
+## 位取りと算術
+
+- **ビット演算をほかの基数に移す**　[bit-logic-cheatsheat](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/README.md) で[二進の応用例](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/index.md)を選び、[2〜7 進の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md)で成立条件を調べられます。
+- **桁数を決めて計算する**　[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md) は平衡 3・5・7 進と、2 本の信号で表す 4・6 進を扱います。[固定幅の演算表](https://github.com/radiann-kswg/balanced-radix/blob/main/docs/OPERATIONS.md)で桁上げやあふれを確認できます。三値論理の `null` と平衡三進の数字 `0` は別の概念です。
+- **数そのものを調べる**　[数字別索引](https://github.com/radiann-kswg/CheatSheet-of_Numbers/blob/main/index.md)から、数学的な性質や科学・文化にまつわる出典をたどれます。
