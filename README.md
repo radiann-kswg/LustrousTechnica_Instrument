@@ -13,10 +13,11 @@ Meaning forever as lustrous, our machines' signals continue.
 
 | やりたいこと | 入口 |
 | --- | --- |
-| ロジック IC を型番から調べる | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection)（74 系）・[4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection)（CMOS 4000 系） |
-| ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure) |
-| 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor)（十進） |
-| 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix)（算術） |
+| ロジック IC を型番から調べる | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/README.md)（74 系）・[4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/README.md)（CMOS 4000 系） |
+| ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
+| 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進） |
+| 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
+| VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示) |
 
 ## 製品一覧
 
@@ -53,6 +54,15 @@ Meaning forever as lustrous, our machines' signals continue.
 | [sext-logic](https://github.com/radiann-kswg/sext-logic) | 6 | 六値論理 |
 | [sept-logic](https://github.com/radiann-kswg/sept-logic) | 7 | 七値論理 |
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
+
+## VRChat の展示
+
+リンクから入れる限定公開のワールドです。
+
+| ワールド | 内容 |
+| --- | --- |
+| [7400 シリーズ IC ショールーム](https://vrchat.com/home/world/wrld_73cbc541-fe4e-4240-a223-2687be5748ae) | 7400 シリーズ IC を触って確かめる 3 階建ての展示 |
+| [MultiValueLogic 多値論理科学館](https://vrchat.com/home/world/wrld_9ec21691-7082-486c-80fb-dd223316a031) | n 値論理を触りながら学ぶ 3 階建ての科学館 |
 
 ## 関連資料
 
