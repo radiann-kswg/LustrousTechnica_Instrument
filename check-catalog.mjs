@@ -1,6 +1,6 @@
 // Run with Node.js and an authenticated GitHub CLI. All queries are read-only.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const hub = 'radiann-kswg/LustrousTechnica_Instrument';
@@ -81,7 +81,10 @@ const links = [...site.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m => 
 const authorSite = 'https://www.numbertales-radiann.net/';
 const journal = ['4000-series', 'decimalist-processor', 'multivalued-logic-packages', 'vrchat-worlds']
   .map(id => authorSite + '#' + id);
-const navigation = [projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl, authorSite, ...journal];
+// Rights guidance must stay reachable from the site, since the README is not published there.
+assert(existsSync(new URL('RIGHTS.md', import.meta.url)), 'RIGHTS.md is missing');
+const navigation = [projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl + '/blob/main/RIGHTS.md', hubUrl,
+  authorSite, ...journal];
 for (const url of navigation) assert(links.includes(url), 'Missing site link: ' + url);
 const products = links.filter(url => !navigation.includes(url));
 assert.deepEqual(products, [...listed].map(name => 'https://github.com/' + name),
