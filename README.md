@@ -5,7 +5,9 @@ Meaning forever as lustrous, our machines' signals continue.
 
 機械演算・自作CPUにまつわる開発を「ラストラステクニカ・インストゥルメント」という架空のメーカとして個人で開発しています。
 
-**このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここには一覧と、製品どうしのつながりだけを置きます。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
+**このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
+
+[製品サイト](https://radiann-kswg.github.io/LustrousTechnica_Instrument/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
 ## どこから見るか
 
@@ -52,6 +54,10 @@ Meaning forever as lustrous, our machines' signals continue.
 | [sept-logic](https://github.com/radiann-kswg/sept-logic) | 7 | 七値論理 |
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
 
+## 関連資料
+
+[CheatSheet-of_Numbers](https://github.com/radiann-kswg/CheatSheet-of_Numbers) では、数の数学的な性質と、科学・文化にまつわる出典を数字ごとに調べられます。
+
 ## 製品どうしのつながり
 
 ```mermaid
@@ -86,7 +92,7 @@ flowchart LR
 - 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructures をサブモジュールに持ちます。Collection も Structures を同梱します。
 - 4000 シリーズは、同じ番号を引き継いだ 74 系品との対応で 7400 シリーズにつながります。
 - BiQuinaryDecimalistStructure は quint-logic と balanced-radix をサブモジュールに持ち、X5Y2DP（7400SeriesDecimalistProcessor）の上流になります。
-- 7400sCCP8 と X5Y2DP は別の設計思想で、接点だけを共有します。
+- 7400sCCP8 と X5Y2DP は独立した CPU 設計です。どちらも部品資料として 7400SeriesCollection を参照します。
 
 ## ライセンス
 
