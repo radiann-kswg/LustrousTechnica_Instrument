@@ -73,7 +73,7 @@ assert.deepEqual(listed, published, 'README repository links differ from the pub
 
 // The site mirrors the README catalog, followed by a link back to the hub.
 const site = readFileSync(new URL('docs/index.html', import.meta.url), 'utf8');
-const siteUrl = 'https://radiann-kswg.github.io/LustrousTechnica_Instrument/';
+const siteUrl = 'https://lustrous-tech.radiann6631.net/';
 assert(readme.includes('](' + siteUrl + ')'), 'Product site link missing');
 const hubUrl = 'https://github.com/' + hub;
 const links = [...site.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m => m[1]);
@@ -83,7 +83,8 @@ const journal = ['4000-series', 'decimalist-processor', 'multivalued-logic-packa
   .map(id => authorSite + '#' + id);
 // Rights guidance must stay reachable from the site, since the README is not published there.
 assert(existsSync(new URL('RIGHTS.md', import.meta.url)), 'RIGHTS.md is missing');
-const navigation = [projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl + '/blob/main/RIGHTS.md', hubUrl,
+assert(readme.includes('](' + siteUrl + 'ic/)') && existsSync(new URL('docs/ic/index.html', import.meta.url)));
+const navigation = ['ic/', projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl + '/blob/main/RIGHTS.md', hubUrl,
   authorSite, ...journal];
 for (const url of navigation) assert(links.includes(url), 'Missing site link: ' + url);
 const products = links.filter(url => !navigation.includes(url));

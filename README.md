@@ -9,7 +9,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 ![ラストラステクニカ・インストゥルメントの製品は 4 系列 14 件。7400 シリーズ 3、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7](docs/design/images/maker_overview.png)
 
-[製品サイト](https://radiann-kswg.github.io/LustrousTechnica_Instrument/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
+[製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
 ## どこから見るか
 

@@ -9,6 +9,10 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/pages.yml"
+      - "ic-catalog.mjs"
+      - "check-ic.mjs"
+  schedule:
+    - cron: "35 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,12 +27,19 @@ concurrency:
 jobs:
   # アップロード直後に deploy-pages が一覧を取りに行くと失敗することがあるため、ジョブを分ける。
   build:
+    outputs:
+      changed: ${{ steps.catalog.outputs.changed }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Generate IC catalog from public masters
+        id: catalog
+        run: |
+          node ic-catalog.mjs
+          node check-ic.mjs
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
@@ -38,6 +49,7 @@ jobs:
 
   deploy:
     needs: build
+    if: needs.build.outputs.changed != 'false'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
