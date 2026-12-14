@@ -49,6 +49,8 @@ Meaning forever as lustrous, our machines' signals continue.
 
 [CheatSheet-of_Numbers](https://github.com/radiann-kswg/CheatSheet-of_Numbers) では、数の数学的な性質と、科学・文化にまつわる出典を数字ごとに調べられます。
 
+作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
+
 ## 製品どうしのつながり
 
 - 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructures をサブモジュールに持ちます。Collection も Structures を同梱します。

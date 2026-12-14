@@ -71,7 +71,11 @@ const siteUrl = 'https://radiann-kswg.github.io/LustrousTechnica_Instrument/';
 assert(readme.includes('](' + siteUrl + ')'), 'Product site link missing');
 const hubUrl = 'https://github.com/' + hub;
 const links = [...site.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].map(m => m[1]);
-const navigation = [projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl];
+// Links to the author's site (RadianNs_WebSite) sit beside the hub navigation.
+const authorSite = 'https://www.numbertales-radiann.net/';
+const journal = ['4000-series', 'decimalist-processor', 'multivalued-logic-packages', 'vrchat-worlds']
+  .map(id => authorSite + '#' + id);
+const navigation = [projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl, authorSite, ...journal];
 for (const url of navigation) assert(links.includes(url), 'Missing site link: ' + url);
 const products = links.filter(url => !navigation.includes(url));
 assert.deepEqual(products, [...listed].map(name => 'https://github.com/' + name),
