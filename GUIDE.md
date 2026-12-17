@@ -1,6 +1,6 @@
 # 製品をつないで読む
 
-[製品一覧に戻る](README.md) · [自作 CPU](#自作-cpu) · [ロジック IC](#ロジック-ic) · [多値論理](#多値論理) · [位取りと算術](#位取りと算術)
+[製品一覧に戻る](README.md) · [自作 CPU](#自作-cpu) · [ロジック IC](#ロジック-ic) · [多値論理](#多値論理) · [位取りと算術](#位取りと算術) · [フォントと図柄絵文字](#フォントと図柄絵文字)
 
 ## 自作 CPU
 
@@ -47,3 +47,13 @@
 - **ビット演算をほかの基数に移す**　[bit-logic-cheatsheat](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/README.md) で[二進の応用例](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/index.md)を選び、[2〜7 進の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md)で成立条件を調べられます。
 - **桁数を決めて計算する**　[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md) は平衡 3・5・7 進と、2 本の信号で表す 4・6 進を扱います。[固定幅の演算表](https://github.com/radiann-kswg/balanced-radix/blob/main/docs/OPERATIONS.md)で桁上げやあふれを確認できます。三値論理の `null` と平衡三進の数字 `0` は別の概念です。
 - **数そのものを調べる**　[数字別索引](https://github.com/radiann-kswg/CheatSheet-of_Numbers/blob/main/index.md)から、数学的な性質や科学・文化にまつわる出典をたどれます。
+
+## フォントと図柄絵文字
+
+| 製品 | 読むもの |
+| --- | --- |
+| [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md) | [工業デカール 5 種のバリアント仕様](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/docs/DECAL_VARIANTS.md) |
+| [PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/README.md) | [CJK グリフの拡張計画](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/docs/GLYPH_EXTENSION_PLAN.md) |
+| [PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/README.md) | [数式の組版仕様](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/docs/TYPESET_SPEC.md) |
+
+PenchantManufacture_ImageAssets-CJK と PenchantManufacture_ImagePipeline は、PenchantManufacture_ImageAssets をサブモジュールに持ちます。1 行で完結する技術表記は ImageAssets のカスタム絵文字、2 行以上の数式は ImagePipeline が受け持ちます。ImageAssets-CJK は alpha で、収録字は五十音の一部です。

@@ -20,6 +20,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進）・[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（両機の動作を確かめる） |
 | 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
 | 多値の電圧で動く論理 IC 基板の設計を見る | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値）・[7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/README.md)（5 値） |
+| 独自フォントと、その図柄絵文字・数式組版を使う | [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md)（英数字フォントと図柄絵文字）・[PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/README.md)（かな・漢字対応版）・[PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/README.md)（数式の画像組版） |
 | 回路やCPUの動作を試す | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（ブラウザで信号を追う・DigitalでCPUを実行する） |
 | VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
@@ -70,6 +71,16 @@ Meaning forever as lustrous, our machines' signals continue.
 
 7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、リポジトリを作成したばかりで、仕様と基板設計はこれからです。
 
+### PenchantManufacture — 工業・情報工学向けの烙印モチーフの独自英数字フォントと、その図柄絵文字・数式組版
+
+| 製品 | 何であるか |
+| --- | --- |
+| [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets) | 独自の英数字フォント「PenchantManufacture」と、そのグリフから作る SNS・チャット向けの図柄絵文字アセット集 |
+| [PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK) | PenchantManufacture のかな・カタカナ・漢字対応版。アプリや Web に埋め込むフォントと、図柄絵文字を作る |
+| [PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline) | PenchantManufacture のグリフで、分数・根号・行列などの複数行の数式を 1 枚の画像に組版するパイプライン |
+
+PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一部です。3 製品のライセンスは、各リポジトリの README では CC BY 4.0 と表示されています。
+
 ## VRChat の展示
 
 リンクから入れる限定公開のワールドです。
@@ -119,6 +130,11 @@ flowchart LR
     QN[quint-logic]
     BR[balanced-radix]
   end
+  subgraph PM[PenchantManufacture]
+    PA[PenchantManufacture_ImageAssets]
+    PC[PenchantManufacture_ImageAssets-CJK]
+    PI[PenchantManufacture_ImagePipeline]
+  end
   subgraph V7[7Vn4]
     V3[7V3400SeriesDIPComponent]
     V4[7V4400SeriesDIPComponent]
@@ -140,14 +156,17 @@ flowchart LR
   TR -- サブモジュール --> V3
   QD -- サブモジュール --> V4
   QN -- サブモジュール --> V5
+  PA -- サブモジュール --> PC
+  PA -- サブモジュール --> PI
 ```
 
 - 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructures をサブモジュールに持ちます。Collection も Structures を同梱します。
 - 4000 シリーズは、同じ番号を引き継いだ 74 系品との対応で 7400 シリーズにつながります。
 - BiQuinaryDecimalistStructure は quint-logic と balanced-radix をサブモジュールに持ち、X5Y2DP（7400SeriesDecimalistProcessor）の上流になります。
 - 7400sCCP8 と X5Y2DP は独立した CPU 設計です。どちらも部品資料として 7400SeriesCollection を参照します。
+- PenchantManufacture_ImageAssets-CJK と PenchantManufacture_ImagePipeline は、PenchantManufacture_ImageAssets をサブモジュールに持ちます。CJK 版は欧文の字形と送り幅を本家のまま使い、ImagePipeline は本家のフォントの実メトリクスとアウトラインだけを入力にします。1 行で完結する表記は ImageAssets、複数行の数式は ImagePipeline が受け持ちます。
 - 7Vn4 の 3 値・4 値の基板は、既存の自作 CPU や 5V 系の IC とは接続しない独立したファミリです。3 値を先行し、4 値は 3 値の試作結果を得てから設計します。論理の定義を真理値表と照合するため、3 値・4 値・5 値の基板はそれぞれ trit-logic・quadit-logic・quint-logic をサブモジュール `logic/` に持ちます。
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 18 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。

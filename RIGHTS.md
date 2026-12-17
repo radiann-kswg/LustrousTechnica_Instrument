@@ -2,7 +2,7 @@
 
 [製品カタログ](README.md) · [GitHub Project #1](https://github.com/users/radiann-kswg/projects/1)
 
-2026-12-14 確認。**この案内は新しい利用許諾を与えません。** 対象を取り出したリポジトリの該当する版で、ライセンス原文、ファイルの表示、出典、素材ごとの条件を確認してください。ここでの要約によって既存の許諾や法令上の権利を変更することはありません。
+2026-12-14 確認（2026-12-17 に PenchantManufacture の 3 製品を追加）。**この案内は新しい利用許諾を与えません。** 対象を取り出したリポジトリの該当する版で、ライセンス原文、ファイルの表示、出典、素材ごとの条件を確認してください。ここでの要約によって既存の許諾や法令上の権利を変更することはありません。
 
 ## どの条件を確認するか
 
@@ -19,9 +19,11 @@
 
 ## 公開製品の原文
 
-各製品の本体には [MIT License](https://opensource.org/license/mit) の表示があります。対象となるソフトウェアの複製や重要な部分を配布するときは、当該製品の著作権表示と許諾文を保持してください。原文には保証・責任に関する条項もあります。
+PenchantManufacture の 3 製品を除く各製品の本体には [MIT License](https://opensource.org/license/mit) の表示があります。対象となるソフトウェアの複製や重要な部分を配布するときは、当該製品の著作権表示と許諾文を保持してください。原文には保証・責任に関する条項もあります。
 
-各製品の `SOUL.md` は MIT の対象から除かれ、[CC BY-NC 4.0（表示・非営利）](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) の条件が示されています。表示文と出典は右端のリンク先で確認してください。
+MIT の各製品の `SOUL.md` は MIT の対象から除かれ、[CC BY-NC 4.0（表示・非営利）](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) の条件が示されています。表示文と出典は右端のリンク先で確認してください。
+
+PenchantManufacture の 3 製品は、各リポジトリの LICENSE に [CC BY 4.0（表示）](https://creativecommons.org/licenses/by/4.0/deed.ja) が示され、著作権者の表示（RadianN_kswg / ラジアン（柏木主税））が条件です。ImageAssets-CJK は、サブモジュールに由来するアセットを含め一律に CC BY 4.0 とされています。ImagePipeline が出力する画像には、PNG の tEXt と SVG の `<desc>` にクレジットが埋め込まれます。この 3 製品に ROLEPLAY-LICENSE.md はありません。
 
 7Vn4 の3製品は対象ごとに条件が分かれ、設計データは MIT、文書は CC BY 4.0、烙印（ロゴ・刻印デザイン）は CC BY-NC です。7400SeriesEmulator は Digital と各サブモジュールに個別の利用条件があります（[THIRD_PARTY.md](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/THIRD_PARTY.md)）。
 
@@ -45,6 +47,9 @@
 | 7Vn4 | 7V3400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
 | 7Vn4 | 7V4400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
 | 7Vn4 | 7V5400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
+| PenchantManufacture | PenchantManufacture_ImageAssets | [CC BY 4.0](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/LICENSE) | なし |
+| PenchantManufacture | PenchantManufacture_ImageAssets-CJK | [CC BY 4.0](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/LICENSE) | なし |
+| PenchantManufacture | PenchantManufacture_ImagePipeline | [CC BY 4.0](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/LICENSE) | なし |
 
 ## 個別に確認する対象
 
