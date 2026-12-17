@@ -65,7 +65,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | 製品 | 値の数 | 何であるか |
 | --- | --- | --- |
 | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent) | 3 | 3 値論理（0V・5V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
-| [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・4V・8V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
+| [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・3V・9V・12V に変更予定、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
 | [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 
 7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、リポジトリを作成したばかりで、仕様と基板設計はこれからです。
