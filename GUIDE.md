@@ -52,7 +52,7 @@
 
 | 製品 | 読むもの |
 | --- | --- |
-| [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md) | [工業デカール 5 種のバリアント仕様](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/docs/DECAL_VARIANTS.md) |
+| [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md) | [工業烙印 5 種のバリアント仕様](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/docs/DECAL_VARIANTS.md) |
 | [PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/README.md) | [CJK グリフの拡張計画](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/docs/GLYPH_EXTENSION_PLAN.md) |
 | [PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/README.md) | [数式の組版仕様](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/docs/TYPESET_SPEC.md) |
 
