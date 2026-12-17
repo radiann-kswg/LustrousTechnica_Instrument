@@ -30,7 +30,8 @@ function card(x,s){
   const title=x.p+'　'+x.d;
   const root=base+s.collection+'/blob/main/';
   const links=['[使用例]('+root+'usage/'+x.dir+'/'+x.p+'/'+x.p+'.md)'];
-  if(x.structure) links.push('[内部構造]('+base+s.structures+'/blob/'+s.sub+'/parts/'+x.p+'.md)');
+  // Link main like the usage page; pinning the submodule SHA would mark every card for repair on each structures bump.
+  if(x.structure) links.push('[内部構造]('+base+s.structures+'/blob/main/parts/'+x.p+'.md)');
   links.push('[IC図鑑](https://lustrous-tech.radiann6631.net/ic/?q='+x.p+')');
   const text=x.d+'\n\n'+s.n+' 系 · '+(x.r||'未判定')+'\n\n'+links.join(' · ')+'\n\n[出典・MIT License]('+root+'LICENSE)';
   const body=text+'\n\n<!-- lti-ic:'+s.n+':'+x.p+':'+hash(title,text)+' -->';
@@ -73,6 +74,9 @@ function inspect(expected){
 
 function test(){
   const target=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates'},{n:7400,collection:'7400SeriesCollection'});
+  const structured=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates',structure:true},
+    {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructures',sub:'pinned'});
+  assert(structured.body.includes('7400SeriesStructures/blob/main/parts/74x00.md'));
   const expected=new Map([[target.p,target]]);
   const draft={type:'DRAFT_ISSUE',content:target,part:{text:target.p},rarity:{name:target.rank}};
   const diff=(...rows)=>plan(expected,rows).changes;
