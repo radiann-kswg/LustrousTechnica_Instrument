@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 6 系列 18 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vx4 2、7V54 1](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vn4 3](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -60,22 +60,15 @@ Meaning forever as lustrous, our machines' signals continue.
 | [sept-logic](https://github.com/radiann-kswg/sept-logic) | 7 | 七値論理 |
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
 
-### 7Vx4 — 多値論理DIP ICの開発
+### 7Vn4 — 多値論理DIP ICの開発
 
 | 製品 | 値の数 | 何であるか |
 | --- | --- | --- |
 | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent) | 3 | 3 値論理（0V・5V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 | [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・4V・8V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
-
-7Vx4 の 2 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。
-
-### 7V54 — 5 値論理 IC の DIP 互換基板
-
-| 製品 | 値の数 | 何であるか |
-| --- | --- | --- |
 | [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 
-7V54 は、リポジトリが作成されたばかりで、仕様と基板設計はこれからです。
+7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、リポジトリを作成したばかりで、仕様と基板設計はこれからです。
 
 ## VRChat の展示
 
@@ -124,11 +117,9 @@ flowchart LR
     QN[quint-logic]
     BR[balanced-radix]
   end
-  subgraph V7[7Vx4]
+  subgraph V7[7Vn4]
     V3[7V3400SeriesDIPComponent]
     V4[7V4400SeriesDIPComponent]
-  end
-  subgraph V54[7V54]
     V5[7V5400SeriesDIPComponent]
   end
   S7 -- サブモジュール --> C7
@@ -150,7 +141,7 @@ flowchart LR
 - 4000 シリーズは、同じ番号を引き継いだ 74 系品との対応で 7400 シリーズにつながります。
 - BiQuinaryDecimalistStructure は quint-logic と balanced-radix をサブモジュールに持ち、X5Y2DP（7400SeriesDecimalistProcessor）の上流になります。
 - 7400sCCP8 と X5Y2DP は独立した CPU 設計です。どちらも部品資料として 7400SeriesCollection を参照します。
-- 7Vx4 の 3 値・4 値の基板は、既存の自作 CPU や 5V 系の IC とは接続しない独立したファミリです。3 値を先行し、4 値は 3 値の試作結果を得てから設計します。
+- 7Vn4 の 3 値・4 値の基板は、既存の自作 CPU や 5V 系の IC とは接続しない独立したファミリです。3 値を先行し、4 値は 3 値の試作結果を得てから設計します。
 
 ## ライセンス
 
