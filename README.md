@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 3、MultiValuedLogic 8（うち Bi-Quinary 1）、7Vn4 3](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 4、MultiValuedLogic 7、7Vn4 3](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -39,13 +39,14 @@ Meaning forever as lustrous, our machines' signals continue.
 | [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) | CMOS 4000 シリーズのロジック IC を、型番ひとつから調べられる収集データベース |
 | [4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure) | 4000B / 4000UB が中でどう組まれているかを読む資料 |
 
-### 自作CPU — 自作 CPU の設計と、その動作を確かめるシミュレーター
+### 自作CPU — 自作 CPU の設計と、その回路・動作を確かめるシミュレーター
 
 | 製品 | 何であるか |
 | --- | --- |
 | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor) | コレクションの IC に役割を与えて動かす、自作 8bit CPU「7400sCCP8」の設計 |
 | [7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor) | 2×5 符号で数える二桁の十進 CPU「X5Y2DP」の設計案 |
 | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator) | 7400系・CMOS 4000系の論理回路と自作CPU（7400sCCP8／X5Y2DP）の動作を、ブラウザとDigitalで確かめるシミュレーター |
+| [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) | 十進 1 桁を 2×5 で計算する回路設計草案と、同じ動きの仮想回路 |
 
 ### MultiValuedLogic — 2〜7 値の論理と平衡 n 進の算術
 
@@ -58,12 +59,6 @@ Meaning forever as lustrous, our machines' signals continue.
 | [sext-logic](https://github.com/radiann-kswg/sext-logic) | 6 | 六値論理 |
 | [sept-logic](https://github.com/radiann-kswg/sept-logic) | 7 | 七値論理 |
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
-
-#### Bi-Quinary — 陰陽 2 択 × 五行 5 択の十進論理
-
-| 製品 | 何であるか |
-| --- | --- |
-| [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) | 十進 1 桁を 2×5 で計算する回路設計草案と、同じ動きの仮想回路 |
 
 ### 7Vn4 — 多値論理DIP ICの開発
 
@@ -116,13 +111,11 @@ flowchart LR
     P8[7400SeriesProcessor]
     DP[7400SeriesDecimalistProcessor]
     EM[7400SeriesEmulator]
+    BQ[BiQuinaryDecimalistStructure]
   end
   subgraph MVL[MultiValuedLogic]
     QN[quint-logic]
     BR[balanced-radix]
-    subgraph BQS[Bi-Quinary]
-      BQ[BiQuinaryDecimalistStructure]
-    end
   end
   subgraph V7[7Vn4]
     V3[7V3400SeriesDIPComponent]
