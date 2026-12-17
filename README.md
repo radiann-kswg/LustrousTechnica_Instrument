@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vx4 3](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 6 系列 18 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vx4 2、7V54 1](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -66,9 +66,16 @@ Meaning forever as lustrous, our machines' signals continue.
 | --- | --- | --- |
 | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent) | 3 | 3 値論理（0V・5V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 | [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・4V・8V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
+
+7Vx4 の 2 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。
+
+### 7V54 — 5 値論理 IC の DIP 互換基板
+
+| 製品 | 値の数 | 何であるか |
+| --- | --- | --- |
 | [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 
-7Vx4 の 3 製品は構想・試作設計の段階です。5 値は、リポジトリが作成されたばかりで仕様と基板設計はこれからです。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。
+7V54 は、リポジトリが作成されたばかりで、仕様と基板設計はこれからです。
 
 ## VRChat の展示
 
@@ -120,6 +127,8 @@ flowchart LR
   subgraph V7[7Vx4]
     V3[7V3400SeriesDIPComponent]
     V4[7V4400SeriesDIPComponent]
+  end
+  subgraph V54[7V54]
     V5[7V5400SeriesDIPComponent]
   end
   S7 -- サブモジュール --> C7
