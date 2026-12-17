@@ -114,6 +114,8 @@ flowchart LR
     BQ[BiQuinaryDecimalistStructure]
   end
   subgraph MVL[MultiValuedLogic]
+    TR[trit-logic]
+    QD[quadit-logic]
     QN[quint-logic]
     BR[balanced-radix]
   end
@@ -135,13 +137,16 @@ flowchart LR
   BR -- サブモジュール --> BQ
   BQ -- 上流 --> DP
   V3 -. 3 値の試作を先行 .-> V4
+  TR -- サブモジュール --> V3
+  QD -- サブモジュール --> V4
+  QN -- サブモジュール --> V5
 ```
 
 - 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructures をサブモジュールに持ちます。Collection も Structures を同梱します。
 - 4000 シリーズは、同じ番号を引き継いだ 74 系品との対応で 7400 シリーズにつながります。
 - BiQuinaryDecimalistStructure は quint-logic と balanced-radix をサブモジュールに持ち、X5Y2DP（7400SeriesDecimalistProcessor）の上流になります。
 - 7400sCCP8 と X5Y2DP は独立した CPU 設計です。どちらも部品資料として 7400SeriesCollection を参照します。
-- 7Vn4 の 3 値・4 値の基板は、既存の自作 CPU や 5V 系の IC とは接続しない独立したファミリです。3 値を先行し、4 値は 3 値の試作結果を得てから設計します。
+- 7Vn4 の 3 値・4 値の基板は、既存の自作 CPU や 5V 系の IC とは接続しない独立したファミリです。3 値を先行し、4 値は 3 値の試作結果を得てから設計します。論理の定義を真理値表と照合するため、3 値・4 値・5 値の基板はそれぞれ trit-logic・quadit-logic・quint-logic をサブモジュール `logic/` に持ちます。
 
 ## ライセンス
 
