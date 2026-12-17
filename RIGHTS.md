@@ -23,15 +23,17 @@
 
 各製品の `SOUL.md` は MIT の対象から除かれ、[CC BY-NC 4.0（表示・非営利）](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) の条件が示されています。表示文と出典は右端のリンク先で確認してください。
 
+7Vn4 の3製品は対象ごとに条件が分かれ、設計データは MIT、文書は CC BY 4.0、烙印（ロゴ・刻印デザイン）は CC BY-NC です。7400SeriesEmulator は Digital と各サブモジュールに個別の利用条件があります（[THIRD_PARTY.md](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/THIRD_PARTY.md)）。
+
 | 系列 | 製品 | LICENSE | ROLEPLAY-LICENSE.md |
 | --- | --- | --- | --- |
 | 7400 シリーズ | 7400SeriesCollection | [MIT](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/ROLEPLAY-LICENSE.md) |
 | 7400 シリーズ | 7400SeriesStructures | [MIT](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/ROLEPLAY-LICENSE.md) |
-| 7400 シリーズ | 7400SeriesProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/ROLEPLAY-LICENSE.md) |
 | 4000 シリーズ | 4000SeriesCollection | [MIT](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/ROLEPLAY-LICENSE.md) |
 | 4000 シリーズ | 4000SeriesStructure | [MIT](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/ROLEPLAY-LICENSE.md) |
-| Bi-Quinary | BiQuinaryDecimalistStructure | [MIT](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/ROLEPLAY-LICENSE.md) |
-| Bi-Quinary | 7400SeriesDecimalistProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/ROLEPLAY-LICENSE.md) |
+| 自作CPU | 7400SeriesProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/ROLEPLAY-LICENSE.md) |
+| 自作CPU | 7400SeriesDecimalistProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/ROLEPLAY-LICENSE.md) |
+| 自作CPU | 7400SeriesEmulator | [MIT](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | bit-logic-cheatsheat | [MIT](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | trit-logic | [MIT](https://github.com/radiann-kswg/trit-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/trit-logic/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | quadit-logic | [MIT](https://github.com/radiann-kswg/quadit-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/quadit-logic/blob/main/ROLEPLAY-LICENSE.md) |
@@ -39,6 +41,10 @@
 | MultiValuedLogic | sext-logic | [MIT](https://github.com/radiann-kswg/sext-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/sext-logic/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | sept-logic | [MIT](https://github.com/radiann-kswg/sept-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/sept-logic/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | balanced-radix | [MIT](https://github.com/radiann-kswg/balanced-radix/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/balanced-radix/blob/main/ROLEPLAY-LICENSE.md) |
+| MultiValuedLogic（Bi-Quinary） | BiQuinaryDecimalistStructure | [MIT](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/ROLEPLAY-LICENSE.md) |
+| 7Vn4 | 7V3400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
+| 7Vn4 | 7V4400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
+| 7Vn4 | 7V5400SeriesDIPComponent | [MIT（設計データ）](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE)・[文書 CC BY 4.0](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE-DOCS.md)・[烙印 CC BY-NC](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/LICENSE-BRANDING.md) | [プロンプトの条件](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/ROLEPLAY-LICENSE.md) |
 
 ## 個別に確認する対象
 
