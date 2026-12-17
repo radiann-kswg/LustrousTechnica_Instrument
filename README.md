@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 5 系列 17 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vx4 2](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7、7Vx4 3](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -19,7 +19,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
 | 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進） |
 | 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
-| 多値の電圧で動く論理 IC 基板の設計を見る | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値） |
+| 多値の電圧で動く論理 IC 基板の設計を見る | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値）・[7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/README.md)（5 値） |
 | 回路やCPUの動作を試す | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（ブラウザで信号を追う・DigitalでCPUを実行する） |
 | VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
@@ -66,8 +66,9 @@ Meaning forever as lustrous, our machines' signals continue.
 | --- | --- | --- |
 | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent) | 3 | 3 値論理（0V・5V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 | [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・4V・8V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
+| [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 
-7Vx4 の 2 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。
+7Vx4 の 3 製品は構想・試作設計の段階です。5 値は、リポジトリが作成されたばかりで仕様と基板設計はこれからです。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。
 
 ## VRChat の展示
 
@@ -119,6 +120,7 @@ flowchart LR
   subgraph V7[7Vx4]
     V3[7V3400SeriesDIPComponent]
     V4[7V4400SeriesDIPComponent]
+    V5[7V5400SeriesDIPComponent]
   end
   S7 -- サブモジュール --> C7
   C7 -- サブモジュール --> P8

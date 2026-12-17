@@ -38,7 +38,7 @@
 | 6 値 | [sext-logic](https://github.com/radiann-kswg/sext-logic/blob/main/README.md) | [光の六色](https://github.com/radiann-kswg/sext-logic/blob/main/docs/OPERATIONS.md) | [6 進](https://github.com/radiann-kswg/sext-logic/blob/main/cheatsheat/README.md) |
 | 7 値 | [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md) | [七つの美徳](https://github.com/radiann-kswg/sept-logic/blob/main/docs/OPERATIONS.md) | [7 進](https://github.com/radiann-kswg/sept-logic/blob/main/cheatsheat/README.md) |
 
-**電圧で動く多値ロジック IC を作るには？**　[7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値：0V・5V・10V）と [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値：0V・4V・8V・12V）は、多値の IC を DIP 互換の基板部品として設計する構想です。設計目標の段階で、試作と実測はまだ行われていません。
+**電圧で動く多値ロジック IC を作るには？**　[7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値：0V・5V・10V）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値：0V・4V・8V・12V）・[7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/README.md)（5 値：0V・3V・6V・9V・12V）は、多値の IC を DIP 互換の基板部品として設計する構想です。設計目標の段階で、試作と実測はまだ行われていません（5 値は仕様もこれからです）。
 
 四元素や五行などは値の解釈の一例です。右端の `cheatsheat/` は、桁を使った計算を試す独立したサンプル集で、本体の公開 API には含まれません。
 

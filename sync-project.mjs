@@ -149,7 +149,7 @@ function catalog(drafts) {
     for (const m of group.matchAll(/^\| \[([\w.-]+)\]\((https:\/\/github.com\/radiann-kswg\/[\w.-]+)\)/gm))
       expected.set(m[1], {series, url:m[2]});
   }
-  assert.equal(expected.size, 17, 'Review product baseline');
+  assert.equal(expected.size, 18, 'Review product baseline');
   const seen = new Set();
   let invalid = 0;
   for (const d of drafts) {
