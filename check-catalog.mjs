@@ -66,7 +66,7 @@ for (const match of (readme + guide).matchAll(/\]\(https:\/\/github\.com\/([^)]+
     assert(!listed.has(name), 'Duplicate catalog entry: ' + name);
     listed.add(name);
   } else if (kind === 'blob') {
-    docs.add(match[1]);
+    docs.add(match[1].split('#')[0]);
   } else {
     assert((name === hub && kind === 'issues' && !rest.length) || 'https://github.com/' + match[1] === feedback,
       'Unexpected URL at ' + line);
