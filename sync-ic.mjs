@@ -17,8 +17,11 @@ function fields(){
   assert(f.PartNumber.dataType==='TEXT' && f.Rarity.dataType==='SINGLE_SELECT');
   assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),levels.map(x=>x.slice(0,2)));
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
-  for(let i=1;i<=8;i++) assert(views.get(i)?.split(' ').includes('no:PartNumber'),'Check issue views');
+  // View numbers can have gaps after deletions; check every existing issue view.
+  assert(views.has(7) && views.has(8),'Check issue views');
   assert(views.get(9)==='has:系列' && views.get(10)==='has:PartNumber','Check catalog views');
+  for(const [number,filter] of views) if(number!==9 && number!==10)
+    assert(filter?.split(' ').includes('no:PartNumber'),`Check issue views: #${number}`);
   return f;
 }
 
