@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 4 系列 14 件。7400 シリーズ 3、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 4 系列 15 件。7400 シリーズ 4、4000 シリーズ 2、Bi-Quinary 2、MultiValuedLogic 7](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -19,6 +19,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
 | 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進） |
 | 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
+| 回路やCPUの動作を試す | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（ブラウザで信号を追う・DigitalでCPUを実行する） |
 | VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
 ## 製品一覧
@@ -30,6 +31,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) | 7400 シリーズ汎用ロジック IC を、調べる・配線する・中身を見る・現物を動かして見せるためのデータベース |
 | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) | 7400 シリーズ IC の中身の構造を、ゲートとトランジスタの 2 つの深さで読む資料 |
 | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor) | コレクションの IC に役割を与えて動かす、自作 8bit CPU「7400sCCP8」の設計 |
+| [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator) | 7400系・CMOS 4000系の論理回路と自作CPU（7400sCCP8／X5Y2DP）の動作を、ブラウザとDigitalで確かめるシミュレーター |
 
 ### 4000 シリーズ — CMOS ロジック IC
 
@@ -90,6 +92,7 @@ flowchart LR
     C7[7400SeriesCollection]
     S7[7400SeriesStructures]
     P8[7400SeriesProcessor]
+    EM[7400SeriesEmulator]
   end
   subgraph S40[4000 シリーズ]
     C4[4000SeriesCollection]
@@ -106,6 +109,10 @@ flowchart LR
   S7 -- サブモジュール --> C7
   C7 -- サブモジュール --> P8
   S7 -- サブモジュール --> P8
+  C7 -- サブモジュール --> EM
+  C4 -- サブモジュール --> EM
+  P8 -- サブモジュール --> EM
+  DP -- サブモジュール --> EM
   C4 <-- 74 系の対応品 --> C7
   S4 -. 構成をそろえる .-> S7
   QN -- サブモジュール --> BQ
@@ -120,4 +127,4 @@ flowchart LR
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 14 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 15 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。

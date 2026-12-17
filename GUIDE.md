@@ -11,6 +11,8 @@
 
 機種ごとのリンクから README の「まず試す」を開くと、実行手順があります。上の表示例はソフトウェア上の結果です。実機での動作は未確認です。
 
+**両機の出力を追う**　[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md) の[「まず試す」](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md#まず試す)と[「CPU の比較試験」](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md#cpu-の比較試験)から、7400sCCP8 と X5Y2DP の動作をブラウザと Digital で確かめられます。シミュレーションであり、実機の電圧・遅延・駆動能力は未検証です。
+
 **十進 1 桁のしくみ**　[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/README.md) は X5Y2DP が使う 2×5 符号と一桁回路を扱います。たとえば 8 は「5 以上」と「5 で割った余り 3」の組です。[符号と桁上げ](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)から[電気設計](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ELECTRICAL.md)へ進めます。
 
 ## ロジック IC
@@ -20,6 +22,7 @@
 | 7400 シリーズ | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/index.md) · [展示基板](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/pcb-demo/index.md) | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md) · [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/unity/Documentation~/usage.md) |
 | CMOS 4000 シリーズ | [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/index.md) | [4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) · [4000B](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000b/README.md) · [4000UB](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000ub/README.md) |
 
+- **7400系・4000系の回路を動かして確かめる**　[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md) は、7400系と CMOS 4000系の両方の論理回路を試せる共通の入口です（製品カードは7400シリーズの1枚で、4000シリーズの製品数には数えません）。
 - **4 ビットの演算器を 8 ビットに広げるには？**　[74x181 の使い方](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/10_arithmetic/74x181/74x181.md) → [内部の論理](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/parts/74x181.md) → [7400sCCP8 で 2 個を組み合わせる回路](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/alu8/DESIGN.md)
 - **NAND ゲートの中はどうなっている？**　[4011 の使い方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4011/4011.md) → [4011 の内部構造](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/parts/4011.md)
 
