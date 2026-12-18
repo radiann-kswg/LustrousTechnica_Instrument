@@ -50,3 +50,9 @@ footer a:hover{color:var(--ink)}
 
 @media (max-width:720px){section{grid-template-columns:1fr}main{padding-top:48px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* VRChat 3館のサムネイル（.worlds）。ul の格子を 3 列に取り直し、札と同じ罫線・角丸で包む。 */
+.worlds{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 24px}
+.worlds figure{margin:0;height:100%;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.worlds img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bg);outline:1px solid rgba(239,230,216,.08);outline-offset:-1px}
+.worlds figcaption{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:12px 14px 14px;border-top:1px solid var(--line)}
