@@ -7,7 +7,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 5 系列 18 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 4、MultiValuedLogic 7、7Vn4 3](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントの製品は 6 系列 21 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 4、MultiValuedLogic 7、7Vn4 3、PenchantManufacture 3](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
@@ -22,6 +22,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | 多値の電圧で動く論理 IC 基板の設計を見る | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値）・[7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/README.md)（5 値） |
 | 独自フォントと、その図柄絵文字・数式組版を使う | [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md)（英数字フォントと図柄絵文字）・[PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/README.md)（かな・漢字対応版）・[PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/README.md)（数式の画像組版） |
 | 回路やCPUの動作を試す | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（ブラウザで信号を追う・DigitalでCPUを実行する） |
+| SRAM・タイマーなど、74 系・4000 系以外の DIP の IC を調べる | [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/README.md)（汎用型番から、メーカー資料と照合した実型番と外形をたどる） |
 | VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
 ## 製品一覧
@@ -104,6 +105,8 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 
 [CheatSheet-of_HttpResponceDataCode](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode) では、HTTP ステータスコードの意味・よくある原因・レスポンス例を、コードごとに調べられます。
 
+[VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) では、SRAM やタイマーなど DIP パッケージの IC を、汎用型番から調べられます。型番ページでメーカー・末尾記号・外形を資料の該当ページと照合します。74 系と CMOS 4000 系の実品は、上の 7400SeriesCollection と 4000SeriesCollection が対象です。
+
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
 ## 製品どうしのつながり
@@ -169,4 +172,4 @@ flowchart LR
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード・DIP の IC）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。

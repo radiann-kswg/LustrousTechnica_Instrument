@@ -25,6 +25,7 @@
 - **7400系・4000系の回路を動かして確かめる**　[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md) は、7400系と CMOS 4000系の両方の論理回路を試せる共通の入口です（製品カードは7400シリーズの1枚で、4000シリーズの製品数には数えません）。
 - **4 ビットの演算器を 8 ビットに広げるには？**　[74x181 の使い方](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/10_arithmetic/74x181/74x181.md) → [内部の論理](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/parts/74x181.md) → [7400sCCP8 で 2 個を組み合わせる回路](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/alu8/DESIGN.md)
 - **NAND ゲートの中はどうなっている？**　[4011 の使い方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4011/4011.md) → [4011 の内部構造](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/parts/4011.md)
+- **SRAM やタイマーなど、74 系・4000 系以外の DIP を調べる**　[VariousDIPSeriesCollection の型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)から、汎用型番ごとに実型番と外形をたどれます。[照合手順](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/checklist.md)でメーカー資料の該当ページと突き合わせます。
 
 ## 多値論理
 
