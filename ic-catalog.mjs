@@ -53,7 +53,7 @@ async function apiGet(url) {
 }
 async function series(n, apiRead) {
   const collection = n+'SeriesCollection';
-  const structures = n===7400?'7400SeriesStructures':'4000SeriesStructure';
+  const structures = n===7400?'7400SeriesStructure':'4000SeriesStructure';
   const source = api+collection;
   const commit = await apiRead(source+'/commits/main');
   const rev = commit.sha;

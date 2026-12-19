@@ -75,8 +75,8 @@ function inspect(expected){
 function test(){
   const target=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates'},{n:7400,collection:'7400SeriesCollection'});
   const structured=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates',structure:true},
-    {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructures',sub:'pinned'});
-  assert(structured.body.includes('7400SeriesStructures/blob/main/parts/74x00.md'));
+    {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructure',sub:'pinned'});
+  assert(structured.body.includes('7400SeriesStructure/blob/main/parts/74x00.md'));
   const expected=new Map([[target.p,target]]);
   const draft={type:'DRAFT_ISSUE',content:target,part:{text:target.p},rarity:{name:target.rank}};
   const diff=(...rows)=>plan(expected,rows).changes;
