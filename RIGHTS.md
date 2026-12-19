@@ -31,7 +31,7 @@ PenchantManufacture の 3 製品は、各リポジトリの LICENSE に [CC BY 4
 | 系列 | 製品 | LICENSE | ROLEPLAY-LICENSE.md |
 | --- | --- | --- | --- |
 | 7400 シリーズ | 7400SeriesCollection | [MIT](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/ROLEPLAY-LICENSE.md) |
-| 7400 シリーズ | 7400SeriesStructures | [MIT](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/ROLEPLAY-LICENSE.md) |
+| 7400 シリーズ | 7400SeriesStructure | [MIT](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/ROLEPLAY-LICENSE.md) |
 | 4000 シリーズ | 4000SeriesCollection | [MIT](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/ROLEPLAY-LICENSE.md) |
 | 4000 シリーズ | 4000SeriesStructure | [MIT](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/ROLEPLAY-LICENSE.md) |
 | 自作CPU | 7400SeriesProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/ROLEPLAY-LICENSE.md) |
@@ -58,7 +58,7 @@ PenchantManufacture の 3 製品は、各リポジトリの LICENSE に [CC BY 4
 - **関連資料**　CheatSheet-of_Numbers は [CC BY-SA 4.0（表示・継承）](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) を表示しています。共有時のクレジット、ライセンスへのリンク、変更の明示、翻案物を共有する場合の継承条件を確認してください。[資料の出典別の説明](https://github.com/radiann-kswg/CheatSheet-of_Numbers#ライセンス)には、Wikidata、OEIS、古典資料などの扱いがあります。
 - **関連資料（HTTP ステータスコード）**　CheatSheet-of_HttpResponceDataCode は [MIT License](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode/blob/main/LICENSE) を表示しています。RFC や MDN などの本文は転載せず、要約と参照リンクを中心にする方針が README に書かれています。引用や出典は各ページで確認してください。
 - **関連資料（DIP の IC）**　VariousDIPSeriesCollection は [MIT License](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/LICENSE) を表示しています。`SOUL.md` は MIT の対象外で、[別の利用条件](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/ROLEPLAY-LICENSE.md)（CC BY-NC 4.0）が示されています。メーカーのデータシートや図表の権利は各提供元にあるため、引用や転載は提供元の条件を確認してください。
-- **回路と基板**　[7400SeriesCollection の設計データ](https://github.com/radiann-kswg/7400SeriesCollection#ライセンス)には MIT の適用範囲が明記されています。[7400SeriesStructures の注記](https://github.com/radiann-kswg/7400SeriesStructures#ライセンス)と [KiCad 標準ライブラリの例外規定](https://www.kicad.org/libraries/license/)では設計物・生成ファイルとライブラリ素材の扱いを確認できます。メーカーのデータシート、写真、図表、商標については各提供元の条件を参照してください。
+- **回路と基板**　[7400SeriesCollection の設計データ](https://github.com/radiann-kswg/7400SeriesCollection#ライセンス)には MIT の適用範囲が明記されています。[7400SeriesStructure の注記](https://github.com/radiann-kswg/7400SeriesStructure#ライセンス)と [KiCad 標準ライブラリの例外規定](https://www.kicad.org/libraries/license/)では設計物・生成ファイルとライブラリ素材の扱いを確認できます。メーカーのデータシート、写真、図表、商標については各提供元の条件を参照してください。
 - **外部の依存物**　サブモジュール、フォント、外部ライブラリ、配布素材にはそれぞれの利用条件があります。実際に使用する版の LICENSE、NOTICE、配布ページを確認してください。
 - **展示・非公開の制作物**　ワールドへのリンクや入場、制作リポジトリへのアクセスは、素材の抽出や再配布に対する包括的な許諾を与えません。権限のある人は各制作リポジトリの個別表示と素材の入手時の条件を確認してください。SDK には [VRChat SDK License](https://hello.vrchat.com/legal/sdk) があります。内部資料や非公開 URL はここには掲載しません。
 

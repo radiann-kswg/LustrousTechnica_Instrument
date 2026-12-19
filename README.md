@@ -16,7 +16,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | やりたいこと | 入口 |
 | --- | --- |
 | ロジック IC を型番から調べる | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/README.md)（74 系）・[4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/README.md)（CMOS 4000 系） |
-| ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
+| ロジック IC の中身（ゲート・トランジスタ）を読む | [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/README.md)・[4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) |
 | 自作 CPU の設計を見る | [7400SeriesProcessor](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/README.md)（8 ビット）・[7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/README.md)（十進）・[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（両機の動作を確かめる） |
 | 多値論理・n 進の算術をプログラムから使う | [trit-logic](https://github.com/radiann-kswg/trit-logic/blob/main/README.md)（3 値）から [sept-logic](https://github.com/radiann-kswg/sept-logic/blob/main/README.md)（7 値）まで・[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md)（算術） |
 | 多値の電圧で動く論理 IC 基板の設計を見る | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/README.md)（3 値）・[7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/README.md)（4 値）・[7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/README.md)（5 値） |
@@ -32,7 +32,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | 製品 | 何であるか |
 | --- | --- |
 | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) | 7400 シリーズ汎用ロジック IC を、調べる・配線する・中身を見る・現物を動かして見せるためのデータベース |
-| [7400SeriesStructures](https://github.com/radiann-kswg/7400SeriesStructures) | 7400 シリーズ IC の中身の構造を、ゲートとトランジスタの 2 つの深さで読む資料 |
+| [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) | 7400 シリーズ IC の中身の構造を、ゲートとトランジスタの 2 つの深さで読む資料 |
 
 ### 4000 シリーズ — CMOS ロジック IC
 
@@ -70,7 +70,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・10/3V・20/3V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
 | [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 
-7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、リポジトリを作成したばかりで、仕様と基板設計はこれからです。
+7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、論理レベルと型番の付け方などの仕様の要点が定まった段階で、最初の試作範囲と AL 方式の回路構成は未確定です。
 
 ### PenchantManufacture — 工業・情報工学向けの烙印モチーフの独自英数字フォントと、その図柄絵文字・数式組版
 
@@ -115,7 +115,7 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 flowchart LR
   subgraph S74[7400 シリーズ]
     C7[7400SeriesCollection]
-    S7[7400SeriesStructures]
+    S7[7400SeriesStructure]
   end
   subgraph S40[4000 シリーズ]
     C4[4000SeriesCollection]
@@ -163,7 +163,7 @@ flowchart LR
   PA -- サブモジュール --> PI
 ```
 
-- 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructures をサブモジュールに持ちます。Collection も Structures を同梱します。
+- 7400SeriesProcessor は 7400SeriesCollection と 7400SeriesStructure をサブモジュールに持ちます。Collection も Structures を同梱します。
 - 4000 シリーズは、同じ番号を引き継いだ 74 系品との対応で 7400 シリーズにつながります。
 - BiQuinaryDecimalistStructure は quint-logic と balanced-radix をサブモジュールに持ち、X5Y2DP（7400SeriesDecimalistProcessor）の上流になります。
 - 7400sCCP8 と X5Y2DP は独立した CPU 設計です。どちらも部品資料として 7400SeriesCollection を参照します。
