@@ -115,7 +115,8 @@ function compare(entries, board) {
     index.delete(source.id);
     if (!item && eligible(source)) pending.push({source});
     else if (item?.isArchived && !source.closed) pending.push({source, restore:item.id});
-    else if (item && (item.part || item.series || (!item.isArchived &&
+    // A series on an issue or PR is allowed (owner decision 2026-12-20). A PartNumber is only for catalog cards.
+    else if (item && (item.part || (!item.isArchived &&
       (!item.status || source.closed !== (item.status.name === 'Done'))))) conflicts.push(source);
   }
   assert(!index.size, 'Items from unexpected repositories');
@@ -175,10 +176,13 @@ function test() {
   assert.deepEqual(compare([old,open,short,reopened],[card,draft]).pending.map(p=>p.source.id),['short','again']);
   assert.equal(compare([open],[{...card,isArchived:true}]).pending[0].restore,'card');
   assert.equal(compare([open],[{...card,status:{name:'Done'}}]).conflicts.length,1);
+  assert.equal(compare([open],[{...card,series:{name:'自作CPU'}}]).conflicts.length,0);
+  assert.equal(compare([open],[{...card,part:{text:'74x00'}}]).conflicts.length,1);
+  assert.equal(compare([old],[{...card,content:{id:'old'},series:{name:'自作CPU'},status:{name:'Ready'}}]).conflicts.length,1);
   assert.throws(()=>compare([open],[card,card]));
   assert.throws(()=>compare([],[{type:'REDACTED'}]));
   assert.equal(collect(c=>({nodes:[c?'b':'a'],totalCount:2,pageInfo:{hasNextPage:!c,endCursor:'next'}})).length,2);
-  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, duplicate, redaction, pagination');
+  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, duplicate, redaction, pagination');
 }
 
 function run() {
