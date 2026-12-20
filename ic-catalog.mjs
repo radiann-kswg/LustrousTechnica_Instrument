@@ -52,6 +52,9 @@ async function apiGet(url) {
   }
 }
 // Pages only. Keep store names, checks and prices out of the catalog and Project.
+// Keys are "series:part". The link target is the part number alone, so it stays unique across series.
+const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'VariousDIP':/^[A-Z0-9]+$/};
+export const sourcingKey = (series,part)=>series+':'+part;
 export function sourcingIndex(doc, markdown) {
   assert.equal(doc.Schema,1,'Unknown sourcing schema');
   assert(Array.isArray(doc.Parts) && doc.Parts.length>0,'Missing sourcing parts');
@@ -59,9 +62,8 @@ export function sourcingIndex(doc, markdown) {
   const index=new Map(), seen=new Set();
   const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-z0-9_-]+)"><\/a>/g)].map(m=>m[1]));
   for(const {Series,PartNumber:p,Routes} of doc.Parts) {
-    assert(['7400','4000','VariousDIP'].includes(Series),'Unknown sourcing series');
-    if(Series==='VariousDIP') continue;
-    assert(typeof p==='string' && (Series==='7400'?/^74x\d+$/:/^4\d{3,4}$/).test(p));
+    assert(Object.hasOwn(sourcingPart,Series),'Unknown sourcing series');
+    assert(typeof p==='string' && sourcingPart[Series].test(p));
     assert(!seen.has(p),'Duplicate sourcing part');
     seen.add(p);
     assert(Array.isArray(Routes) && Routes.every(r=>['single','kit','grabbag','unknown'].includes(r.Kind)));
@@ -70,7 +72,7 @@ export function sourcingIndex(doc, markdown) {
     const pack=Routes.some(r=>r.Kind==='kit'||r.Kind==='grabbag');
     if(!single && !pack) continue;
     assert(anchors.has(p),'Missing sourcing link target '+p);
-    index.set(p,single?'single':'other');
+    index.set(sourcingKey(Series,p),single?'single':'other');
   }
   return index;
 }
@@ -137,7 +139,10 @@ export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
   if(pages) rows.sort(byFunction);
   const routes=sets[0].sourcing;
   if(routes) {
-    for(const row of rows) if(routes.has(row.p)) row.s=routes.get(row.p);
+    for(const row of rows) {
+      const kind=routes.get(sourcingKey(row.n,row.p));
+      if(kind) row.s=kind;
+    }
     assert(rows.some(row=>row.s),'No matching sourcing records');
   }
   return {sources:sets.map(x=>x.info),levels:levels.map(x=>x[0]),rows,license:sets[0].license};

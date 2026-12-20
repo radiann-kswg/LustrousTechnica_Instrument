@@ -32,6 +32,8 @@ for(const [i,src] of data.sources.entries()){
   }
 }
 assert(data.rows.every(x=>x.s===undefined||x.s==='single'||x.s==='other'));
+// Sourcing marks reach every series the sourcing list covers, VariousDIP included.
+for(const src of data.sources) console.log(src.n,'sourcing',data.rows.filter(x=>x.n===src.n && x.s).length);
 const available={Kind:'single',Basis:'order',Items:[{Match:'exact'}]};
 const kit={Kind:'kit'}, bag={Kind:'grabbag'}, unknown={Kind:'unknown'};
 const record=(Series,PartNumber,...Routes)=>({Series,PartNumber,Routes});
@@ -40,12 +42,15 @@ const test={Schema:1,Parts:[
   record('7400','74x31',unknown),record('7400','74x32',{...available,Items:[{Match:'differs'}]}),
   record('VariousDIP','LM358',kit)
 ]};
-const markdown='<a name="ccp8"></a> <a name="part-74x4051"></a> <a name="part-4051"></a>';
-assert.deepEqual([...sourcingIndex(test,markdown)],[['74x4051','single'],['4051','other']]);
+const markdown='<a name="ccp8"></a> <a name="part-74x4051"></a> <a name="part-4051"></a> <a name="part-LM358"></a>';
+assert.deepEqual([...sourcingIndex(test,markdown)],[['7400:74x4051','single'],['4000:4051','other'],['VariousDIP:LM358','other']]);
 assert.throws(()=>sourcingIndex({...test,Schema:2},markdown));
 assert.throws(()=>sourcingIndex({...test,Parts:[...test.Parts,test.Parts[0]]},markdown));
 assert.throws(()=>sourcingIndex(test,''));
 assert.throws(()=>sourcingIndex(test,markdown.replace('part-4051','part-4052')));
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('4000','74x4051',kit)]},markdown));
+assert.throws(()=>sourcingIndex(test,markdown.replace('part-LM358','part-LM359')));
+assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('VariousDIP','lm358',kit)]},markdown));
+assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('Other','4051',kit)]},markdown));
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('4000','4051',{Kind:'new'})]},markdown));
 console.log('IC catalog OK');
