@@ -19,7 +19,8 @@ function fields(){
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
-  assert(views.get(9)==='has:系列' && views.get(10)==='has:PartNumber','Check catalog views');
+  // #9 keeps `has:repo` on purpose (owner decision 2026-12-20): it lists series work from issues and PRs, not product drafts.
+  assert(views.get(9)==='has:系列 no:PartNumber has:repo' && views.get(10)==='has:PartNumber','Check catalog views');
   for(const [number,filter] of views) if(number!==9 && number!==10)
     assert(filter?.split(' ').includes('no:PartNumber'),`Check issue views: #${number}`);
   return f;
@@ -41,7 +42,7 @@ function plan(expected,rows){
   const seen=new Set(),changes=[],other=[];
   for(const item of rows){
     if(item.type!=='DRAFT_ISSUE'){
-      assert(['ISSUE','PULL_REQUEST'].includes(item.type)&&item.content?.id&&!item.part&&!item.series,'Unexpected source');
+      assert(['ISSUE','PULL_REQUEST'].includes(item.type)&&item.content?.id&&!item.part,'Unexpected source'); // A series on an issue or PR is allowed.
       continue;
     }
     const {body,title}=item.content;
@@ -91,7 +92,9 @@ function test(){
   assert.throws(()=>plan(new Map(),[draft]));
   assert.throws(()=>diff({type:'REDACTED'}));
   assert.equal(diff({type:'PULL_REQUEST',content:{id:'pr'}},draft).length,0);
-  console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR');
+  assert.equal(diff({type:'ISSUE',content:{id:'is'},series:{name:'自作CPU'}},draft).length,0);
+  assert.throws(()=>diff({type:'ISSUE',content:{id:'is'},part:{text:'74x00'}},draft));
+  console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series');
 }
 const gitFile=name=>execFileSync('git',['rev-parse','--git-path',name],{encoding:'utf8'}).trim();
 function mutate(change,f,log){
