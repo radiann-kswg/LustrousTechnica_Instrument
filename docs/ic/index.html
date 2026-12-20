@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC図鑑 | Lustrous Technica Instrument</title>
-<meta name="description" content="7400・4000 シリーズの IC を型番、機能、入手しやすさから検索。各型番の使用例と内部構造へ。">
+<meta name="description" content="7400・4000 シリーズと VariousDIP の IC を型番、機能、入手しやすさから検索。機能分類ごとに系列を混ぜて並べ、各型番の使用例へ。">
 <link rel="canonical" href="https://lustrous-tech.radiann6631.net/ic/">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap">
@@ -15,8 +15,8 @@
 <body><main>
 <nav><a href="../">← 製品サイト</a><span> Lustrous Technica Instrument</span></nav>
 <header class="mast">
-<div><div class="over">LOGIC IC &nbsp; / &nbsp; 7400 + 4000</div>
-<h1>IC図鑑</h1><p>汎用ロジック IC の機能と入手しやすさを調べる</p></div>
+<div><div class="over">DIP IC &nbsp; / &nbsp; 7400 + 4000 + VARIOUS</div>
+<h1>IC図鑑</h1><p>汎用 DIP IC の機能と入手しやすさを機能分類ごとに調べる</p></div>
 <svg viewBox="0 0 308 140" width="308" aria-hidden="true" fill="none" stroke="currentColor">
 <defs>
 <g id="wire"><path d="M0 0v-12l12-12v-13"/><circle cx="12" cy="-40" r="3"/></g>
@@ -41,6 +41,7 @@
 </div>
 <div class="summary"><output id="count" aria-live="polite">図鑑を読み込んでいます…</output><button id="reset" hidden>条件をクリア</button></div>
 <noscript>検索には JavaScript が必要です。<a href="../">製品サイトへ戻る</a></noscript>
+<p id="sourcing" hidden></p>
 <div id="results" tabindex="-1"></div>
 <div class="pages" id="pages"></div>
 <footer>

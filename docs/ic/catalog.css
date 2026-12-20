@@ -103,3 +103,5 @@ footer{margin-top:48px;border-top:3px solid var(--ink);box-shadow:inset 0 4px 0 
   tr{border-top:none;border-bottom:1px solid var(--line)}
 }
 .choice.empty[aria-pressed=false]{opacity:.68}
+.group th{padding:20px 12px 8px;border-bottom:2px solid var(--line);font:600 12px/1.4 var(--mono);letter-spacing:.16em;color:var(--lamp)}
+@media(max-width:680px){.group{display:block;border-top:none;padding:18px 0 0}.group th{padding:0 0 6px}}

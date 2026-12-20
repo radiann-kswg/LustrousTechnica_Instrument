@@ -51,9 +51,46 @@ async function apiGet(url) {
     await wait(seconds*1000);
   }
 }
-async function series(n, apiRead) {
-  const collection = n+'SeriesCollection';
-  const structures = n===7400?'7400SeriesStructure':'4000SeriesStructure';
+// Pages only. Keep store names, checks and prices out of the catalog and Project.
+export function sourcingIndex(doc, markdown) {
+  assert.equal(doc.Schema,1,'Unknown sourcing schema');
+  assert(Array.isArray(doc.Parts) && doc.Parts.length>0,'Missing sourcing parts');
+  assert(markdown.includes('<a name="ccp8"></a>'),'Missing BOM link target');
+  const index=new Map(), seen=new Set();
+  const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-z0-9_-]+)"><\/a>/g)].map(m=>m[1]));
+  for(const {Series,PartNumber:p,Routes} of doc.Parts) {
+    assert(['7400','4000','VariousDIP'].includes(Series),'Unknown sourcing series');
+    if(Series==='VariousDIP') continue;
+    assert(typeof p==='string' && (Series==='7400'?/^74x\d+$/:/^4\d{3,4}$/).test(p));
+    assert(!seen.has(p),'Duplicate sourcing part');
+    seen.add(p);
+    assert(Array.isArray(Routes) && Routes.every(r=>['single','kit','grabbag','unknown'].includes(r.Kind)));
+    const single=Routes.some(r=>r.Kind==='single' && r.Basis==='order' && Array.isArray(r.Items) &&
+      r.Items.some(i=>['exact','notation','family','received'].includes(i.Match)));
+    const pack=Routes.some(r=>r.Kind==='kit'||r.Kind==='grabbag');
+    if(!single && !pack) continue;
+    assert(anchors.has(p),'Missing sourcing link target '+p);
+    index.set(p,single?'single':'other');
+  }
+  return index;
+}
+
+// Public source collections. Only the first two feed the Project cards; VariousDIP is Pages only.
+const specs = [
+  {n:7400,label:'7400 系',collection:'7400SeriesCollection',structures:'7400SeriesStructure',
+    master:'overview/7400_series_ic_overview.json',min:743,part:/^74x\d+$/},
+  {n:4000,label:'4000 系',collection:'4000SeriesCollection',structures:'4000SeriesStructure',
+    master:'overview/4000_series_ic_overview.json',min:140,part:/^4\d{3,4}$/},
+  // Rows without a verified function, category and rarity stay off the site.
+  {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',
+    master:'overview/various_dip_series_ic_overview.json',min:50,part:/^[A-Z0-9]+$/,verifiedOnly:true}
+];
+// Pages order: function category, description, then series and part number.
+const collator = new Intl.Collator('ja',{numeric:true});
+export const byFunction = (a,b)=>collator.compare(a.c,b.c)||collator.compare(a.d,b.d)||
+  specs.findIndex(x=>x.n===a.n)-specs.findIndex(x=>x.n===b.n)||collator.compare(a.p,b.p);
+
+async function series({n,label,collection,structures,master,min,part,verifiedOnly}, apiRead, read, pages) {
   const source = api+collection;
   const commit = await apiRead(source+'/commits/main');
   const rev = commit.sha;
@@ -64,35 +101,49 @@ async function series(n, apiRead) {
     return new Map(result.tree.map(x=>[x.path,x]));
   }
   const root = await tree(collection,rev);
-  const sub = root.get('structures');
-  assert(sub?.type==='commit');
-  const master = 'overview/'+n+'_series_ic_overview.json';
+  const sub = structures && root.get('structures');
+  assert(!structures || sub?.type==='commit');
   const raw = 'https://raw.githubusercontent.com/radiann-kswg/'+collection+'/'+rev+'/';
   const usage = await tree(collection,root.get('usage').sha,true);
-  const parts = await tree(structures,sub.sha,true);
-  const [records, license] = await Promise.all([get(raw+master), get(raw+'LICENSE',true)]);
+  const parts = structures ? await tree(structures,sub.sha,true) : new Map();
+  const [records, license] = await Promise.all([read(raw+master), read(raw+'LICENSE',true)]);
   assert(license.startsWith('MIT License') && license.includes('radiann-kswg'));
-  assert(records.length >= (n===7400?743:140),'Review missing or removed part numbers');
-  const info = {n,collection,structures,rev,sub:sub.sha,master,date:commit.commit.committer.date.slice(0,10)};
-  const rows = records.map(({PartNumber:p,Description_JP:d,Category:c,Rarity:r})=>{
-    assert(typeof p==='string' && (n===7400?/^74x\d+$/:/^4\d{3,4}$/).test(p));
+  const info = {n,label,collection,structures,rev,sub:sub?.sha,master,date:commit.commit.committer.date.slice(0,10)};
+  const listed = verifiedOnly ? records.filter(x=>x.Verified===true && x.Category && x.Description_JP && x.Rarity) : records;
+  assert(listed.length >= min,'Review missing or removed part numbers');
+  const rows = listed.map(({PartNumber:p,Description_JP:d,Category:c,Rarity:r})=>{
+    assert(typeof p==='string' && part.test(p));
+    assert(/^\d\d_[a-z_]+$/.test(c),'Unknown category '+p);
     assert(typeof d==='string' && d.trim() && d.length<150 && !/[\r\n]/.test(d));
     const dir = n===7400?c:'parts';
     assert(/^[\w.-]+$/.test(dir) && usage.get(dir+'/'+p+'/'+p+'.md')?.type==='blob','Missing usage '+p);
-    return {p,d,r:r||'',level:levelOf(r),dir,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
+    return {p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
   });
-  assert(rows.some(x=>x.structure),'Check structure paths');
-  return {info,rows,license};
+  assert(!structures || rows.some(x=>x.structure),'Check structure paths');
+  let sourcing;
+  if(pages && n===7400 && root.has('sourcing')) {
+    assert.equal(root.get('sourcing').type,'tree');
+    const prefix=raw+'sourcing/dip_ic_sourcing.';
+    sourcing=sourcingIndex(await read(prefix+'json'),await read(prefix+'md',true));
+  }
+  return {info,rows,license,sourcing};
 }
-export async function catalog(apiRead=apiGet) {
-  const sets = [await series(7400,apiRead),await series(4000,apiRead)];
+export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
+  const sets = [];
+  for(const spec of specs.slice(0,pages?specs.length:2)) sets.push(await series(spec,apiRead,read,pages));
   const rows = sets.flatMap(x=>x.rows);
   assert.equal(new Set(rows.map(x=>x.p)).size,rows.length,'Duplicate part number');
-  assert.equal(sets[0].license.trim(),sets[1].license.trim(),'Review licenses');
+  for(const x of sets) assert.equal(x.license.trim(),sets[0].license.trim(),'Review licenses');
+  if(pages) rows.sort(byFunction);
+  const routes=sets[0].sourcing;
+  if(routes) {
+    for(const row of rows) if(routes.has(row.p)) row.s=routes.get(row.p);
+    assert(rows.some(row=>row.s),'No matching sourcing records');
+  }
   return {sources:sets.map(x=>x.info),levels:levels.map(x=>x[0]),rows,license:sets[0].license};
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const data=await catalog();
+  const data=await catalog(apiGet,{pages:true});
   const json=JSON.stringify(data);
   console.log({parts:data.rows.length,structures:data.rows.filter(x=>x.structure).length,
     levels:levels.map((_,i)=>data.rows.filter(x=>x.level===i).length)});
