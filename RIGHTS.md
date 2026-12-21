@@ -9,6 +9,7 @@
 | 利用したいもの | 確認先 |
 | --- | --- |
 | 本体の README・ガイド・要件書・用語集、照合や同期のコード、サイトの文章・図版・デザイン | 本体独自の著作物に対する一括の再利用許諾は設けていません。個別に明示された条件、第三者の利用条件、適用される法令などを確認してください。 |
+| ラストラステクニカ・インストゥルメントのロゴ（紋章）と、製品の各リポジトリの `docs/brand/` にある写し | [brand/README.md](brand/README.md) の表示に従い、[CC BY-NC 4.0（表示・非営利）](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供されています。各製品の MIT License の対象には含まれません。 |
 | Project の説明、製品カード、Issue・PR の本文、コメント、添付資料 | 投稿者、転載元と個別の利用条件を確認してください。カードへの掲載やリポジトリの連携によって、他の製品の条件は適用されません。 |
 | 製品のコード、技術文書、回路図、基板設計 | 下表の各製品の LICENSE と README、対象ファイルの注記を確認してください。 |
 | 数字の資料・引用・翻訳 | [CheatSheet-of_Numbers の LICENSE](https://github.com/radiann-kswg/CheatSheet-of_Numbers/blob/main/LICENSE) と各項目の出典を確認してください。 |

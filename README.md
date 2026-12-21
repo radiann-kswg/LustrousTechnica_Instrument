@@ -1,3 +1,5 @@
+<a href="brand/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/LustrousTechnica-Instrument-light.svg"><img src="brand/LustrousTechnica-Instrument.svg" alt="LustrousTechnica Instrument" width="64" align="right"></picture></a>
+
 # LustrousTechnica_Instrument - ラストラステクニカ・インストゥルメント feat. RadianN_kswg
 
 Meaning forever as lustrous, our machines' signals continue.
@@ -173,3 +175,5 @@ flowchart LR
 ## ライセンス
 
 本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード・DIP の IC）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+
+ロゴ（紋章）の正本は [brand/](brand/README.md) にあり、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。製品の各リポジトリに置いた写しも、それぞれの MIT License の対象に含みません。
