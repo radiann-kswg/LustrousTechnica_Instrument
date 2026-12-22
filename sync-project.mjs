@@ -141,7 +141,21 @@ function attach({source,restore}) {
 }
 
 export { projectId, project, query, items, catalog };
-function catalog(drafts) {
+// Custom DIP models have both fields. They belong to neither the product nor the IC sync.
+export function splitModels(drafts) {
+  const models=new Set(), other=[];
+  for(const d of drafts){
+    if(d.series?.name!=='7Vn4' || !d.part){other.push(d);continue}
+    const p=d.part.text;
+    assert(d.type==='DRAFT_ISSUE' && !d.isArchived && !d.rarity && d.content &&
+      !d.content.body?.includes('lti-ic:') && /^7V[345]4(AL|IS)(00|02|04|900)P$/.test(p) &&
+      !models.has(p),'Check 7Vn4 model drafts');
+    models.add(p);
+  }
+  return {models,other};
+}
+
+function catalog({models,other}) {
   const text = readFileSync(new URL('README.md', import.meta.url), 'utf8');
   const groups = text.split(/^## 製品一覧\r?$/m)[1].split(/^## /m)[0].split(/^### /m).slice(1);
   const expected = new Map();
@@ -153,7 +167,8 @@ function catalog(drafts) {
   assert.equal(expected.size, 21, 'Review product baseline');
   const seen = new Set();
   let invalid = 0;
-  for (const d of drafts) {
+  console.log('7Vn4: %d/24 models',models.size);
+  for (const d of other) {
     if(d.part && !d.series && d.content?.body?.includes('<!-- lti-ic:'+(d.part.text.startsWith('74x')?'7400':'4000')+':'+d.part.text+':')) continue;
     if(d.part || d.rarity){ invalid++; continue; }
     const name = d.content?.title, product = expected.get(name);
@@ -162,7 +177,7 @@ function catalog(drafts) {
     else seen.add(name);
   }
   console.log('Catalog: %d/%d valid, %d to review',seen.size,expected.size,invalid);
-  return !invalid && seen.size === expected.size;
+  return !invalid && seen.size === expected.size && models.size===24;
 }
 
 function test() {
@@ -173,6 +188,13 @@ function test() {
   const reopened = {...old,id:'again',timelineItems:{nodes:[{createdAt:now}]}};
   const card = {id:'card',type:'PULL_REQUEST',content:{id:'open'},status:{name:'Ready'}};
   const draft = {type:'DRAFT_ISSUE',content:{title:'product'}};
+  const model={...draft,series:{name:'7Vn4'},part:{text:'7V34AL04P'}};
+  const product={...draft,series:model.series};
+  assert.deepEqual(splitModels([model,product]).other,[product]);
+  assert.throws(()=>splitModels([model,model]));
+  for(const change of [{part:{text:'74x04'}},{isArchived:true},{rarity:{name:'Common'}},
+    {content:{body:'<!-- lti-ic:7400:74x04: -->'}},{type:'ISSUE'}])
+    assert.throws(()=>splitModels([{...model,...change}]));
   assert.deepEqual(compare([old,open,short,reopened],[card,draft]).pending.map(p=>p.source.id),['short','again']);
   assert.equal(compare([open],[{...card,isArchived:true}]).pending[0].restore,'card');
   assert.equal(compare([open],[{...card,status:{name:'Done'}}]).conflicts.length,1);
@@ -200,7 +222,7 @@ function run() {
     result = compare(entries,items());
     console.log('After write: %d pending, %d conflicts',result.pending.length,result.conflicts.length);
   }
-  if (daily && !catalog(result.drafts)) process.exitCode = 3;
+  if (daily && !catalog(splitModels(result.drafts))) process.exitCode = 3;
   if (result.pending.length || result.conflicts.length) process.exitCode = 2;
 }
 

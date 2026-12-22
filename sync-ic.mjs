@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {appendFileSync,readFileSync,existsSync,openSync,closeSync,unlinkSync} from 'node:fs';
 import {setTimeout as pause} from 'node:timers/promises';
 import {catalog,levels,base} from './ic-catalog.mjs';
-import {projectId,project,query,items,catalog as products} from './sync-project.mjs';
+import {projectId,project,query,items,catalog as products,splitModels} from './sync-project.mjs';
 
 const mode=process.argv[2];
 assert(process.argv.length<=3 && [undefined,'--pilot','--apply','--test','--initial'].includes(mode));
@@ -16,14 +16,16 @@ function fields(){
   const f=Object.fromEntries(p.fields.nodes.map(x=>[x.name,x]));
   assert(f.PartNumber.dataType==='TEXT' && f.Rarity.dataType==='SINGLE_SELECT');
   assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),levels.map(x=>x.slice(0,2)));
-  const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
+  checkViews(new Map(p.views.nodes.map(v=>[v.number,v.filter])));
+  return f;
+}
+function checkViews(views){
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
-  // #9 keeps `has:repo` on purpose (owner decision 2026-12-20): it lists series work from issues and PRs, not product drafts.
-  assert(views.get(9)==='has:系列 no:PartNumber has:repo' && views.get(10)==='has:PartNumber','Check catalog views');
-  for(const [number,filter] of views) if(number!==9 && number!==10)
+  const models='系列:7Vn4 has:PartNumber';
+  assert(views.get(9)===models && views.get(11)===models && views.get(10)==='has:PartNumber','Check catalog views');
+  for(const [number,filter] of views) if(![9,10,11].includes(number))
     assert(filter?.split(' ').includes('no:PartNumber'),`Check issue views: #${number}`);
-  return f;
 }
 
 const hash=(title,body)=>createHash('sha256').update(title+'\n'+body).digest('hex').slice(0,20);
@@ -48,7 +50,7 @@ function plan(expected,rows){
     const {body,title}=item.content;
     const tag=body.match(/\n\n<!-- lti-ic:(7400|4000):([0-9x]+):([0-9a-f]{20}) -->$/);
     if(!tag){
-      assert(item.series&&!item.part&&!item.rarity&&!body.includes('lti-ic:'),'Unclassified draft');
+      assert(item.series&&(!item.part||item.series.name==='7Vn4')&&!item.rarity&&!body.includes('lti-ic:'),'Unclassified draft');
       other.push(item);
       continue;
     }
@@ -63,17 +65,22 @@ function plan(expected,rows){
     if(!item.part || value!==want.rank || item.status || body!==want.body)changes.push({want,item});
   }
   for(const want of expected.values())if(!seen.has(want.p))changes.push({want});
-  return {changes,other};
+  return {changes,drafts:splitModels(other)};
 }
 function inspect(expected){
-  const {changes,other}=plan(expected,items());
-  assert(products(other),'Check product drafts');
+  const {changes,drafts}=plan(expected,items());
+  assert(products(drafts),'Check product drafts');
   console.log('IC: %d/%d valid, %d missing, %d to repair',expected.size-changes.length,expected.size,
     changes.filter(x=>!x.item).length,changes.filter(x=>x.item).length);
   return changes;
 }
 
 function test(){
+  const views=new Map([[7,'no:PartNumber'],[8,'no:PartNumber'],[9,'系列:7Vn4 has:PartNumber'],
+    [10,'has:PartNumber'],[11,'系列:7Vn4 has:PartNumber']]);
+  checkViews(views);
+  for(const [n,filter] of [[9,'has:系列 no:PartNumber has:repo'],[10,''],[11,'has:PartNumber'],[12,'has:repo']])
+    assert.throws(()=>checkViews(new Map(views).set(n,filter)));
   const target=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates'},{n:7400,collection:'7400SeriesCollection'});
   const structured=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates',structure:true},
     {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructure',sub:'pinned'});
@@ -94,6 +101,11 @@ function test(){
   assert.equal(diff({type:'PULL_REQUEST',content:{id:'pr'}},draft).length,0);
   assert.equal(diff({type:'ISSUE',content:{id:'is'},series:{name:'自作CPU'}},draft).length,0);
   assert.throws(()=>diff({type:'ISSUE',content:{id:'is'},part:{text:'74x00'}},draft));
+  const model={type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V54IS900P'},content:{body:''}};
+  assert.equal(diff(model,draft).length,0);
+  assert.throws(()=>diff(model,model,draft));
+  assert.throws(()=>diff({...model,part:{text:'74x00'}},draft));
+  assert.throws(()=>diff({...model,series:{name:'other'}},draft));
   console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series');
 }
 const gitFile=name=>execFileSync('git',['rev-parse','--git-path',name],{encoding:'utf8'}).trim();

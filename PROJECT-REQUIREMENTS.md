@@ -1,6 +1,6 @@
 # GitHub Projects 運用要件
 
-[Project #1](https://github.com/users/radiann-kswg/projects/1) · [主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) · [全件](https://github.com/users/radiann-kswg/projects/1/views/8) · [製品一覧](https://github.com/users/radiann-kswg/projects/1/views/9) · [IC図鑑](https://github.com/users/radiann-kswg/projects/1/views/10) · [用語集](GLOSSARY.md) · [カタログの更新手順](CONTRIBUTING.md)
+[Project #1](https://github.com/users/radiann-kswg/projects/1) · [主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) · [全件](https://github.com/users/radiann-kswg/projects/1/views/8) · [製品(独自DIP IC)一覧](https://github.com/users/radiann-kswg/projects/1/views/9) · [IC図鑑](https://github.com/users/radiann-kswg/projects/1/views/10) · [用語集](GLOSSARY.md) · [カタログの更新手順](CONTRIBUTING.md)
 
 2026-12-14 改訂（2026-12-17 に系列 PenchantManufacture を追加）。Project #1 で「何を作っているか」「次に何を進めるか」「製品には何があるか」を別々に確認できるようにする。製品カードはカタログ、Issue と PR は作業の記録として集計する。
 
@@ -55,7 +55,9 @@
 | --- | --- | --- |
 | 主要案件 #7（先頭） | `focus:Featured no:系列 no:PartNumber` | 状態別ボード。タイトル・所属・担当・優先度を確認する |
 | 全件 #8 | `no:系列 no:PartNumber` | 権限内の案件を期間・担当・優先度の未指定を含めて表示。所属、状態、優先度、担当、Focus を編集・確認する |
-| 製品一覧 #9 | `has:系列` | 表を系列別にグループ化し、各製品から公開リポジトリへ進める |
+| 製品(独自DIP IC)一覧 #9 | `系列:7Vn4 has:PartNumber` | 7Vn4 の独自 DIP IC を型番ごとに確認する |
+| IC図鑑 #10 | `has:PartNumber` | 型番のあるカードを表示する。7Vn4 も含む |
+| 7Vn4モデル #11 | `系列:7Vn4 has:PartNumber` | #9 と同じ 24 型番を表示する |
 | 既存の補助ビュー | 期間別、優先度別、ロードマップ、レビュー待ち、自分の担当 | 既存の条件を維持し、製品カードを除外する |
 
 Project 説明は製品・ガイドへの入口と系列別件数を保ち、主要案件・全件・製品一覧へのリンクと Done の影響を示す。主要案件が空でも全件へ移れるようにする。色・ホバー・ドラッグだけに依存せず、表の選択欄からも変更できることを確認する。[GitHub のフィルター仕様](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)に従い、絞り込み中の追加で意図しない欄が設定されないよう、通常案件は全件側か自動取り込みから登録する。
@@ -119,7 +121,7 @@ GitHub CLI と Node.js を利用する。実行は許可された端末に限定
 | A7 | ページ境界、同時追加、再試行 | 全ページを再取得し、二重登録せず既存値を保持 |
 | A8 | 定時実行の欠落と復旧 | 次の正常実行で漏れを補い、確認日時・件数・差異を記録 |
 | A9 | 閲覧者と権限のある担当者で #1 を比較 | 非公開の中身は許可された担当者のみ閲覧できる |
-| A10 | 製品一覧、全件、主要案件を切り替える | 製品は系列別 2・2・4・7・3・3 の計 21 枚。製品の混入 0 件。Draft PR は全件側に残る |
+| A10 | 独自 DIP IC 一覧、全件、主要案件を切り替える | #9 と #11 は 7Vn4 の 24 枚。製品は別途、系列別 2・2・4・7・3・3 の計 21 枚を照合。案件への製品の混入 0 件。Draft PR は全件側に残る |
 
 ## 7. 導入・停止の手順
 
@@ -152,8 +154,8 @@ GitHub CLI と Node.js を利用する。実行は許可された端末に限定
 ### R8　ビューと既存の同期処理
 
 - 「IC図鑑」は `has:PartNumber` を条件にした表とし、Rarity でグループ化する。型番とレア度を確認できるようにする。図鑑カードは系列、Focus、Status、Priority、Iteration を空欄に保ち、Issue 化しない。
-- R3 の案件ビュー全 8 件に `no:PartNumber` を追加した。製品一覧 #9 は `has:系列` を維持する。Draft PR は案件に残す。
-- `sync-project.mjs --daily` と `sync-ic.mjs` を併用し、下書きを製品・図鑑・未分類に分け、両方の識別欄があるもの、どちらもないもの、想定外の型番を異常として報告する。元の Issue・PR に付いた系列は異常に数えず、PartNumber が付いたものと、状態が元と食い違うものだけを案件の食い違いとして報告する。製品 21 枚の検査を維持し、案件同期では図鑑に書き込まない。
+- 2026-12-22 の照合時点で、全 9 ビューのうち #9・#11 は 7Vn4 専用、#10 は型番全体を表示する。旧 #9 と同じ条件（`has:系列 no:PartNumber has:repo`）のビューはない。残る 6 ビューでは `no:PartNumber` を検査する。Draft PR は案件に残す。
+- `sync-project.mjs --daily` と `sync-ic.mjs` を併用し、製品 21 枚、図鑑 883 枚、7Vn4 の 24 枚を分けて照合する。系列・型番の併記は 7Vn4 の独自 DIP IC（7V34・7V44・7V54 の AL・IS、各 00・02・04・900、末尾 P）に限る。重複・欠落・図鑑の識別子やレアリティとの混在・未分類を異常として報告する。独自 DIP IC は図鑑の書き込み対象から除く。元の Issue・PR に付いた系列は異常に数えず、PartNumber が付いたものと、状態が元と食い違うものだけを案件の食い違いとして報告する。案件同期では図鑑に書き込まない。
 
 ### R9　初回登録と日次同期の要件
 
