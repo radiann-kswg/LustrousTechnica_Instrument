@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IC図鑑 | Lustrous Technica Instrument</title>
-<meta name="description" content="7400・4000 シリーズと VariousDIP の IC を型番、機能、入手しやすさから検索。機能分類ごとに系列を混ぜて並べ、各型番の使用例へ。">
+<meta name="description" content="7400・4000 シリーズと VariousDIP の IC を型番・メーカー・機能で検索。番号、カテゴリ、レアリティで並べ替え、実型番とメーカーごとの入手しやすさを確認できます。">
 <link rel="canonical" href="https://lustrous-tech.radiann6631.net/ic/">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Zen+Kaku+Gothic+New:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="catalog.css">
-<script defer src="catalog.js"></script>
+<link rel="stylesheet" href="catalog.css?v=2">
+<script type="module" src="catalog.js?v=2"></script>
 </head>
 <body><main>
 <nav><a href="../">← 製品サイト</a><span> Lustrous Technica Instrument</span></nav>
 <header class="mast">
 <div><div class="over">DIP IC &nbsp; / &nbsp; 7400 + 4000 + VARIOUS</div>
-<h1>IC図鑑</h1><p>汎用 DIP IC の機能と入手しやすさを機能分類ごとに調べる</p></div>
+<h1>IC図鑑</h1><p>型番から DIP IC の機能と入手しやすさを調べる</p></div>
 <svg viewBox="0 0 308 140" width="308" aria-hidden="true" fill="none" stroke="currentColor">
 <defs>
 <g id="wire"><path d="M0 0v-12l12-12v-13"/><circle cx="12" cy="-40" r="3"/></g>
@@ -33,19 +33,32 @@
 <div class="controls" hidden id="controls">
 <div class="bar">
 <label class="search"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" id="q" aria-label="型番・機能を検索" placeholder="型番・機能を検索　例 74x00、カウンタ"></label>
+<input type="search" id="q" aria-label="型番・メーカー・機能を検索" placeholder="型番・メーカー・機能　例 SN74HC138N"></label>
 <div class="switch" id="series" role="group" aria-label="シリーズ"></div>
 </div>
-<div class="line"><b>レアリティ</b><span>小口での入手性 · クリックで絞り込み</span></div>
+<div class="line"><b>レアリティ</b><span>汎用型番の入手しやすさで絞り込み</span></div>
 <div id="levels" role="group" aria-label="レアリティ"></div>
 </div>
-<div class="summary"><output id="count" aria-live="polite">図鑑を読み込んでいます…</output><button id="reset" hidden>条件をクリア</button></div>
+<div class="summary">
+<output id="count" aria-live="polite">図鑑を読み込んでいます…</output>
+<button id="reset" hidden>条件をクリア</button>
+<div id="sorting" hidden>
+<label for="sort">並べ替え</label>
+<select id="sort">
+<option value="category">カテゴリ順</option>
+<option value="number">番号順</option>
+<option value="rarity">レアリティ順</option>
+</select>
+<button id="direction" type="button"></button>
+</div>
+</div>
 <noscript>検索には JavaScript が必要です。<a href="../">製品サイトへ戻る</a></noscript>
 <p id="sourcing" hidden></p>
 <div id="results" tabindex="-1"></div>
 <div class="pages" id="pages"></div>
 <footer>
-<p>レアリティは汎用型番ごとの目安です。6 段の表示とともに元の区分を記載しています。実際の在庫や互換性は各メーカー・販売店の資料をご確認ください。</p>
+<p>汎用型番のレアリティは、小口での入手しやすさを表します。絞り込みには 6 段階の表示を使い、レアリティ順では元の 10 区分を使います。昇順では入手しやすいものから並びます。</p>
+<p>サブレアリティは、公開の入手先一覧にある実型番とメーカーの組ごとに、メーカー資料や販売情報から判定した目安です（2026年12月22日調査）。根拠を確認できた組だけを掲載しています。現在の在庫や互換性はメーカー・販売店にご確認ください。</p>
 <div id="sources"></div>
 <p><a href="https://github.com/radiann-kswg/LustrousTechnica_Instrument/blob/main/RIGHTS.md">ライセンスと権利の案内</a> · <a href="../">製品サイト</a></p>
 <details><summary>収録データの著作権表示と MIT License</summary><pre id="license"></pre></details>

@@ -1,4 +1,4 @@
-'use strict';
+import {searchRows, sortRows} from './results.mjs';
 const byId = id => document.getElementById(id);
 function el(tag,text,cls) {
   const node = document.createElement(tag);
@@ -13,7 +13,6 @@ function link(text,href,cls) {
 }
 const tones=['#d2ccc5','#80db95','#83c1ff','#fadb69','#ff9959','#ff9ac4'];
 const base='https://github.com/radiann-kswg/';
-const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
 // Function categories of the masters (shared by all series); unknown codes fall back to the code itself.
 const categories={'01_buffers_inverters':'バッファ・インバータ','02_nand_and_gates':'NAND・AND ゲート','03_nor_or_gates':'NOR・OR ゲート',
   '04_xor_xnor_gates':'XOR・XNOR ゲート','05_flipflops_latches':'フリップフロップ・ラッチ','06_encoders_decoders':'エンコーダ・デコーダ',
@@ -22,16 +21,30 @@ const categories={'01_buffers_inverters':'バッファ・インバータ','02_na
   '14_system_controllers_timing':'システム制御・タイミング','15_interfaces_links':'インターフェース・通信','16_analog_mixed_signal':'アナログ・混在信号',
   '17_expanders':'エキスパンダ','18_carry_generators':'キャリージェネレータ','99_other':'その他'};
 const categoryName=c=>categories[c]||c;
-function matches(x,term){
-  // A family prefix is only a search hint. Keep 74x4051 and 4051 distinct.
-  const ttl=term.match(/^(?:sn|hd|tc|mc|dm)?74(?:hc|hct|ls|als|s|f|ac|act|ahc|ahct|lv|lvc|v|c|as)?(\d{2,5})[a-z]*$/);
-  if(ttl) return x.p==='74x'+ttl[1];
-  const cmos=term.match(/^(?:cd|mc1?|hef|tc)(4\d{3,4})[a-z]*$/);
-  return cmos?x.p===cmos[1]:x.search.includes(term);
+function variantList(variants,open,gradeLevels){
+  const details=el('details',null,'variants');
+  details.open=open;
+  details.append(el('summary','実型番別のサブレアリティ（'+variants.length+'件）'));
+  for(const {mpn,maker,grade,source} of variants) {
+    const item=el('div'), name=el('strong',mpn);
+    name.append(el('span',maker,'sub'));
+    const rating=el('span',grade,'rank');
+    rating.style.setProperty('--tone',tones[gradeLevels.get(grade)]||tones[0]);
+    const ref=link('根拠',source);
+    ref.rel='noreferrer';
+    ref.setAttribute('aria-label',mpn+'（'+maker+'）の査定根拠');
+    item.append(name,rating,ref);
+    details.append(item);
+  }
+  return details;
 }
-function start({rows,sources,levels,license}) {
+function start({rows,sources,levels,grades,license}) {
   const query=byId('q'), results=byId('results'), size=30;
+  const sort=byId('sort'), direction=byId('direction');
   const params=new URLSearchParams(location.search);
+  if(['number','rarity'].includes(params.get('sort'))) sort.value=params.get('sort');
+  let descending=params.get('dir')==='desc';
+  const gradeLevels=new Map(rows.map(x=>[x.r,x.level]));
   const families=['',...sources.map(x=>String(x.n))];
   let family=families.includes(params.get('series'))?params.get('series'):'';
   let selected=levels.indexOf(params.get('rarity')), page=0;
@@ -74,14 +87,12 @@ function start({rows,sources,levels,license}) {
   const position=el('span');
   byId('pages').append(position);
   const next=makeButton('pages','次へ →',()=>move(1));
-  const data=rows.map(x=>{
-    const src=sources.find(s=>s.n===x.n);
-    return {...x,src,search:normalize(x.p+' '+x.d+' '+x.r)};
-  });
+  const data=rows.map(x=>({...x,src:sources.find(s=>s.n===x.n)}));
   function render(){
-    const terms=normalize(query.value).split(/\s+/);
-    const found=data.filter(x=>(!family||String(x.src.n)===family) && terms.every(t=>matches(x,t)));
-    const list=found.filter(x=>selected<0||x.level===selected);
+    const found=searchRows(data,query.value).filter(x=>!family||String(x.n)===family);
+    const list=sortRows(found.filter(x=>selected<0||x.level===selected),sort.value,descending,grades);
+    direction.textContent=descending?'↓ 降順':'↑ 昇順';
+    direction.setAttribute('aria-label',descending?'降順、昇順に切り替え':'昇順、降順に切り替え');
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',family===families[i]));
     options.forEach((b,i)=>{
       b.setAttribute('aria-pressed',selected===i);
@@ -90,7 +101,7 @@ function start({rows,sources,levels,license}) {
       b.classList.toggle('empty',count===0);
     });
     byId('count').replaceChildren(el('span',list.length,'num'),' 件 / 全 '+rows.length+' 型番');
-    byId('reset').hidden=!(family||query.value||selected>=0);
+    byId('reset').hidden=!(family||query.value||selected>=0||sort.value!=='category'||descending);
     const pages=Math.ceil(list.length/size);
     byId('pages').hidden=pages<=1;
     position.textContent=(page+1)+' / '+pages;
@@ -106,8 +117,8 @@ function start({rows,sources,levels,license}) {
     for(const title of ['型番','機能','レアリティ / 元の区分','資料']) header.append(el('th',title));
     const tbody=table.createTBody();
     let group;
-    for(const {p,d,r,level,dir,c,structure,src,s} of list.slice(page*size,(page+1)*size)) {
-      if(c!==group) {
+    for(const {p,d,r,level,dir,c,structure,src,s,variants,open} of list.slice(page*size,(page+1)*size)) {
+      if(sort.value==='category' && c!==group) {
         group=c;
         const heading=el('th',categoryName(c));
         heading.colSpan=4;
@@ -120,7 +131,10 @@ function start({rows,sources,levels,license}) {
       th.scope='row';
       th.append(link(p,usage,'part'),el('div',src.label,'sub'));
       row.append(th);
-      row.insertCell().textContent=d;
+      const description=row.insertCell();
+      if(sort.value!=='category') description.append(el('div',categoryName(c),'sub'));
+      description.append(d);
+      if(variants) description.append(variantList(variants,open,gradeLevels));
       const rank=el('span',levels[level]||'未判定','rank');
       rank.style.setProperty('--tone',tones[level]||tones[0]);
       row.insertCell().append(rank,el('span',r,'sub'));
@@ -142,14 +156,22 @@ function start({rows,sources,levels,license}) {
     if(family)url.searchParams.set('series',family);
     if(selected>=0)url.searchParams.set('rarity',levels[selected]);
     if(query.value)url.searchParams.set('q',query.value);
+    if(sort.value!=='category')url.searchParams.set('sort',sort.value);
+    if(descending)url.searchParams.set('dir','desc');
     if (url.href!==location.href) history.replaceState(null,'',url);
     render();
   }
   query.oninput=refresh;
-  byId('reset').onclick=()=>{query.value='';family='';selected=-1;refresh();query.focus()};
+  sort.onchange=refresh;
+  direction.onclick=()=>{descending=!descending;refresh()};
+  byId('reset').onclick=()=>{
+    query.value='';family='';selected=-1;sort.value='category';descending=false;
+    refresh();query.focus();
+  };
   byId('controls').hidden=false;
+  byId('sorting').hidden=false;
   render();
 }
-fetch('catalog.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
+fetch('catalog.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
   byId('count').textContent='図鑑を読み込めませんでした。ページを再読み込みしてください。';
 });

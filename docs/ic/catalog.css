@@ -10,9 +10,9 @@ nav span{letter-spacing:.04em}
 .over{letter-spacing:.15em;font-size:12px}
 h1{margin:9px 0;font-size:clamp(38px,6vw,58px)}
 p{margin:0}.mast p,.line span,.sub,footer{color:#beaFA0}
-button,input{font:inherit;color:inherit;background:none;border:none}
+button,input,select{font:inherit;color:inherit;background:none;border:none}
 button{cursor:pointer;border-radius:6px;transition:background-color .15s,border-color .15s}
-button:focus-visible,input:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
 .search,.switch,.choice,.pages button{background:var(--panel);border:1px solid var(--line);border-radius:7px}
 .search{flex:1;padding:0 15px;color:var(--mute)}
 input{width:100%;min-width:0;height:52px;color:var(--ink);outline:none!important}
@@ -31,6 +31,10 @@ input::placeholder{color:#b0a397}
 .choice span{min-height:2.9em}
 .summary{margin:32px 0 12px;min-height:42px;font-size:14px}
 .num{font-size:24px}#reset{color:var(--lamp);padding:8px}
+#sorting{display:flex;align-items:center;gap:8px;margin-left:auto}
+#sorting label{font-size:13px;color:var(--mute);margin-right:4px}
+#sorting select,#direction{min-height:42px;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+#direction{color:var(--lamp)}
 #results{scroll-margin:20px}
 table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}
 th,td{border-bottom:1px solid var(--line);padding:14px 12px}
@@ -39,11 +43,20 @@ thead th{color:#beafA0;font-size:13px;background:var(--panel);white-space:nowrap
 .rank{color:var(--tone)}.rank:before{margin-right:7px}
 td:nth-child(3){width:25%}td:last-child{white-space:nowrap}
 td a{display:inline-block;padding:8px 0}td a+a{margin-left:15px}
+.variants{font-size:13px;margin-top:4px}
+.variants summary{cursor:pointer;color:var(--lamp);padding:5px 0}
+.variants>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:6px 0;border-top:1px solid var(--line)}
+.variants strong{font:600 13px/1.5 var(--mono);overflow-wrap:anywhere;margin-right:auto}
+.variants .sub{display:block}
+.variants a{padding:6px 0}
+tr:has(.variants[open])>*{vertical-align:top}
 .pages{justify-content:center;margin-top:24px;font:500 14px var(--mono)}
 button:disabled{opacity:.4;cursor:default}
 pre{white-space:pre-wrap}footer p{margin:12px 0}
 @media(hover:hover) and (pointer:fine){
 .choice:hover{border-color:var(--tone)}
+#sorting select:hover,#direction:hover{border-color:var(--lamp)}
+.variants summary:hover{text-decoration:underline;text-underline-offset:.2em}
 button:enabled:hover,tr:hover td,tr:hover th[scope]{background-color:#302720}
 .switch [aria-pressed=true]:hover{background:var(--lamp)}
 .part:hover{text-decoration:underline}
@@ -65,7 +78,9 @@ nav span{font-size:10px;max-width:140px;text-align:right}
 .switch button{font-size:14px;padding:0 3px}
 input{font-size:16px}.search{padding:0 8px;gap:6px}
 .line{flex-wrap:wrap;gap:6px}
-.summary{margin-top:16px}
+.summary{margin-top:16px;flex-wrap:wrap;gap:8px}
+#sorting{width:100%}
+#sorting select{flex:1;min-width:0}
 table,tbody,td,th{display:block}
 thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 tr{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid var(--line);padding:15px 0}
