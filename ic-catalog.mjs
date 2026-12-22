@@ -1,6 +1,6 @@
 // Only public source trees. Used by both the Pages build and the local operator.
 import assert from 'node:assert/strict';
-import {writeFileSync, appendFileSync} from 'node:fs';
+import {readFileSync, writeFileSync, appendFileSync} from 'node:fs';
 import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 
@@ -55,6 +55,35 @@ async function apiGet(url) {
 // Keys are "series:part". The link target is the part number alone, so it stays unique across series.
 const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'VariousDIP':/^[A-Z0-9]+$/};
 export const sourcingKey = (series,part)=>series+':'+part;
+
+// Pages only. The public sourcing list authorizes a combination, never its grade.
+export function publicVariants(parts, assessments) {
+  const allowed=new Set(), seen=new Set(), index=new Map();
+  const key=(s,p,n,m)=>JSON.stringify([s,p,n,m]);
+  for(const {Series,PartNumber,Owned} of parts) {
+    for(const {MPN,Makers} of Owned) {
+      assert(Array.isArray(Makers));
+      for(const maker of Makers) allowed.add(key(Series,PartNumber,MPN,maker));
+    }
+  }
+  for(const entry of assessments) {
+    assert.deepEqual(Object.keys(entry).sort(),['grade','maker','mpn','part','series','source']);
+    const {series,part,mpn,maker,grade,source}=entry;
+    const id=key(series,part,mpn,maker);
+    assert(allowed.has(id) && !seen.has(id),'Unpublished or duplicate part and manufacturer');
+    assert(typeof mpn==='string' && /^[A-Z0-9-]+$/.test(mpn));
+    assert(typeof maker==='string' && /^[A-Z0-9]+$/.test(maker) && maker!=='UNKNOWN');
+    assert(levelOf(grade)!==null);
+    assert.equal(typeof source,'string');
+    const url=new URL(source);
+    assert(url.protocol==='https:' && !url.username && !url.password);
+    seen.add(id);
+    const parent=sourcingKey(series,part);
+    if(!index.has(parent)) index.set(parent,[]);
+    index.get(parent).push({mpn,maker,grade,source});
+  }
+  return index;
+}
 export function sourcingIndex(doc, markdown) {
   assert.equal(doc.Schema,1,'Unknown sourcing schema');
   assert(Array.isArray(doc.Parts) && doc.Parts.length>0,'Missing sourcing parts');
@@ -122,13 +151,16 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
     return {p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
   });
   assert(!structures || rows.some(x=>x.structure),'Check structure paths');
-  let sourcing;
+  let sourcing,variants;
   if(pages && n===7400 && root.has('sourcing')) {
     assert.equal(root.get('sourcing').type,'tree');
     const prefix=raw+'sourcing/dip_ic_sourcing.';
-    sourcing=sourcingIndex(await read(prefix+'json'),await read(prefix+'md',true));
+    const doc=await read(prefix+'json');
+    sourcing=sourcingIndex(doc,await read(prefix+'md',true));
+    const assessments=JSON.parse(readFileSync(new URL('./ic-subrarity.json',import.meta.url),'utf8'));
+    variants=publicVariants(doc.Parts,assessments);
   }
-  return {info,rows,license,sourcing};
+  return {info,rows,license,sourcing,variants};
 }
 export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
   const sets = [];
@@ -140,12 +172,18 @@ export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
   const routes=sets[0].sourcing;
   if(routes) {
     for(const row of rows) {
-      const kind=routes.get(sourcingKey(row.n,row.p));
+      const key=sourcingKey(row.n,row.p);
+      const kind=routes.get(key);
       if(kind) row.s=kind;
+      const variants=sets[0].variants.get(key);
+      if(variants) row.variants=variants;
     }
     assert(rows.some(row=>row.s),'No matching sourcing records');
+    assert.equal(rows.filter(row=>row.variants).length,sets[0].variants.size,'Missing public master entry');
   }
-  return {sources:sets.map(x=>x.info),levels:levels.map(x=>x[0]),rows,license:sets[0].license};
+  const data={sources:sets.map(x=>x.info),levels:levels.map(x=>x[0]),rows,license:sets[0].license};
+  if(pages) data.grades=levels.flatMap(level=>level.slice(2));
+  return data;
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const data=await catalog(apiGet,{pages:true});

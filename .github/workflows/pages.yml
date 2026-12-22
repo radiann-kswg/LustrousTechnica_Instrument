@@ -10,6 +10,7 @@ on:
       - "docs/**"
       - ".github/workflows/pages.yml"
       - "ic-catalog.mjs"
+      - "ic-subrarity.json"
       - "check-ic.mjs"
   schedule:
     - cron: "35 18 * * *"

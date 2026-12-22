@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {levels, levelOf, sourcingIndex, byFunction} from './ic-catalog.mjs';
+import {levels, levelOf, sourcingIndex, byFunction, publicVariants} from './ic-catalog.mjs';
+import {searchRows, sortRows} from './docs/ic/results.mjs';
 
 const data=JSON.parse(readFileSync(new URL('docs/ic/catalog.json',import.meta.url),'utf8'));
 assert.deepEqual(data.levels,levels.map(level=>level[0]));
+assert.deepEqual(data.grades,levels.flatMap(level=>level.slice(2)));
+assert.equal(new Set(data.grades).size,10);
 assert.equal(levelOf('ManiacRare(SSR)'),4);
 assert.equal(levelOf('Normal+'),1);
 assert.equal(levelOf(''),null);
@@ -53,4 +56,54 @@ assert.throws(()=>sourcingIndex(test,markdown.replace('part-LM358','part-LM359')
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('VariousDIP','lm358',kit)]},markdown));
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('Other','4051',kit)]},markdown));
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('4000','4051',{Kind:'new'})]},markdown));
+
+// A subrating requires the same published series, part, order code and maker.
+const sample={series:'7400',part:'74x00',mpn:'DEMO-N',maker:'A',grade:'Normal+',source:'https://example.org/sheet'};
+const published=[{Series:'7400',PartNumber:'74x00',Owned:[
+  {MPN:'DEMO-N',Makers:['A','B'],ItemState:'private',SingleRoutes:['private']},
+  {MPN:'OTHER',Makers:['未特定','UNKNOWN']}
+]}];
+const pair=[sample,{...sample,maker:'B',grade:'Rare'}];
+assert.deepEqual(publicVariants(published,pair).get('7400:74x00'),[
+  {mpn:'DEMO-N',maker:'A',grade:'Normal+',source:sample.source},
+  {mpn:'DEMO-N',maker:'B',grade:'Rare',source:sample.source}
+]);
+for(const change of [{series:'4000'},{part:'74x01'},{mpn:'DEMO'},{maker:'C'},
+  {mpn:'OTHER',maker:'未特定'},{mpn:'OTHER',maker:'UNKNOWN'},
+  {grade:'Rare+'},{grade:''},{source:'javascript:alert(1)'},{source:'https://user@test.invalid/'},{note:'private'}])
+  assert.throws(()=>publicVariants(published,[{...sample,...change}]));
+assert.throws(()=>publicVariants(published,[sample,sample]));
+const variants=data.rows.flatMap(row=>(row.variants||[]).map(v=>({series:String(row.n),part:row.p,...v})));
+if(data.rows.some(row=>row.s)){
+  const expected=JSON.parse(readFileSync(new URL('ic-subrarity.json',import.meta.url),'utf8'));
+  assert(expected.length>0);
+  assert.equal(variants.length,expected.length);
+  assert.deepEqual(new Set(variants),new Set(expected));
+} else assert.equal(variants.length,0);
+assert(variants.every(v=>data.grades.includes(v.grade)));
+console.log('Public subratings',variants.length,'in',data.rows.filter(x=>x.variants).length,'parts');
+
+const gates=[{p:'74x10',d:'NAND',r:'Normal',variants:[
+  {mpn:'SN74F10N',maker:'TI'}, {mpn:'SN74HC10N',maker:'XBLW'}
+]}];
+assert.deepEqual(searchRows(gates,'SN74LS10N'),gates); // Single code can still hint at the generic number.
+assert.deepEqual(searchRows(gates,'SN74LS10N XBLW'),[]);
+assert.deepEqual(searchRows(gates,'SN74HC10 TI'),[]);
+assert.deepEqual(searchRows(gates,'ＳＮ７４ＨＣ１０Ｎ xblw')[0].variants,[gates[0].variants[1]]);
+assert.deepEqual(searchRows(gates,'TI 74x10 NAND')[0].variants,[gates[0].variants[0]]);
+const aliases=[{p:'4051',d:'MUX',r:''},{p:'74x4051',d:'MUX',r:''}];
+assert.deepEqual(searchRows(aliases,'CD4051BE'),[aliases[0]]);
+assert.deepEqual(searchRows(aliases,'74HC4051'),[aliases[1]]);
+
+const sampleRows=[
+  {p:'74x100',r:'Rare',c:'01_a'},{p:'74x02',r:'Abolition(R+)',c:'01_a'},
+  {p:'4011',r:'',c:'02_b'},{p:'74x10',r:'Normal+',c:'02_b'},{p:'LM9',r:'Normal',c:'03_c'}
+];
+const order=(sort,desc=false)=>sortRows([...sampleRows],sort,desc,data.grades).map(x=>x.p);
+assert.deepEqual(order('number'),['74x02','74x10','74x100','4011','LM9']);
+assert.deepEqual(order('number',true),order('number').reverse());
+assert.deepEqual(order('category'),sampleRows.map(x=>x.p));
+assert.deepEqual(order('category',true),['LM9','4011','74x10','74x100','74x02']);
+assert.deepEqual(order('rarity'),['LM9','74x10','74x100','74x02','4011']);
+assert.deepEqual(order('rarity',true),['74x02','74x100','74x10','LM9','4011']);
 console.log('IC catalog OK');
