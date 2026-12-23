@@ -19,7 +19,7 @@ function fields(){
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
-  // #9 and #11 both list the 7Vn4 model cards (as set on 2026-12-23). #10 is the IC catalog.
+  // #9 and #11 both list the 7Vn4 model cards (owner decision 2026-12-23). #10 is the IC catalog.
   const models='系列:7Vn4 has:PartNumber';
   assert(views.get(9)===models && views.get(11)===models && views.get(10)==='has:PartNumber','Check catalog views');
   for(const [number,filter] of views) if(![9,10,11].includes(number))
