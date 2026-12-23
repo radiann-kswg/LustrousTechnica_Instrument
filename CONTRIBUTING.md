@@ -31,4 +31,4 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 連携先の元の Issue と PR は [全件](https://github.com/users/radiann-kswg/projects/1/views/8) で扱います。非公開の項目には元の閲覧権限が必要です。[主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) は公開案件に Focus の Featured を指定して選びます。Issue を Done に移すと元の Issue も閉じます。
 
-製品一覧には系列を指定した案内用の下書きを 1 製品につき 1 枚置きます。製品カードの追加・更新は画面担当に引き継ぎます。通常の案件には系列を設定しません。詳しくは [GitHub Projects 運用要件](PROJECT-REQUIREMENTS.md) と [用語集](GLOSSARY.md) を参照してください。
+Project には系列を指定した案内用の下書き（製品カード）を 1 製品につき 1 枚置きます。Project の「製品(独自DIP IC)一覧」は独自の DIP IC を型番別に見る画面で、製品カードは出ません。製品カードの追加・更新は画面担当に引き継ぎます。通常の案件には系列を設定しません。詳しくは [GitHub Projects 運用要件](PROJECT-REQUIREMENTS.md) と [用語集](GLOSSARY.md) を参照してください。
