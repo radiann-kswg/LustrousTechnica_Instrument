@@ -140,7 +140,14 @@ function attach({source,restore}) {
   assert(result[action]?.item?.id, 'Mutation not confirmed');
 }
 
-export { projectId, project, query, items, catalog };
+// 7Vn4 model cards track the design of each part. Unlike catalog cards they carry a series, and may carry a status.
+function isModel(d) {
+  const part = d.part?.text;
+  return d.type === 'DRAFT_ISSUE' && d.series?.name === '7Vn4' && /^7V[345]4(AL|IS)\d{2,3}P$/.test(part) &&
+    d.content?.title === part && !d.content.body?.includes('lti-ic:') && !d.rarity && !d.isArchived;
+}
+
+export { projectId, project, query, items, catalog, isModel };
 function catalog(drafts) {
   const text = readFileSync(new URL('README.md', import.meta.url), 'utf8');
   const groups = text.split(/^## 製品一覧\r?$/m)[1].split(/^## /m)[0].split(/^### /m).slice(1);
@@ -151,17 +158,18 @@ function catalog(drafts) {
       expected.set(m[1], {series, url:m[2]});
   }
   assert.equal(expected.size, 21, 'Review product baseline');
-  const seen = new Set();
+  const seen = new Set(), models = new Set();
   let invalid = 0;
   for (const d of drafts) {
     if(d.part && !d.series && d.content?.body?.includes('<!-- lti-ic:'+(d.part.text.startsWith('74x')?'7400':'4000')+':'+d.part.text+':')) continue;
+    if (isModel(d) && !models.has(d.part.text)) { models.add(d.part.text); continue; }
     if(d.part || d.rarity){ invalid++; continue; }
     const name = d.content?.title, product = expected.get(name);
     if (!product || seen.has(name) || d.series?.name !== product.series ||
         !d.content.body?.includes(product.url) || d.isArchived || d.focus || d.status || d.priority || d.iteration) invalid++;
     else seen.add(name);
   }
-  console.log('Catalog: %d/%d valid, %d to review',seen.size,expected.size,invalid);
+  console.log('Catalog: %d/%d valid, %d 7Vn4 models, %d to review',seen.size,expected.size,models.size,invalid);
   return !invalid && seen.size === expected.size;
 }
 
@@ -182,7 +190,13 @@ function test() {
   assert.throws(()=>compare([open],[card,card]));
   assert.throws(()=>compare([],[{type:'REDACTED'}]));
   assert.equal(collect(c=>({nodes:[c?'b':'a'],totalCount:2,pageInfo:{hasNextPage:!c,endCursor:'next'}})).length,2);
-  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, duplicate, redaction, pagination');
+  const model = {type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V34AL04P'},status:{name:'In progress'},
+    content:{title:'7V34AL04P',body:'Rev.0'}};
+  assert(isModel(model) && isModel({...model,status:null}));
+  for (const change of [{series:null},{series:{name:'自作CPU'}},{part:null},{part:{text:'74x00'}},{part:{text:'7V34AL00P'}},
+    {rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])
+    assert(!isModel({...model,...change}));
+  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, duplicate, redaction, pagination, 7Vn4 model');
 }
 
 function run() {
