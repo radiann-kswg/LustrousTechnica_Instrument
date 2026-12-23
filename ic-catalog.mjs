@@ -53,7 +53,8 @@ async function apiGet(url) {
 }
 // Pages only. Keep store names, checks and prices out of the catalog and Project.
 // Keys are "series:part". The link target is the part number alone, so it stays unique across series.
-const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'VariousDIP':/^[A-Z0-9]+$/};
+const cyrillic = /^К[А-Я]?\d+[А-Я]{2}\d+$/;
+const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'K1':cyrillic,'VariousDIP':/^[A-Z0-9]+$/};
 export const sourcingKey = (series,part)=>series+':'+part;
 
 // Pages only. The public sourcing list authorizes a combination, never its grade.
@@ -89,7 +90,7 @@ export function sourcingIndex(doc, markdown) {
   assert(Array.isArray(doc.Parts) && doc.Parts.length>0,'Missing sourcing parts');
   assert(markdown.includes('<a name="ccp8"></a>'),'Missing BOM link target');
   const index=new Map(), seen=new Set();
-  const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-z0-9_-]+)"><\/a>/g)].map(m=>m[1]));
+  const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-zА-Я0-9_-]+)"><\/a>/g)].map(m=>m[1]));
   for(const {Series,PartNumber:p,Routes} of doc.Parts) {
     assert(Object.hasOwn(sourcingPart,Series),'Unknown sourcing series');
     assert(typeof p==='string' && sourcingPart[Series].test(p));
@@ -106,12 +107,15 @@ export function sourcingIndex(doc, markdown) {
   return index;
 }
 
-// Public source collections. Only the first two feed the Project cards; VariousDIP is Pages only.
+// Public source collections. Only the first two feed the Project cards; the rest are Pages only.
 const specs = [
   {n:7400,label:'7400 系',collection:'7400SeriesCollection',structures:'7400SeriesStructure',
     master:'overview/7400_series_ic_overview.json',min:743,part:/^74x\d+$/},
   {n:4000,label:'4000 系',collection:'4000SeriesCollection',structures:'4000SeriesStructure',
     master:'overview/4000_series_ic_overview.json',min:140,part:/^4\d{3,4}$/},
+  // K1 is the ledger name of the Cyrillic series. Its rows are listed unverified and marked as such.
+  {n:'K1',label:'К155 系',collection:'K155SeriesCollection',
+    master:'overview/K1_series_ic_overview.json',min:85,part:cyrillic,reference:true},
   // Rows without a verified function, category and rarity stay off the site.
   {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',
     master:'overview/various_dip_series_ic_overview.json',min:50,part:/^[A-Z0-9]+$/,verifiedOnly:true}
@@ -121,7 +125,25 @@ const collator = new Intl.Collator('ja',{numeric:true});
 export const byFunction = (a,b)=>collator.compare(a.c,b.c)||collator.compare(a.d,b.d)||
   specs.findIndex(x=>x.n===a.n)-specs.findIndex(x=>x.n===b.n)||collator.compare(a.p,b.p);
 
-async function series({n,label,collection,structures,master,min,part,verifiedOnly}, apiRead, read, pages) {
+// K1 rows carry a reference function only. The category comes from the 74 series counterpart,
+// or from another row with the same two function letters when there is none.
+export function referenceRows(records, category) {
+  const letters=r=>r.PartNumber.match(/[А-Я]{2}(?=\d+$)/)[0];
+  const own=r=>r && (r.Category || category.get(r.CompatiblePartNumbers[0]));
+  return records.map(r=>({...r,Description_JP:r.Description_JP||r.ReferenceFunction,
+    Category:own(r) || own(records.find(o=>letters(o)===letters(r) && own(o))) || '99_other'}));
+}
+// Keep a link only when both masters list each other. One side alone is not evidence.
+export function linkRows(rows) {
+  const at=new Map(rows.map(x=>[x.p,x]));
+  const linked=new Map(rows.map(x=>[x.p,(x.x||[]).filter(p=>at.get(p)?.x?.includes(x.p))]));
+  for(const row of rows) {
+    const both=linked.get(row.p);
+    for(const p of row.x||[]) if(!both.includes(p)) console.warn('One-sided counterpart',row.p,p);
+    if(both.length) row.x=both; else {delete row.x;delete row.note}
+  }
+}
+async function series({n,label,collection,structures,master,min,part,verifiedOnly,reference}, apiRead, read, pages, category) {
   const source = api+collection;
   const commit = await apiRead(source+'/commits/main');
   const rev = commit.sha;
@@ -140,15 +162,24 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
   const [records, license] = await Promise.all([read(raw+master), read(raw+'LICENSE',true)]);
   assert(license.startsWith('MIT License') && license.includes('radiann-kswg'));
   const info = {n,label,collection,structures,rev,sub:sub?.sha,master,date:commit.commit.committer.date.slice(0,10)};
-  const listed = verifiedOnly ? records.filter(x=>x.Verified===true && x.Category && x.Description_JP && x.Rarity) : records;
+  const listed = reference ? referenceRows(records,category) : verifiedOnly ? records.filter(x=>x.Verified===true && x.Category && x.Description_JP && x.Rarity) : records;
   assert(listed.length >= min,'Review missing or removed part numbers');
-  const rows = listed.map(({PartNumber:p,Description_JP:d,Category:c,Rarity:r})=>{
+  const rows = listed.map(({PartNumber:p,Description_JP:d,Category:c,Rarity:r,CompatiblePartNumbers:x,CompatibilityNotes:note,
+    LatinPartNumber:latin,Aliases:alias,Verified:verified})=>{
     assert(typeof p==='string' && part.test(p));
     assert(/^\d\d_[a-z_]+$/.test(c),'Unknown category '+p);
     assert(typeof d==='string' && d.trim() && d.length<150 && !/[\r\n]/.test(d));
     const dir = n===7400?c:'parts';
     assert(/^[\w.-]+$/.test(dir) && usage.get(dir+'/'+p+'/'+p+'.md')?.type==='blob','Missing usage '+p);
-    return {p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
+    const row={p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
+    if(pages && x?.length) {row.x=x;if(note) row.note=note}
+    if(reference) {
+      assert(/^K[A-Z0-9]+$/.test(latin));
+      row.latin=latin;
+      if(alias.length) row.alias=alias;
+      if(!verified) row.unverified=true;
+    }
+    return row;
   });
   assert(!structures || rows.some(x=>x.structure),'Check structure paths');
   let sourcing,variants;
@@ -164,11 +195,12 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
 }
 export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
   const sets = [];
-  for(const spec of specs.slice(0,pages?specs.length:2)) sets.push(await series(spec,apiRead,read,pages));
+  for(const spec of specs.slice(0,pages?specs.length:2))
+    sets.push(await series(spec,apiRead,read,pages,new Map(sets.flatMap(s=>s.rows).map(x=>[x.p,x.c]))));
   const rows = sets.flatMap(x=>x.rows);
   assert.equal(new Set(rows.map(x=>x.p)).size,rows.length,'Duplicate part number');
   for(const x of sets) assert.equal(x.license.trim(),sets[0].license.trim(),'Review licenses');
-  if(pages) rows.sort(byFunction);
+  if(pages) {rows.sort(byFunction);linkRows(rows)}
   const routes=sets[0].sourcing;
   if(routes) {
     for(const row of rows) {
@@ -189,6 +221,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const data=await catalog(apiGet,{pages:true});
   const json=JSON.stringify(data);
   console.log({parts:data.rows.length,structures:data.rows.filter(x=>x.structure).length,
+    linked:data.rows.filter(x=>x.x).length,
     levels:levels.map((_,i)=>data.rows.filter(x=>x.level===i).length)});
   writeFileSync(new URL('./docs/ic/catalog.json',import.meta.url),json);
   if(process.env.GITHUB_EVENT_NAME==='schedule'){

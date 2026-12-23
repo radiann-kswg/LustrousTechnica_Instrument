@@ -38,6 +38,25 @@ function variantList(variants,open,gradeLevels){
   }
   return details;
 }
+// The note sits on the non-7400 row. K1 pairs are matched by function only, so their note stays visible.
+function counterparts(row,at){
+  const box=el('div',null,'mates');
+  box.append(el('span','ロジック互換','sub'));
+  for(const p of row.x) {
+    const mate=at.get(p), item=el('div'), note=row.note||mate.note;
+    const a=link(p,'?q='+encodeURIComponent('"'+p+'"')+'#results','mate');
+    a.setAttribute('aria-label',row.p+' とロジック互換の '+p+' を図鑑で見る');
+    item.append(a);
+    if(row.unverified||mate.unverified) item.append(el('span','機能のみ・端子と定格は未照合','caution'),el('p',note));
+    else if(note) {
+      const details=el('details');
+      details.append(el('summary','端子・電源の違い'),el('p',note));
+      item.append(details);
+    }
+    box.append(item);
+  }
+  return box;
+}
 function start({rows,sources,levels,grades,license}) {
   const query=byId('q'), results=byId('results'), size=30;
   const sort=byId('sort'), direction=byId('direction');
@@ -87,6 +106,7 @@ function start({rows,sources,levels,grades,license}) {
   const position=el('span');
   byId('pages').append(position);
   const next=makeButton('pages','次へ →',()=>move(1));
+  const at=new Map(rows.map(x=>[x.p,x]));
   const data=rows.map(x=>({...x,src:sources.find(s=>s.n===x.n)}));
   function render(){
     const found=searchRows(data,query.value).filter(x=>!family||String(x.n)===family);
@@ -117,7 +137,8 @@ function start({rows,sources,levels,grades,license}) {
     for(const title of ['型番','機能','レアリティ / 元の区分','資料']) header.append(el('th',title));
     const tbody=table.createTBody();
     let group;
-    for(const {p,d,r,level,dir,c,structure,src,s,variants,open} of list.slice(page*size,(page+1)*size)) {
+    for(const item of list.slice(page*size,(page+1)*size)) {
+      const {p,d,r,level,dir,c,structure,src,s,variants,open,x,latin,unverified}=item;
       if(sort.value==='category' && c!==group) {
         group=c;
         const heading=el('th',categoryName(c));
@@ -129,17 +150,19 @@ function start({rows,sources,levels,grades,license}) {
       const row=tbody.insertRow(), th=el('th');
       const usage=base+src.collection+'/blob/'+src.rev+'/usage/'+dir+'/'+p+'/'+p+'.md';
       th.scope='row';
-      th.append(link(p,usage,'part'),el('div',src.label,'sub'));
+      th.append(link(p,usage,'part'),el('div',latin?latin+' ・ '+src.label:src.label,'sub'));
       row.append(th);
       const description=row.insertCell();
       if(sort.value!=='category') description.append(el('div',categoryName(c),'sub'));
       description.append(d);
+      if(unverified) description.append(el('span','資料照合未完','caution'));
+      if(x) description.append(counterparts(item,at));
       if(variants) description.append(variantList(variants,open,gradeLevels));
       const rank=el('span',levels[level]||'未判定','rank');
       rank.style.setProperty('--tone',tones[level]||tones[0]);
       row.insertCell().append(rank,el('span',r,'sub'));
       const refs=row.insertCell();
-      refs.append(link('使用例',usage));
+      refs.append(link(unverified?'型番ページ':'使用例',usage));
       if(structure) refs.append(link('構造',base+src.structures+'/blob/'+src.sub+'/parts/'+p+'.md'));
       if(s==='single'||s==='other') {
         const text=s==='single'?'単品の入手実績':'型番指定不可';
@@ -171,7 +194,8 @@ function start({rows,sources,levels,grades,license}) {
   byId('controls').hidden=false;
   byId('sorting').hidden=false;
   render();
+  if(location.hash==='#results') results.scrollIntoView({block:'start'});
 }
-fetch('catalog.json?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
+fetch('catalog.json?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
   byId('count').textContent='図鑑を読み込めませんでした。ページを再読み込みしてください。';
 });

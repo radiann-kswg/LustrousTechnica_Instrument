@@ -133,3 +133,15 @@ td a.sourcing.other:before{border:1px solid var(--mute)}
 @media(prefers-reduced-motion:reduce){td a.sourcing{transition:none}}
 #sourcing{margin:14px 0 0;font-size:13px;line-height:1.8}
 #sourcing small{color:var(--mute);font-size:12px}
+
+/* ロジック互換（2026-12-23）。機能の対応だけを示し、置き換え可とは読ませない。注意は破線の印と文で添える。 */
+.mates{margin-top:8px;padding-left:12px;border-left:2px solid var(--line);font-size:13px}
+.mates>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}
+.mates p{flex-basis:100%;font-size:12px;line-height:1.7;color:var(--mute);padding-bottom:6px}
+.mates details[open]{flex-basis:100%}
+.mates summary{cursor:pointer;color:var(--mute);padding:6px 0;font-size:12px}
+.mate{font:600 14px/1.5 var(--mono)}
+.caution{display:inline-block;padding:1px 8px;border:1px dashed color-mix(in srgb,var(--mute) 55%,var(--line));border-radius:4px;font:500 11px/1.6 var(--mono);color:var(--mute)}
+td>.caution{margin-left:10px}
+tr:has(.mates)>*{vertical-align:top}
+@media(hover:hover) and (pointer:fine){.mates summary:hover{color:var(--ink)}}

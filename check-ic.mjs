@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {levels, levelOf, sourcingIndex, byFunction, publicVariants} from './ic-catalog.mjs';
-import {searchRows, sortRows} from './docs/ic/results.mjs';
+import {levels, levelOf, sourcingIndex, byFunction, publicVariants, referenceRows, linkRows} from './ic-catalog.mjs';
+import {searchRows, sortRows, normalize} from './docs/ic/results.mjs';
 
 const data=JSON.parse(readFileSync(new URL('docs/ic/catalog.json',import.meta.url),'utf8'));
 assert.deepEqual(data.levels,levels.map(level=>level[0]));
@@ -13,7 +13,7 @@ assert.equal(levelOf(''),null);
 assert.throws(()=>levelOf('unknown'));
 assert.equal(data.rows.length,new Set(data.rows.map(x=>x.p)).size);
 assert(data.rows.every(x=>levelOf(x.r)===x.level));
-assert.deepEqual(data.sources.map(src=>src.n),[7400,4000,'VariousDIP']);
+assert.deepEqual(data.sources.map(src=>src.n),[7400,4000,'K1','VariousDIP']);
 assert(data.rows.every(x=>data.sources.some(src=>src.n===x.n) && /^\d\d_[a-z_]+$/.test(x.c)));
 // The site lists the series mixed in function order.
 assert.deepEqual(data.rows,[...data.rows].sort(byFunction));
@@ -25,7 +25,7 @@ for(const [i,src] of data.sources.entries()){
   const counts=levels.map((_,i)=>subset.filter(x=>x.level===i).length);
   const missing=src.structures?subset.filter(x=>x.structure!==true):[];
   console.log(src.n,src.rev.slice(0,10),counts,'structures',subset.filter(x=>x.structure).length,'/',subset.length);
-  assert(subset.length>=[743,140,50][i]);
+  assert(subset.length>=[743,140,85,50][i]);
   if(i<2 && process.argv.includes('--baseline')){
     assert.deepEqual(counts,matrix[i]);
     assert.equal(subset.length,[743,140][i]);
@@ -43,10 +43,11 @@ const record=(Series,PartNumber,...Routes)=>({Series,PartNumber,Routes});
 const test={Schema:1,Parts:[
   record('7400','74x4051',kit,available),record('4000','4051',bag),
   record('7400','74x31',unknown),record('7400','74x32',{...available,Items:[{Match:'differs'}]}),
-  record('VariousDIP','LM358',kit)
+  record('VariousDIP','LM358',kit),record('K1','К155ИД1',available)
 ]};
-const markdown='<a name="ccp8"></a> <a name="part-74x4051"></a> <a name="part-4051"></a> <a name="part-LM358"></a>';
-assert.deepEqual([...sourcingIndex(test,markdown)],[['7400:74x4051','single'],['4000:4051','other'],['VariousDIP:LM358','other']]);
+const markdown='<a name="ccp8"></a> <a name="part-74x4051"></a> <a name="part-4051"></a> <a name="part-LM358"></a> <a name="part-К155ИД1"></a>';
+assert.deepEqual([...sourcingIndex(test,markdown)],[['7400:74x4051','single'],['4000:4051','other'],['VariousDIP:LM358','other'],['K1:К155ИД1','single']]);
+assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('K1','K155ID1',kit)]},markdown));
 assert.throws(()=>sourcingIndex({...test,Schema:2},markdown));
 assert.throws(()=>sourcingIndex({...test,Parts:[...test.Parts,test.Parts[0]]},markdown));
 assert.throws(()=>sourcingIndex(test,''));
@@ -106,4 +107,26 @@ assert.deepEqual(order('category'),sampleRows.map(x=>x.p));
 assert.deepEqual(order('category',true),['LM9','4011','74x10','74x100','74x02']);
 assert.deepEqual(order('rarity'),['LM9','74x10','74x100','74x02','4011']);
 assert.deepEqual(order('rarity',true),['74x02','74x100','74x10','LM9','4011']);
+
+// Counterparts: both masters must agree, and every pair explains itself.
+const at=new Map(data.rows.map(x=>[x.p,x]));
+const linked=data.rows.filter(x=>x.x);
+for(const row of linked) for(const p of row.x) {
+  assert(at.get(p).x.includes(row.p),'One-sided link '+row.p);
+  assert(row.note||at.get(p).note,'Missing note '+row.p);
+}
+for(const src of data.sources) console.log(src.n,'linked',linked.filter(x=>x.n===src.n).length);
+assert(linked.some(x=>x.n==='K1') && linked.some(x=>x.n===4000));
+const pairs=[{p:'74x00',x:['A','B']},{p:'A',x:['74x00'],note:'n'},{p:'B',note:'n'},{p:'C',x:['74x00'],note:'n'},{p:'D'}];
+linkRows(pairs);
+assert.deepEqual(pairs,[{p:'74x00',x:['A']},{p:'A',x:['74x00'],note:'n'},{p:'B'},{p:'C'},{p:'D'}]);
+const reference=(PartNumber,...CompatiblePartNumbers)=>({PartNumber,CompatiblePartNumbers,Category:'',Description_JP:'',ReferenceFunction:'f'});
+assert.deepEqual(referenceRows([reference('К155ЛА7'),reference('К155ЛА3','74x00'),reference('К155АГ1')],new Map([['74x00','02_a']]))
+  .map(x=>[x.Category,x.Description_JP]),[['02_a','f'],['02_a','f'],['99_other','f']]);
+const k1=data.rows.filter(x=>x.n==='K1');
+assert(k1.every(x=>normalize(x.p)===x.latin.toLowerCase()),'Check the Cyrillic folding');
+const find=q=>searchRows(data.rows,q).map(x=>x.p);
+for(const q of ['К155ЛА3','K155LA3','К155LA3']) assert.deepEqual(find(q),['К155ЛА3']); // Cyrillic, Latin, mixed
+assert.deepEqual(find('"74x53"').sort(),['74x53',...at.get('74x53').x].sort());
+assert(find('74x53').length>1 && !find('"4051"').includes('40511'));
 console.log('IC catalog OK');
