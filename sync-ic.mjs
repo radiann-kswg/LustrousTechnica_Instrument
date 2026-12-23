@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {appendFileSync,readFileSync,existsSync,openSync,closeSync,unlinkSync} from 'node:fs';
 import {setTimeout as pause} from 'node:timers/promises';
 import {catalog,levels,base} from './ic-catalog.mjs';
-import {projectId,project,query,items,catalog as products} from './sync-project.mjs';
+import {projectId,project,query,items,isModel,catalog as products} from './sync-project.mjs';
 
 const mode=process.argv[2];
 assert(process.argv.length<=3 && [undefined,'--pilot','--apply','--test','--initial'].includes(mode));
@@ -19,9 +19,10 @@ function fields(){
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
-  // #9 keeps `has:repo` on purpose (owner decision 2026-12-20): it lists series work from issues and PRs, not product drafts.
-  assert(views.get(9)==='has:系列 no:PartNumber has:repo' && views.get(10)==='has:PartNumber','Check catalog views');
-  for(const [number,filter] of views) if(number!==9 && number!==10)
+  // #9 and #11 both list the 7Vn4 model cards (as set on 2026-12-23). #10 is the IC catalog.
+  const models='系列:7Vn4 has:PartNumber';
+  assert(views.get(9)===models && views.get(11)===models && views.get(10)==='has:PartNumber','Check catalog views');
+  for(const [number,filter] of views) if(![9,10,11].includes(number))
     assert(filter?.split(' ').includes('no:PartNumber'),`Check issue views: #${number}`);
   return f;
 }
@@ -48,7 +49,8 @@ function plan(expected,rows){
     const {body,title}=item.content;
     const tag=body.match(/\n\n<!-- lti-ic:(7400|4000):([0-9x]+):([0-9a-f]{20}) -->$/);
     if(!tag){
-      assert(item.series&&!item.part&&!item.rarity&&!body.includes('lti-ic:'),'Unclassified draft');
+      // 7Vn4 model cards have both fields. They are never written here; products() checks them.
+      assert(isModel(item) || (item.series&&!item.part&&!item.rarity&&!body.includes('lti-ic:')),'Unclassified draft');
       other.push(item);
       continue;
     }
@@ -94,7 +96,12 @@ function test(){
   assert.equal(diff({type:'PULL_REQUEST',content:{id:'pr'}},draft).length,0);
   assert.equal(diff({type:'ISSUE',content:{id:'is'},series:{name:'自作CPU'}},draft).length,0);
   assert.throws(()=>diff({type:'ISSUE',content:{id:'is'},part:{text:'74x00'}},draft));
-  console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series');
+  const model={type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V34AL04P'},status:{name:'Backlog'},
+    content:{title:'7V34AL04P',body:'Rev.0'}};
+  assert.deepEqual(plan(expected,[model,draft]),{changes:[],other:[model]});
+  assert.throws(()=>diff({...model,series:{name:'自作CPU'}},draft));
+  assert.throws(()=>diff({...model,part:{text:'74x00'}},draft));
+  console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series, 7Vn4 model');
 }
 const gitFile=name=>execFileSync('git',['rev-parse','--git-path',name],{encoding:'utf8'}).trim();
 function mutate(change,f,log){
