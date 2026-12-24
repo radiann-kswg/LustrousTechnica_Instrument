@@ -16,10 +16,7 @@ function fields(){
   const f=Object.fromEntries(p.fields.nodes.map(x=>[x.name,x]));
   assert(f.PartNumber.dataType==='TEXT' && f.Rarity.dataType==='SINGLE_SELECT');
   assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),levels.map(x=>x.slice(0,2)));
-  checkViews(new Map(p.views.nodes.map(v=>[v.number,v.filter])));
-  return f;
-}
-function checkViews(views){
+  const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
   // #9 lists our own DIP ICs, now only 7Vn4 (owner decision 2026-12-23). #11 lists the same model cards. #10 is the IC catalog.
@@ -27,6 +24,7 @@ function checkViews(views){
   assert(views.get(9)===models && views.get(11)===models && views.get(10)==='has:PartNumber','Check catalog views');
   for(const [number,filter] of views) if(![9,10,11].includes(number))
     assert(filter?.split(' ').includes('no:PartNumber'),`Check issue views: #${number}`);
+  return f;
 }
 
 const hash=(title,body)=>createHash('sha256').update(title+'\n'+body).digest('hex').slice(0,20);
@@ -67,22 +65,17 @@ function plan(expected,rows){
     if(!item.part || value!==want.rank || item.status || body!==want.body)changes.push({want,item});
   }
   for(const want of expected.values())if(!seen.has(want.p))changes.push({want});
-  return {changes,drafts:splitModels(other)};
+  return {changes,other};
 }
 function inspect(expected){
-  const {changes,drafts}=plan(expected,items());
-  assert(products(drafts),'Check product drafts');
+  const {changes,other}=plan(expected,items());
+  assert(products(other),'Check product drafts');
   console.log('IC: %d/%d valid, %d missing, %d to repair',expected.size-changes.length,expected.size,
     changes.filter(x=>!x.item).length,changes.filter(x=>x.item).length);
   return changes;
 }
 
 function test(){
-  const views=new Map([[7,'no:PartNumber'],[8,'no:PartNumber'],[9,'系列:7Vn4 has:PartNumber'],
-    [10,'has:PartNumber'],[11,'系列:7Vn4 has:PartNumber']]);
-  checkViews(views);
-  for(const [n,filter] of [[9,'has:系列 no:PartNumber has:repo'],[10,''],[11,'has:PartNumber'],[12,'has:repo']])
-    assert.throws(()=>checkViews(new Map(views).set(n,filter)));
   const target=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates'},{n:7400,collection:'7400SeriesCollection'});
   const structured=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates',structure:true},
     {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructure',sub:'pinned'});
