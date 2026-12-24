@@ -2,7 +2,7 @@
 
 [製品カタログ](README.md) · [GitHub Project #1](https://github.com/users/radiann-kswg/projects/1)
 
-2026-12-14 確認（2026-12-17 に PenchantManufacture の 3 製品、2026-12-18 に関連資料 VariousDIPSeriesCollection、2026-12-23 に関連資料 K155SeriesCollection を追加）。**この案内は新しい利用許諾を与えません。** 対象を取り出したリポジトリの該当する版で、ライセンス原文、ファイルの表示、出典、素材ごとの条件を確認してください。ここでの要約によって既存の許諾や法令上の権利を変更することはありません。
+2026-12-14 確認（2026-12-17 に PenchantManufacture の 3 製品、2026-12-18 に関連資料 VariousDIPSeriesCollection、2026-12-23 に関連資料 K155SeriesCollection、2026-12-25 に両系列の内部回路資料を追加）。**この案内は新しい利用許諾を与えません。** 対象を取り出したリポジトリの該当する版で、ライセンス原文、ファイルの表示、出典、素材ごとの条件を確認してください。ここでの要約によって既存の許諾や法令上の権利を変更することはありません。
 
 ## どの条件を確認するか
 
@@ -16,6 +16,7 @@
 | HTTP ステータスコードの資料・引用 | [CheatSheet-of_HttpResponceDataCode の LICENSE](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode/blob/main/LICENSE) と各ページの出典を確認してください。 |
 | DIP の IC の型番資料・引用 | [VariousDIPSeriesCollection の LICENSE](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/LICENSE) と各型番ページのメーカー資料の出典を確認してください。 |
 | キリル型番の IC の資料・引用 | [K155SeriesCollection の LICENSE](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/LICENSE) と各型番ページの参照資料の出典を確認してください。 |
+| DIP IC・キリル型番の IC の内部回路図と解説 | [VariousDIPSeriesStructure の LICENSE](https://github.com/radiann-kswg/VariousDIPSeriesStructure/blob/main/LICENSE) と [K155SeriesStructure の LICENSE](https://github.com/radiann-kswg/K155SeriesStructure/blob/main/LICENSE) のうち、利用する資料のライセンスと各図の出典を確認してください。 |
 | VRChat の展示、Unity プロジェクト、モデル、テクスチャ、音源、フォント | 各制作元・配布元の条件、利用するサービスの規約、個別の契約を確認してください。 |
 
 本体の公開や GitHub の閲覧・フォーク機能だけから、外部での転載、改変、再配布の包括的な許諾を推定しないでください。[GitHub のライセンス案内](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)も参照できます。
@@ -61,6 +62,7 @@ PenchantManufacture の 3 製品は、各リポジトリの LICENSE に [CC BY 4
 - **関連資料（HTTP ステータスコード）**　CheatSheet-of_HttpResponceDataCode は [MIT License](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode/blob/main/LICENSE) を表示しています。RFC や MDN などの本文は転載せず、要約と参照リンクを中心にする方針が README に書かれています。引用や出典は各ページで確認してください。
 - **関連資料（DIP の IC）**　VariousDIPSeriesCollection は [MIT License](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/LICENSE) を表示しています。`SOUL.md` は MIT の対象外で、[別の利用条件](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/ROLEPLAY-LICENSE.md)（CC BY-NC 4.0）が示されています。メーカーのデータシートや図表の権利は各提供元にあるため、引用や転載は提供元の条件を確認してください。
 - **関連資料（キリル型番の IC）**　K155SeriesCollection は [MIT License](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/LICENSE) を表示しています。`SOUL.md` は MIT の対象外で、[別の利用条件](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/ROLEPLAY-LICENSE.md)（CC BY-NC 4.0）が示されています。参照するカタログや対照表の権利は各提供元にあるため、引用や転載は提供元の条件を確認してください。
+- **関連資料（IC の内部回路）**　VariousDIPSeriesStructure と K155SeriesStructure は MIT License を表示しています。各リポジトリの `SOUL.md` は MIT の対象外です。別の利用条件（CC BY-NC 4.0）は [VariousDIPSeriesStructure](https://github.com/radiann-kswg/VariousDIPSeriesStructure/blob/main/ROLEPLAY-LICENSE.md) と [K155SeriesStructure](https://github.com/radiann-kswg/K155SeriesStructure/blob/main/ROLEPLAY-LICENSE.md) で確認してください。
 - **回路と基板**　[7400SeriesCollection の設計データ](https://github.com/radiann-kswg/7400SeriesCollection#ライセンス)には MIT の適用範囲が明記されています。[7400SeriesStructure の注記](https://github.com/radiann-kswg/7400SeriesStructure#ライセンス)と [KiCad 標準ライブラリの例外規定](https://www.kicad.org/libraries/license/)では設計物・生成ファイルとライブラリ素材の扱いを確認できます。メーカーのデータシート、写真、図表、商標については各提供元の条件を参照してください。
 - **外部の依存物**　サブモジュール、フォント、外部ライブラリ、配布素材にはそれぞれの利用条件があります。実際に使用する版の LICENSE、NOTICE、配布ページを確認してください。
 - **展示・非公開の制作物**　ワールドへのリンクや入場、制作リポジトリへのアクセスは、素材の抽出や再配布に対する包括的な許諾を与えません。権限のある人は各制作リポジトリの個別表示と素材の入手時の条件を確認してください。SDK には [VRChat SDK License](https://hello.vrchat.com/legal/sdk) があります。内部資料や非公開 URL はここには掲載しません。

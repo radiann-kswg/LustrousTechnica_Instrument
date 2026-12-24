@@ -26,7 +26,9 @@
 - **4 ビットの演算器を 8 ビットに広げるには？**　[74x181 の使い方](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/10_arithmetic/74x181/74x181.md) → [内部の論理](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/parts/74x181.md) → [7400sCCP8 で 2 個を組み合わせる回路](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/alu8/DESIGN.md)
 - **NAND ゲートの中はどうなっている？**　[4011 の使い方](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/parts/4011/4011.md) → [4011 の内部構造](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/parts/4011.md)
 - **SRAM やタイマーなど、74 系・4000 系以外の DIP を調べる**　[VariousDIPSeriesCollection の型番一覧](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/index.md)から、汎用型番ごとに実型番と外形をたどれます。[照合手順](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/usage/checklist.md)でメーカー資料の該当ページと突き合わせます。
+- **555 タイマーの出力が切り替わる仕組みを調べる**　[555 タイマーの内部回路](https://github.com/radiann-kswg/VariousDIPSeriesStructure/blob/main/patterns/14_system_controllers_timing/README.md)で、二つの比較器からラッチまで信号を追えます。
 - **キリル文字の型番の IC を調べる**　[K155SeriesCollection の型番一覧](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/usage/index.md)から、原綴りやラテン表記で型番を探せます。[互換ロジックの比較](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/usage/checklist.md)では、機能が対応する 74 系と、配線を流用する前に確かめる点をたどれます。
+- **К155 の NAND ゲートを比較する**　[К155 の NAND 回路](https://github.com/radiann-kswg/K155SeriesStructure/blob/main/families/ttl_k155/README.md)で、放電に抵抗を使う回路とトランジスタを使う回路を見比べられます。
 
 ## 多値論理
 

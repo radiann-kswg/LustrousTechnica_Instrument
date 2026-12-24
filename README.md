@@ -110,7 +110,11 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 
 [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) では、SRAM やタイマーなど DIP パッケージの IC を、汎用型番から調べられます。型番ページでメーカー・末尾記号・外形を資料の該当ページと照合します。74 系と CMOS 4000 系の実品は、上の 7400SeriesCollection と 4000SeriesCollection が対象です。
 
+[VariousDIPSeriesStructure](https://github.com/radiann-kswg/VariousDIPSeriesStructure) では、555 タイマーや SRAM などの内部回路を型番からたどれます。たとえば、555 タイマーの二つの比較器とラッチが出力を切り替える仕組みを回路図で読めます。
+
 [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) では、К155・КМ155・К555 などキリル文字の型番のロジック IC を、原綴り・ラテン表記・74 系の対応番号から調べられます。74 系との対応は機能の比較用です。端子・定格・外形はメーカー資料との照合が済んでいないため、置き換えの可否は示していません。
+
+[K155SeriesStructure](https://github.com/radiann-kswg/K155SeriesStructure) では、К155・К131・К555 などの TTL の内部回路を型番からたどれます。同じ論理機能を持つ 74 系の IC と、出力段などの回路構成を比較できます。
 
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
