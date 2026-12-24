@@ -1,6 +1,8 @@
 const collator = new Intl.Collator('ja', {numeric:true});
 const byNumber = (a,b) => collator.compare(a.p,b.p);
-const normalize = s => s.normalize('NFKC').toLowerCase().trim();
+// К and K look alike, so fold Cyrillic part numbers to the Latin spelling used by the master.
+const latin = Object.fromEntries([...'абвгдеиклмнпрту'].map((c,i)=>[c,'abvgdeiklmnprtu'[i]]));
+export const normalize = s => s.normalize('NFKC').toLowerCase().trim().replace(/[а-я]/g,c=>latin[c]||c);
 
 // A single order code may hint at a generic number. Keep 74x4051 and 4051 distinct.
 function hint(term) {
@@ -10,13 +12,16 @@ function hint(term) {
 }
 
 export function searchRows(rows,query) {
+  // A quoted part number shows that part together with its counterparts.
+  const exact=normalize(query).match(/^"([^"]+)"$/)?.[1];
+  if(exact) return rows.filter(x=>[x.p,...x.alias||[],...x.x||[]].some(p=>normalize(p)===exact));
   const terms=normalize(query).split(/\s+/).filter(Boolean);
   if(!terms.length) return rows;
   const makers=new Set(rows.flatMap(x=>x.variants?.map(v=>normalize(v.maker))||[]));
   const fallback=terms.length===1 && hint(terms[0]);
   const found=[];
   for(const x of rows) {
-    const generic=normalize(x.p+' '+x.d+' '+x.r);
+    const generic=normalize([x.p,...x.alias||[],x.d,x.r].join(' '));
     const specific=terms.filter(t=>makers.has(t)||!generic.includes(t)||x.variants?.some(v=>normalize(v.mpn)===t));
     if(!specific.length) {found.push(x);continue}
     // All terms specific to a variant must match one order code / maker pair.

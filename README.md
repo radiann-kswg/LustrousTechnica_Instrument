@@ -25,6 +25,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | 独自フォントと、その図柄絵文字・数式組版を使う | [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets/blob/main/README.md)（英数字フォントと図柄絵文字）・[PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK/blob/main/README.md)（かな・漢字対応版）・[PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline/blob/main/README.md)（数式の画像組版） |
 | 回路やCPUの動作を試す | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md)（ブラウザで信号を追う・DigitalでCPUを実行する） |
 | SRAM・タイマーなど、74 系・4000 系以外の DIP の IC を調べる | [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/README.md)（汎用型番から、メーカー資料と照合した実型番と外形をたどる） |
+| キリル文字の型番のロジック IC を調べる | [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/README.md)（К155・К555 などの原綴りやラテン表記から、機能が対応する 74 系をたどる） |
 | VRChat で展示を見て回る | [VRChat の展示](#vrchat-の展示)・[3館の意見箱](#3館の意見箱) |
 
 ## 製品一覧
@@ -109,6 +110,8 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 
 [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) では、SRAM やタイマーなど DIP パッケージの IC を、汎用型番から調べられます。型番ページでメーカー・末尾記号・外形を資料の該当ページと照合します。74 系と CMOS 4000 系の実品は、上の 7400SeriesCollection と 4000SeriesCollection が対象です。
 
+[K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) では、К155・КМ155・К555 などキリル文字の型番のロジック IC を、原綴り・ラテン表記・74 系の対応番号から調べられます。74 系との対応は機能の比較用です。端子・定格・外形はメーカー資料との照合が済んでいないため、置き換えの可否は示していません。
+
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
 ## 製品どうしのつながり
@@ -174,6 +177,6 @@ flowchart LR
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード・DIP の IC）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード・DIP の IC・キリル型番の IC）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
 
 ロゴ（紋章）の正本は [brand/](brand/README.md) にあり、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。製品の各リポジトリに置いた写しも、それぞれの MIT License の対象に含みません。
