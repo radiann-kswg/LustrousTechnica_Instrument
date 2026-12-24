@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 
 const projectId = 'PVT_kwHOBDTrAc4BvwSI';
 const start = Date.parse('2026-12-14T06:20:00Z');
+const priorityStart = Date.parse('2026-12-24T23:20:00Z'); // 2026-12-25 08:20 JST
 const owner = 'radiann-kswg';
 const hub = 'radiann-kswg/LustrousTechnica_Instrument';
 const main = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 const flags = new Set(main ? process.argv.slice(2) : []);
-for (const f of flags) assert(['--apply', '--daily', '--test'].includes(f), 'Unknown option');
+for (const f of flags) assert(['--apply', '--daily', '--test', '--priority'].includes(f), 'Unknown option');
 const apply = flags.has('--apply');
 const daily = flags.has('--daily');
 
@@ -112,8 +113,14 @@ function isFeedback(source) {
      (/^### どの展示館ですか？$/m.test(source.body) && /^### 気づいたこと$/m.test(source.body)));
 }
 
+function newFeedback(source) {
+  return isFeedback(source) && !source.closed && Date.parse(source.createdAt) >= priorityStart &&
+    source.timelineItems?.nodes.length === 0;
+}
+
 function compare(entries, board) {
-  const index = new Map(), pending = [], conflicts = [], seriesPending = [];
+  const index = new Map(), pending = [], conflicts = [], seriesPending = [], priorityPending = [];
+  const active = [];
   const drafts = board.filter(item => item.type === 'DRAFT_ISSUE');
   for (const item of board) {
     if (item.type === 'DRAFT_ISSUE') continue;
@@ -128,32 +135,60 @@ function compare(entries, board) {
     // A series on an issue or PR is allowed (owner decision 2026-12-20). A PartNumber is only for catalog cards.
     else if (item && (item.part || (!item.isArchived &&
       (!item.status || source.closed !== (item.status.name === 'Done'))))) conflicts.push(source);
-    else if (item?.type === 'ISSUE' && !item.isArchived && !item.series && isFeedback(source))
-      seriesPending.push({source, itemId:item.id});
+    else if (item && !item.isArchived) {
+      const feedback = item.type === 'ISSUE' && isFeedback(source);
+      if (!source.closed) active.push({priority:item.priority?.name ?? null,
+        feedback:feedback ? source.number : undefined});
+      if (feedback && !item.series) seriesPending.push({source, itemId:item.id});
+      if (feedback && !item.priority && newFeedback(source)) priorityPending.push({source, itemId:item.id});
+    }
   }
   assert(!index.size, 'Items from unexpected repositories');
-  return {pending, conflicts, drafts, seriesPending};
+  return {pending, conflicts, drafts, seriesPending, priorityPending, active};
 }
 
-// Recheck the original and its card together. Only ever fill a blank series.
-function setFeedbackSeries({source,itemId},api=query) {
+function prioritySummary(active,order) {
+  assert(order?.includes('P3') && new Set(order).size === order.length, 'Check Priority options');
+  const groups = new Map([...order,null].map(name=>[name,{name:name ?? '未評価',count:0,issues:[]}]));
+  for (const {priority,feedback} of active) {
+    const group = groups.get(priority);
+    assert(group,'Unknown Priority');
+    group.count++;
+    if (feedback) group.issues.push(feedback);
+  }
+  for (const group of groups.values()) group.issues.sort((a,b)=>a-b);
+  return [...groups.values()];
+}
+
+// Read the card again before each field write, including when both defaults are missing.
+function setFeedbackSeries(change,api=query) {
+  fillFeedbackField(change,'系列','VRChat',api);
+}
+function setFeedbackPriority(change,api=query) {
+  fillFeedbackField(change,'Priority','P3',api);
+}
+function fillFeedbackField({source,itemId},field,value,api) {
   const item = api(`query{node(id:${quote(itemId)}){...on ProjectV2Item{
-    id type isArchived project{id public closed field(name:"系列"){...on ProjectV2SingleSelectField{id options{id name}}}}
+    id type isArchived project{id public closed field(name:${quote(field)}){...on ProjectV2SingleSelectField{id options{id name}}}}
     series:fieldValueByName(name:"系列"){...on ProjectV2ItemFieldSingleSelectValue{name}}
+    priority:fieldValueByName(name:"Priority"){...on ProjectV2ItemFieldSingleSelectValue{name}}
     part:fieldValueByName(name:"PartNumber"){...on ProjectV2ItemFieldTextValue{text}}
-    content{...on Issue{id closed repository{id nameWithOwner visibility} ${feedbackFields}}}
+    content{...on Issue{${sourceFields} repository{id nameWithOwner visibility} ${feedbackFields}}}
   }}}`).node;
   const p = item?.project, current = item?.content;
+  const live = {...current,kind:'issues',repo:current?.repository};
   assert(p?.id === projectId && p.public && !p.closed && item.id === itemId && item.type === 'ISSUE' &&
     current?.id === source.id && current.repository.id === source.repo.id && current.closed === source.closed &&
-    isFeedback({...current,kind:'issues',repo:current.repository}), 'VRChat issue or project changed');
-  if (item.isArchived || item.series || item.part) return;
-  const option = p.field?.options?.filter(o=>o.name === 'VRChat');
-  assert(p.field?.id && option?.length === 1 && option[0].id, 'Check VRChat series option');
+    isFeedback(live), 'VRChat issue or project changed');
+  if (item.isArchived || item.part) return;
+  const existing = field === 'Priority' ? item.priority : item.series;
+  if (existing !== null || (field === 'Priority' && !newFeedback(live))) return;
+  const option = p.field?.options?.filter(o=>o.name === value);
+  assert(p.field?.id && option?.length === 1 && option[0].id, 'Check VRChat field option');
   const result = api(`mutation{updateProjectV2ItemFieldValue(input:{
     projectId:${quote(projectId)},itemId:${quote(itemId)},fieldId:${quote(p.field.id)},
     value:{singleSelectOptionId:${quote(option[0].id)}}}){projectV2Item{id}}}`);
-  assert(result.updateProjectV2ItemFieldValue?.projectV2Item?.id === itemId, 'Series update not confirmed');
+  assert(result.updateProjectV2ItemFieldValue?.projectV2Item?.id === itemId, 'Field update not confirmed');
 }
 
 // Only attach the original issue/PR or restore its project item. Never set Done.
@@ -221,6 +256,34 @@ function test() {
   const closed = {...feedback,closed:true,closedAt:now};
   const done = {...issue,status:{name:'Done'}};
   assert.equal(compare([closed],[done]).seriesPending.length,1);
+  const fresh = {...feedback,number:31,createdAt:'2026-12-24T23:20:00Z'};
+  const classified = {...issue,series:{name:'VRChat'},priority:null};
+  const bothMissing = compare([fresh],[issue]);
+  assert.equal(bothMissing.seriesPending.length,1);
+  assert.equal(bothMissing.priorityPending.length,1);
+  for (const change of [{kind:'pullRequests'},{repo:{...fresh.repo,nameWithOwner:'other/repo'}},
+    {repo:{...fresh.repo,visibility:'PRIVATE'}},{title:'カタログ'}]) {
+    const other = compare([{...fresh,...change}],[issue]);
+    assert.equal(other.priorityPending.length,0);
+    assert.equal(other.active[0].feedback,undefined);
+  }
+  const order = ['緊急','早期対応','P0','P1','P2','P3'];
+  const ranked = [{priority:'P1',feedback:23},{priority:'緊急',feedback:25},
+    {priority:'早期対応'},{priority:null,feedback:31},{priority:'緊急',feedback:19}];
+  assert.deepEqual(prioritySummary(ranked,order),[
+    {name:'緊急',count:2,issues:[19,25]},{name:'早期対応',count:1,issues:[]},
+    {name:'P0',count:0,issues:[]},{name:'P1',count:1,issues:[23]},
+    {name:'P2',count:0,issues:[]},{name:'P3',count:0,issues:[]},{name:'未評価',count:1,issues:[31]}]);
+  assert.equal(prioritySummary(ranked,order.toReversed())[0].name,'P3');
+  assert.throws(()=>prioritySummary(ranked,['P0','P1']));
+  assert.deepEqual(compare([closed],[done]).active,[]);
+  assert.deepEqual(compare([fresh],[classified]).active,[{priority:null,feedback:31}]);
+  assert.equal(compare([fresh],[classified]).priorityPending.length,1);
+  assert.equal(compare([feedback],[classified]).priorityPending.length,0);
+  assert.equal(compare([{...fresh,timelineItems:reopened.timelineItems}],[classified]).priorityPending.length,0);
+  assert.equal(compare([{...fresh,closed:true}],[done]).priorityPending.length,0);
+  for (const name of ['緊急','早期対応','P0','P1','P2','P3'])
+    assert.equal(compare([fresh],[{...classified,priority:{name}}]).priorityPending.length,0);
   // Simulate a manual edit between the scan and the write.
   const live = {...done,project:{id:projectId,public:true,closed:false},content:{
     ...closed,repository:{...feedback.repo,id:'hub'}}};
@@ -240,6 +303,27 @@ function test() {
   live.project.field = {id:'series',options:[{name:'VRChat',id:'vr'}]};
   setFeedbackSeries(change,api);
   assert.equal(writes,1);
+  const freshChange = {source:{...fresh,repo:live.content.repository},itemId:issue.id};
+  const current = {...classified,project:{...live.project,field:{id:'priority',options:[
+    {name:'P0',id:'high'},{name:'P3',id:'low'}]}},content:{...fresh,repository:live.content.repository}};
+  const priorityApi = q => {
+    if (q.startsWith('query')) {
+      assert.match(q,/field\(name:"Priority"\)/);
+      return {node:current};
+    }
+    assert.match(q,/fieldId:"priority".*singleSelectOptionId:"low"/s);
+    writes++;
+    return {updateProjectV2ItemFieldValue:{projectV2Item:{id:issue.id}}};
+  };
+  current.priority = {name:'緊急'};
+  setFeedbackPriority(freshChange,priorityApi);
+  assert.equal(writes,1);
+  current.priority = null;
+  setFeedbackPriority(freshChange,priorityApi);
+  assert.equal(writes,2);
+  current.content.timelineItems = reopened.timelineItems;
+  setFeedbackPriority(freshChange,priorityApi);
+  assert.equal(writes,2);
   const form = {...feedback,title:'階段',body:'### どの展示館ですか？\r\n\r\n館名が分からない\r\n\r\n### 気づいたこと\r\n\r\n文字が小さい'};
   assert.equal(compare([form],[issue]).seriesPending.length,1);
   for (const title of ['VRChatの表示','【vrchat】入口','多値論理科学館での表示','7400館の入口','7400 シリーズ IC ショールーム','8点のひみつの展示'])
@@ -265,12 +349,15 @@ function test() {
   for (const change of [{series:null},{series:{name:'自作CPU'}},{part:null},{part:{text:'74x00'}},{part:{text:'7V34AL00P'}},
     {rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])
     assert(!isModel({...model,...change}));
-  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, VRChat, duplicate, redaction, pagination, 7Vn4 model');
+  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, VRChat, Priority order and P3, duplicate, redaction, pagination, 7Vn4 model');
 }
 
 function run() {
   const repos = targets(), entries = sources(repos);
   let result = compare(entries,items());
+  const order = project('field(name:"Priority"){...on ProjectV2SingleSelectField{options{name}}}')
+    .field?.options?.map(o=>o.name);
+  let groups = prioritySummary(result.active,order);
   const count = result.pending.length;
   console.log('%d repositories, %d eligible, %d missing/restorable, %d conflicts, %d drafts',
     repos.length,entries.filter(eligible).length,count,result.conflicts.length,result.drafts.length);
@@ -279,18 +366,25 @@ function run() {
     else console.log('Private item pending: inspect locally with authorized access');
   }
   for (const {source} of result.seriesPending) console.log('Missing VRChat series: #%d',source.number);
-  if (apply && (count || result.seriesPending.length)) {
+  for (const {source} of result.priorityPending) console.log('Missing VRChat Priority: #%d',source.number);
+  if (apply && (count || result.seriesPending.length || result.priorityPending.length)) {
     for (const change of result.seriesPending) setFeedbackSeries(change);
+    for (const change of result.priorityPending) setFeedbackPriority(change);
     for (const change of result.pending) {
       const itemId = attach(change);
       if (isFeedback(change.source)) setFeedbackSeries({source:change.source,itemId});
+      if (newFeedback(change.source)) setFeedbackPriority({source:change.source,itemId});
     }
     result = compare(entries,items());
-    console.log('After write: %d pending, %d conflicts, %d VRChat series missing',
-      result.pending.length,result.conflicts.length,result.seriesPending.length);
+    groups = prioritySummary(result.active,order);
+    console.log('After write: %d pending, %d conflicts, %d VRChat series missing, %d Priority missing',
+      result.pending.length,result.conflicts.length,result.seriesPending.length,result.priorityPending.length);
   }
+  console.log('Priority (open): %s',groups.map(g=>g.name+'='+g.count).join(', '));
+  if (flags.has('--priority')) for (const {name,issues} of groups)
+    if (issues.length) console.log('VRChat %s: %s',name,issues.map(n=>'#'+n).join(' '));
   if (daily && !catalog(result.drafts)) process.exitCode = 3;
-  if (result.pending.length || result.seriesPending.length || result.conflicts.length) process.exitCode = 2;
+  if (result.pending.length || result.seriesPending.length || result.priorityPending.length || result.conflicts.length) process.exitCode = 2;
 }
 
 if (main && flags.has('--test')) test();

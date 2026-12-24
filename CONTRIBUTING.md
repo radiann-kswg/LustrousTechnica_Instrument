@@ -23,7 +23,9 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 [意見箱](https://github.com/radiann-kswg/LustrousTechnica_Instrument/issues/new?template=vrchat-feedback.yml) は本体の公開 Issue です。感想だけでも歓迎します。不具合は、分かれば階や目印、見た方向、操作とその結果、期待した動きを添えてください。投稿者名と添付画像を含めて公開されるため、個人情報や非公開の情報は書かないでください。
 
-受付後は通常の案件として Project に取り込みます。毎時の同期で、意見箱の投稿やタイトルに `[VRChat]` を付けた本体の Issue は、系列が空欄なら `VRChat` に設定します。すでに選んだ系列は保持します。
+受付後は通常の案件として Project に取り込みます。毎時の同期で、意見箱の投稿やタイトルに `[VRChat]` を付けた本体の Issue は、系列が空欄なら `VRChat` に設定します。新規の未完了 Issue では、優先度が空欄なら `P3` を設定します。すでに指定した系列や優先度は保持します。
+
+担当者は `node sync-project.mjs --priority` で、Project の優先度順に未完了の VRChat 関連 Issue 番号を確認できます。[運用要件](PROJECT-REQUIREMENTS.md) の R5 に自動設定の対象と開始日時を記載しています。
 
 担当者は再現条件と直ったと判断できる条件を整理し、同じ造りの別の階・館も確認します。制作側との対応は非公開側に記録し、公開 Issue には来館者が確認できる結果を返します。修正とワールドへの反映は区別します。
 
