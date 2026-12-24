@@ -23,7 +23,9 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 [意見箱](https://github.com/radiann-kswg/LustrousTechnica_Instrument/issues/new?template=vrchat-feedback.yml) は本体の公開 Issue です。感想だけでも歓迎します。不具合は、分かれば階や目印、見た方向、操作とその結果、期待した動きを添えてください。投稿者名と添付画像を含めて公開されるため、個人情報や非公開の情報は書かないでください。
 
-受付後は通常の案件として Project の全件に取り込みます。担当者は再現条件と直ったと判断できる条件を整理し、同じ造りの別の階・館も確認します。制作側との対応は非公開側に記録し、公開 Issue には来館者が確認できる結果を返します。修正とワールドへの反映は区別します。
+受付後は通常の案件として Project に取り込みます。毎時の同期で、意見箱の投稿やタイトルに `[VRChat]` を付けた本体の Issue は、系列が空欄なら `VRChat` に設定します。すでに選んだ系列は保持します。
+
+担当者は再現条件と直ったと判断できる条件を整理し、同じ造りの別の階・館も確認します。制作側との対応は非公開側に記録し、公開 Issue には来館者が確認できる結果を返します。修正とワールドへの反映は区別します。
 
 ## 複数のリポジトリに関わる作業
 
@@ -31,4 +33,4 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 連携先の元の Issue と PR は [全件](https://github.com/users/radiann-kswg/projects/1/views/8) で扱います。非公開の項目には元の閲覧権限が必要です。[主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) は公開案件に Focus の Featured を指定して選びます。Issue を Done に移すと元の Issue も閉じます。
 
-Project には系列を指定した案内用の下書き（製品カード）を 1 製品につき 1 枚置きます。Project の「製品(独自DIP IC)一覧」は独自の DIP IC を型番別に見る画面で、製品カードは出ません。製品カードの追加・更新は画面担当に引き継ぎます。通常の案件には系列を設定しません。詳しくは [GitHub Projects 運用要件](PROJECT-REQUIREMENTS.md) と [用語集](GLOSSARY.md) を参照してください。
+Project には系列を指定した案内用の下書き（製品カード）を 1 製品につき 1 枚置きます。Project の「製品(独自DIP IC)一覧」は独自の DIP IC を型番別に見る画面で、製品カードは出ません。製品カードの追加・更新は画面担当に引き継ぎます。案件にも系列を指定できます。詳しくは [GitHub Projects 運用要件](PROJECT-REQUIREMENTS.md) と [用語集](GLOSSARY.md) を参照してください。
