@@ -26,18 +26,19 @@ async function get(url, text=false) {
   return text ? response.text() : response.json();
 }
 // Never forward the build token to raw files, the published site or redirects.
+// A redirect means a renamed repository: stop and report where it points.
 async function apiGet(url) {
   assert(url.startsWith(api));
   const token = process.env.IC_CATALOG_TOKEN;
   if (process.env.GITHUB_ACTIONS==='true') assert(token,'Missing IC catalog token');
   const headers = token ? {authorization:'Bearer '+token} : {};
   for (let attempt=0; ; attempt++) {
-    const response = await fetch(url,{headers,redirect:'error',signal:AbortSignal.timeout(45000)});
+    const response = await fetch(url,{headers,redirect:'manual',signal:AbortSignal.timeout(45000)});
     if (response.ok) return response.json();
     const {status,headers:h} = response;
     const remaining = h.get('x-ratelimit-remaining'), reset = h.get('x-ratelimit-reset');
     const retry = h.get('retry-after'), id = h.get('x-github-request-id');
-    const detail = 'HTTP '+status+' '+url+' remaining='+remaining+' reset='+reset+' retry-after='+retry+' request-id='+id;
+    const detail = 'HTTP '+status+' '+url+' remaining='+remaining+' reset='+reset+' retry-after='+retry+' request-id='+id+' location='+h.get('location');
     if (attempt>0 || (status!==403 && status!==429)) throw Error(detail);
     if (status===403 && !retry && remaining!=='0') {
       const body = await response.json().catch(()=>null);
