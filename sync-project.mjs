@@ -216,7 +216,7 @@ function isModel(d) {
   // The 7V44 ledger holds these functions because four levels have no single middle value.
   if (!match || (match[1] === '7V44' && ['8933','8937','8945'].includes(match[2]))) return false;
   return d.type === 'DRAFT_ISSUE' && d.series?.name === '7Vn4' &&
-    d.content?.title === part && !d.content.body?.includes('lti-ic:') && !d.rarity && !d.isArchived;
+    d.content?.title === part && !d.content.body?.includes('lti-ic:') && d.rarity?.name === 'Original' && !d.isArchived;
 }
 
 export { projectId, project, query, items, catalog, isModel };
@@ -233,7 +233,8 @@ function catalog(drafts) {
   const seen = new Set(), models = new Set();
   let invalid = 0;
   for (const d of drafts) {
-    if(d.part && !d.series && d.content?.body?.includes('<!-- lti-ic:'+(d.part.text.startsWith('74x')?'7400':'4000')+':'+d.part.text+':')) continue;
+    if(d.part && !d.series && d.rarity?.name !== 'Original' &&
+        d.content?.body?.includes('<!-- lti-ic:'+(d.part.text.startsWith('74x')?'7400':'4000')+':'+d.part.text+':')) continue;
     if (isModel(d) && !models.has(d.part.text)) { models.add(d.part.text); continue; }
     if(d.part || d.rarity){ invalid++; continue; }
     const name = d.content?.title, product = expected.get(name);
@@ -347,7 +348,7 @@ function test() {
   assert.throws(()=>compare([],[{type:'REDACTED'}]));
   assert.equal(collect(c=>({nodes:[c?'b':'a'],totalCount:2,pageInfo:{hasNextPage:!c,endCursor:'next'}})).length,2);
   const model = {type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V34AL04P'},status:{name:'In progress'},
-    content:{title:'7V34AL04P',body:'Rev.0'}};
+    rarity:{name:'Original'},content:{title:'7V34AL04P',body:'Rev.0'}};
   assert(isModel(model) && isModel({...model,status:null}));
   const reserved = part=>({...model,part:{text:part},content:{title:part,body:'予約・仮予約'},status:{name:'Backlog'}});
   for (const part of ['7V34AL08P','7V44IS4051P','7V34AL8933P','7V54IS8945P'])
@@ -355,7 +356,7 @@ function test() {
   for (const part of ['7V44AL8933P','7V44IS8937P','7V44AL8945P','7V34IS4500P','7V54AL9000P'])
     assert(!isModel(reserved(part)),part);
   for (const change of [{series:null},{series:{name:'自作CPU'}},{part:null},{part:{text:'74x00'}},{part:{text:'7V34AL00P'}},
-    {rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])
+    {rarity:null},{rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])
     assert(!isModel({...model,...change}));
   console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, VRChat, Priority order and P3, duplicate, redaction, pagination, 7Vn4 model');
 }

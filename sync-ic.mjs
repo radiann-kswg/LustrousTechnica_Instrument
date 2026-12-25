@@ -15,7 +15,8 @@ function fields(){
   const p=project('fields(first:60){nodes{...on ProjectV2FieldCommon{id name dataType} ...on ProjectV2SingleSelectField{options{id name color}}}} views(first:50){nodes{number filter}}');
   const f=Object.fromEntries(p.fields.nodes.map(x=>[x.name,x]));
   assert(f.PartNumber.dataType==='TEXT' && f.Rarity.dataType==='SINGLE_SELECT');
-  assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),levels.map(x=>x.slice(0,2)));
+  // Original identifies in-house models. It is never a level in the public IC catalog.
+  assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),[...levels.map(x=>x.slice(0,2)),['Original','PURPLE']]);
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
@@ -61,6 +62,7 @@ function plan(expected,rows){
     assert(!item.series&&!item.focus&&!item.priority&&!item.iteration&&
       (!item.part||item.part.text===p)&&(!item.status||item.status.name==='Backlog'),'Manual field conflict');
     const value=item.rarity?.name??null;
+    assert(value!=='Original','Original is reserved for 7Vn4 models');
     if(body===want.body && value && value!==want.rank)throw Error('Manual rarity edit');
     if(!item.part || value!==want.rank || item.status || body!==want.body)changes.push({want,item});
   }
@@ -91,16 +93,18 @@ function test(){
   assert.throws(()=>diff({...draft,series:{name:'product'}}));
   assert.throws(()=>diff({...draft,part:{text:'4000'}}));
   assert.throws(()=>diff({...draft,rarity:{name:'Normal'}}));
+  assert.throws(()=>plan(new Map([[target.p,structured]]),[{...draft,rarity:{name:'Original'}}]));
   assert.throws(()=>plan(new Map(),[draft]));
   assert.throws(()=>diff({type:'REDACTED'}));
   assert.equal(diff({type:'PULL_REQUEST',content:{id:'pr'}},draft).length,0);
   assert.equal(diff({type:'ISSUE',content:{id:'is'},series:{name:'自作CPU'}},draft).length,0);
   assert.throws(()=>diff({type:'ISSUE',content:{id:'is'},part:{text:'74x00'}},draft));
   const model={type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V34AL04P'},status:{name:'Backlog'},
-    content:{title:'7V34AL04P',body:'Rev.0'}};
+    rarity:{name:'Original'},content:{title:'7V34AL04P',body:'Rev.0'}};
   assert.deepEqual(plan(expected,[model,draft]),{changes:[],other:[model]});
   const reserved={...model,part:{text:'7V54IS8945P'},content:{title:'7V54IS8945P',body:'仮予約'}};
   assert.deepEqual(plan(expected,[reserved,draft]),{changes:[],other:[reserved]});
+  assert.throws(()=>diff({...model,rarity:null},draft));
   assert.throws(()=>diff({...model,series:{name:'自作CPU'}},draft));
   assert.throws(()=>diff({...model,part:{text:'74x00'}},draft));
   console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series, 7Vn4 model');

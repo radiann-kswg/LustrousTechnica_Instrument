@@ -43,7 +43,7 @@
 
 - 合計 21 枚。本体、関連資料、展示、非公開リポジトリは製品カードに含めない。新しい製品の追加時は README、サイト、系列別件数、照合基準を一緒に見直す。
 - 「系列」は製品カードの分類欄で、元の Issue・PR にも付けてよい（2026-12-20 所有者の決定。同日時点で 33 件が該当し、状態は元と一致）。製品カードの Status、Focus、Priority、Iteration は空欄にする。製品カードを Issue に変換せず、作業は元の製品の Issue・PR で追う。製品カードの作成・更新・終了は自動化しない。型番別の図鑑の下書きは §8 で管理する。
-- 7Vn4 の型番別モデルカード（2026-12-23 時点で 24 枚。3 値・4 値・5 値に各 8 枚）は設計の進み具合を追う下書きで、製品カード 21 枚と図鑑カードには数えない。タイトルと PartNumber を同じ型番（例 `7V34AL04P`）、系列を 7Vn4 とし、Rarity は空欄にする。Status は使ってよい。同期処理は照合だけを行い、書き込まない。7Vn4 以外の独自 DIP IC を加えるときは、ビュー #9 の条件、`sync-ic.mjs` の期待値、`sync-project.mjs` の `isModel` を一緒に改める。
+- 7Vn4 の型番別モデルカード（2026-12-25 時点で 324 枚）は設計の進み具合を追う下書きで、製品カード 21 枚と図鑑カードには数えない。タイトルと PartNumber を同じ型番（例 `7V34AL04P`）、系列を `7Vn4`、Rarity を `Original`（紫）とする。初回の 24 枚と予約・仮予約の両方が対象。Status は使ってよい。同期処理は照合だけを行い、書き込まない。7Vn4 以外の独自 DIP IC を加えるときは、ビュー #9 の条件、`sync-ic.mjs` の期待値、`sync-project.mjs` の `isModel` を一緒に改める。
 - 2026-12-25 に各ロジック番号台帳の「予約」「仮予約」を方式別に管理することを決定した。[7V34](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) と [7V54](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) は各 51 番号、[7V44](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) は保留の 8933・8937・8945 を除く 48 番号。各番号の AL・IS を 1 枚ずつ、計 300 枚の初期状態を Backlog とする。本文に区分と台帳へのリンクを記す。カードは検討用で、型番の正式登録、方式の採用、試作の決定を意味しない。
 - 案件にも系列を設定できる。案内用の下書きと案件は元の Issue・PR の有無で区別し、Draft PR も案件として扱う。未分類の下書きは作成途中として点検する。
 
@@ -145,6 +145,7 @@ GitHub CLI と Node.js を利用する。実行は許可された端末に限定
 
 - Project 専用の `PartNumber`（テキスト）を図鑑の識別子とする。マスターの表記を保持し、図鑑と 7Vn4 の型番別モデルカード（R2）以外では空欄にする。タイトルは型番と機能の要約、本文は日本語の機能説明、マスターの元のレア度、公開の型番別使用例、存在を確認できた場合の構造解説へのリンクを記す。
 - Project 専用の `Rarity`（単一選択）に、個人で小口入手する難しさを次の 6 段で表示する。元データの 10 区分は保持する。下表の数は 2026-12-14 の初回照合基準。未判定は空欄、未知の値は要確認とし、他の区分に推定で割り当てない。
+- 6 段の末尾に置く `Original` は、自作 DIP の型番別モデルを示す独立した区分。入手難度の集計、公開マスターの変換、Pages の絞り込みには含めない。既存の図鑑カードに付いている場合は自動更新を止めて確認する。
 - [Issue fields の制約](https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-issue-fields)があるため、アカウント側の同名欄とは独立して運用する。既存の可視性と値は変更しない。Priority、真贋に関する注意、所持状況とレア度を結び付けない。
 
 | Rarity | 色 | マスターの Rarity | 7400 系 | 4000 系 | 合計 |
