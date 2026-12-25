@@ -23,9 +23,11 @@ const matrix=[[31,119,211,217,149,16],[21,94,21,0,4,0]];
 for(const [i,src] of data.sources.entries()){
   const subset=data.rows.filter(x=>x.n===src.n);
   const counts=levels.map((_,i)=>subset.filter(x=>x.level===i).length);
-  const missing=src.structures?subset.filter(x=>x.structure!==true):[];
+  // 7400 and 4000 explain every part; К155 and VariousDIP link only the pages that exist.
+  const missing=i<2?subset.filter(x=>x.structure!==true):[];
   console.log(src.n,src.rev.slice(0,10),counts,'structures',subset.filter(x=>x.structure).length,'/',subset.length);
   assert(subset.length>=[743,140,85,50][i]);
+  assert(subset.filter(x=>x.structure).length>=[177,55,5,7][i],'Check structure paths');
   if(i<2 && process.argv.includes('--baseline')){
     assert.deepEqual(counts,matrix[i]);
     assert.equal(subset.length,[743,140][i]);

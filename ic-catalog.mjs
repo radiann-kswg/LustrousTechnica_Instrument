@@ -115,10 +115,10 @@ const specs = [
   {n:4000,label:'4000 系',collection:'4000SeriesCollection',structures:'4000SeriesStructure',
     master:'overview/4000_series_ic_overview.json',min:140,part:/^4\d{3,4}$/},
   // K1 is the ledger name of the Cyrillic series. Its rows are listed unverified and marked as such.
-  {n:'K1',label:'К155 系',collection:'K155SeriesCollection',
+  {n:'K1',label:'К155 系',collection:'K155SeriesCollection',structures:'K155SeriesStructure',
     master:'overview/K1_series_ic_overview.json',min:85,part:cyrillic,reference:true},
   // Rows without a verified function, category and rarity stay off the site.
-  {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',
+  {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',structures:'VariousDIPSeriesStructure',
     master:'overview/various_dip_series_ic_overview.json',min:50,part:/^[A-Z0-9]+$/,verifiedOnly:true}
 ];
 // Pages order: function category, description, then series and part number.
