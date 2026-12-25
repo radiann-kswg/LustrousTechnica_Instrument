@@ -30,6 +30,8 @@ Meaning forever as lustrous, our machines' signals continue.
 
 ## 製品一覧
 
+各表の下の挿絵は、各製品のリポジトリと作者のサイトの図・写真を縮小したものです。利用条件は出どころに従います。画像を選ぶと製品のリポジトリを開きます。
+
 ### 7400 シリーズ — 汎用ロジック IC の資料
 
 | 製品 | 何であるか |
@@ -37,12 +39,22 @@ Meaning forever as lustrous, our machines' signals continue.
 | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection) | 7400 シリーズ汎用ロジック IC を、調べる・配線する・中身を見る・現物を動かして見せるためのデータベース |
 | [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure) | 7400 シリーズ IC の中身の構造を、ゲートとトランジスタの 2 つの深さで読む資料 |
 
+<p align="center">
+<a href="https://github.com/radiann-kswg/7400SeriesCollection"><img src="docs/images/products/7400SeriesCollection.webp" width="49%" alt="7400SeriesCollection の図" title="7400SeriesCollection"></a>
+<a href="https://github.com/radiann-kswg/7400SeriesStructure"><img src="docs/images/products/7400SeriesStructure.webp" width="49%" alt="7400SeriesStructure の図" title="7400SeriesStructure"></a>
+</p>
+
 ### 4000 シリーズ — CMOS ロジック IC
 
 | 製品 | 何であるか |
 | --- | --- |
 | [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection) | CMOS 4000 シリーズのロジック IC を、型番ひとつから調べられる収集データベース |
 | [4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure) | 4000B / 4000UB が中でどう組まれているかを読む資料 |
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/4000SeriesCollection"><img src="docs/images/products/4000SeriesCollection.webp" width="49%" alt="4000SeriesCollection の図" title="4000SeriesCollection"></a>
+<a href="https://github.com/radiann-kswg/4000SeriesStructure"><img src="docs/images/products/4000SeriesStructure.webp" width="49%" alt="4000SeriesStructure の図" title="4000SeriesStructure"></a>
+</p>
 
 ### 自作CPU — 自作 CPU の設計と、その回路・動作を確かめるシミュレーター
 
@@ -52,6 +64,13 @@ Meaning forever as lustrous, our machines' signals continue.
 | [7400SeriesDecimalistProcessor](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor) | 2×5 符号で数える二桁の十進 CPU「X5Y2DP」の設計案 |
 | [7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator) | 7400系・CMOS 4000系の論理回路と自作CPU（7400sCCP8／X5Y2DP）の動作を、ブラウザとDigitalで確かめるシミュレーター |
 | [BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure) | 十進 1 桁を 2×5 で計算する回路設計草案と、同じ動きの仮想回路 |
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/7400SeriesProcessor"><img src="docs/images/products/7400SeriesProcessor.webp" width="24%" alt="7400SeriesProcessor の図" title="7400SeriesProcessor"></a>
+<a href="https://github.com/radiann-kswg/7400SeriesDecimalistProcessor"><img src="docs/images/products/7400SeriesDecimalistProcessor.webp" width="24%" alt="7400SeriesDecimalistProcessor の図" title="7400SeriesDecimalistProcessor"></a>
+<a href="https://github.com/radiann-kswg/7400SeriesEmulator"><img src="docs/images/products/7400SeriesEmulator.webp" width="24%" alt="7400SeriesEmulator の図" title="7400SeriesEmulator"></a>
+<a href="https://github.com/radiann-kswg/BiQuinaryDecimalistStructure"><img src="docs/images/products/BiQuinaryDecimalistStructure.webp" width="24%" alt="BiQuinaryDecimalistStructure の図" title="BiQuinaryDecimalistStructure"></a>
+</p>
 
 ### MultiValuedLogic — 2〜7 値の論理と平衡 n 進の算術
 
@@ -65,6 +84,16 @@ Meaning forever as lustrous, our machines' signals continue.
 | [sept-logic](https://github.com/radiann-kswg/sept-logic) | 7 | 七値論理 |
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
 
+<p align="center">
+<a href="https://github.com/radiann-kswg/bit-logic-cheatsheat"><img src="docs/images/products/bit-logic-cheatsheat.webp" width="24%" alt="bit-logic-cheatsheat の図" title="bit-logic-cheatsheat"></a>
+<a href="https://github.com/radiann-kswg/trit-logic"><img src="docs/images/products/trit-logic.webp" width="24%" alt="trit-logic の図" title="trit-logic"></a>
+<a href="https://github.com/radiann-kswg/quadit-logic"><img src="docs/images/products/quadit-logic.webp" width="24%" alt="quadit-logic の図" title="quadit-logic"></a>
+<a href="https://github.com/radiann-kswg/quint-logic"><img src="docs/images/products/quint-logic.webp" width="24%" alt="quint-logic の図" title="quint-logic"></a>
+<a href="https://github.com/radiann-kswg/sext-logic"><img src="docs/images/products/sext-logic.webp" width="24%" alt="sext-logic の図" title="sext-logic"></a>
+<a href="https://github.com/radiann-kswg/sept-logic"><img src="docs/images/products/sept-logic.webp" width="24%" alt="sept-logic の図" title="sept-logic"></a>
+<a href="https://github.com/radiann-kswg/balanced-radix"><img src="docs/images/products/balanced-radix.webp" width="24%" alt="balanced-radix の図" title="balanced-radix"></a>
+</p>
+
 ### 7Vn4 — 多値論理DIP ICの開発
 
 | 製品 | 値の数 | 何であるか |
@@ -72,6 +101,12 @@ Meaning forever as lustrous, our machines' signals continue.
 | [7V3400SeriesDIPComponent](https://github.com/radiann-kswg/7V3400SeriesDIPComponent) | 3 | 3 値論理（0V・5V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
 | [7V4400SeriesDIPComponent](https://github.com/radiann-kswg/7V4400SeriesDIPComponent) | 4 | 4 値論理（0V・10/3V・20/3V・10V、12V 単電源）の IC を、DIP 互換の基板部品として設計する。3 値の試作を先行する別規格 |
 | [7V5400SeriesDIPComponent](https://github.com/radiann-kswg/7V5400SeriesDIPComponent) | 5 | 5 値論理（0V・3V・6V・9V・12V、12V 単電源）の IC を、DIP 互換の基板部品として設計する |
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/7V3400SeriesDIPComponent"><img src="docs/images/products/7V3400SeriesDIPComponent.webp" width="32%" alt="7V3400SeriesDIPComponent の図" title="7V3400SeriesDIPComponent"></a>
+<a href="https://github.com/radiann-kswg/7V4400SeriesDIPComponent"><img src="docs/images/products/7V4400SeriesDIPComponent.webp" width="32%" alt="7V4400SeriesDIPComponent の図" title="7V4400SeriesDIPComponent"></a>
+<a href="https://github.com/radiann-kswg/7V5400SeriesDIPComponent"><img src="docs/images/products/7V5400SeriesDIPComponent.webp" width="32%" alt="7V5400SeriesDIPComponent の図" title="7V5400SeriesDIPComponent"></a>
+</p>
 
 7Vn4 の 3 製品は構想・試作設計の段階です。掲載の電気的数値は設計目標で、基板の試作と実測はまだ行われていません。5 値は、論理レベルと型番の付け方などの仕様の要点が定まった段階で、最初の試作範囲と AL 方式の回路構成は未確定です。
 
@@ -82,6 +117,12 @@ Meaning forever as lustrous, our machines' signals continue.
 | [PenchantManufacture_ImageAssets](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets) | 独自の英数字フォント「PenchantManufacture」と、そのグリフから作る SNS・チャット向けの図柄絵文字アセット集 |
 | [PenchantManufacture_ImageAssets-CJK](https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK) | PenchantManufacture のかな・カタカナ・漢字対応版。アプリや Web に埋め込むフォントと、図柄絵文字を作る |
 | [PenchantManufacture_ImagePipeline](https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline) | PenchantManufacture のグリフで、分数・根号・行列などの複数行の数式を 1 枚の画像に組版するパイプライン |
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/PenchantManufacture_ImageAssets"><img src="docs/images/products/PenchantManufacture_ImageAssets.webp" width="32%" alt="PenchantManufacture_ImageAssets の図" title="PenchantManufacture_ImageAssets"></a>
+<a href="https://github.com/radiann-kswg/PenchantManufacture_ImageAssets-CJK"><img src="docs/images/products/PenchantManufacture_ImageAssets-CJK.webp" width="32%" alt="PenchantManufacture_ImageAssets-CJK の図" title="PenchantManufacture_ImageAssets-CJK"></a>
+<a href="https://github.com/radiann-kswg/PenchantManufacture_ImagePipeline"><img src="docs/images/products/PenchantManufacture_ImagePipeline.webp" width="32%" alt="PenchantManufacture_ImagePipeline の図" title="PenchantManufacture_ImagePipeline"></a>
+</p>
 
 PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一部です。3 製品のライセンスは、各リポジトリの README では CC BY 4.0 と表示されています。
 
@@ -108,6 +149,13 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 
 [CheatSheet-of_HttpResponceDataCode](https://github.com/radiann-kswg/CheatSheet-of_HttpResponceDataCode) では、HTTP ステータスコードの意味・よくある原因・レスポンス例を、コードごとに調べられます。
 
+<p align="center">
+<a href="https://radiann-kswg.github.io/CheatSheet-of_Numbers/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cheatsheet-numbers-dark.webp"><img src="docs/images/cheatsheet-numbers-light.webp" width="49%" alt="CheatSheet of Numbers の閲覧画面"></picture></a>
+<a href="https://radiann-kswg.github.io/CheatSheet-of_HttpResponceDataCode/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/cheatsheet-http-dark.webp"><img src="docs/images/cheatsheet-http-light.webp" width="49%" alt="HTTP Status CheatSheet の閲覧画面"></picture></a>
+<br>
+<sub>閲覧ページの画面（左：数の資料・CC BY-SA 4.0／右：HTTP ステータスコード・MIT）。画像を選ぶと閲覧ページを開きます。</sub>
+</p>
+
 [VariousDIPSeriesCollection](https://github.com/radiann-kswg/VariousDIPSeriesCollection) では、SRAM やタイマーなど DIP パッケージの IC を、汎用型番から調べられます。型番ページでメーカー・末尾記号・外形を資料の該当ページと照合します。74 系と CMOS 4000 系の実品は、上の 7400SeriesCollection と 4000SeriesCollection が対象です。
 
 [VariousDIPSeriesStructure](https://github.com/radiann-kswg/VariousDIPSeriesStructure) では、555 タイマーや SRAM などの内部回路を型番からたどれます。たとえば、555 タイマーの二つの比較器とラッチが出力を切り替える仕組みを回路図で読めます。
@@ -115,6 +163,13 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 [K155SeriesCollection](https://github.com/radiann-kswg/K155SeriesCollection) では、К155・КМ155・К555 などキリル文字の型番のロジック IC を、原綴り・ラテン表記・74 系の対応番号から調べられます。74 系との対応は機能の比較用です。端子・定格・外形はメーカー資料との照合が済んでいないため、置き換えの可否は示していません。
 
 [K155SeriesStructure](https://github.com/radiann-kswg/K155SeriesStructure) では、К155・К131・К555 などの TTL の内部回路を型番からたどれます。同じ論理機能を持つ 74 系の IC と、出力段などの回路構成を比較できます。
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/VariousDIPSeriesCollection"><img src="docs/images/products/VariousDIPSeriesCollection.webp" width="24%" alt="VariousDIPSeriesCollection の図" title="VariousDIPSeriesCollection"></a>
+<a href="https://github.com/radiann-kswg/VariousDIPSeriesStructure"><img src="docs/images/products/VariousDIPSeriesStructure.webp" width="24%" alt="VariousDIPSeriesStructure の図" title="VariousDIPSeriesStructure"></a>
+<a href="https://github.com/radiann-kswg/K155SeriesCollection"><img src="docs/images/products/K155SeriesCollection.webp" width="24%" alt="K155SeriesCollection の図" title="K155SeriesCollection"></a>
+<a href="https://github.com/radiann-kswg/K155SeriesStructure"><img src="docs/images/products/K155SeriesStructure.webp" width="24%" alt="K155SeriesStructure の図" title="K155SeriesStructure"></a>
+</p>
 
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
