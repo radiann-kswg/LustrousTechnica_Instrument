@@ -44,6 +44,7 @@
 - 合計 21 枚。本体、関連資料、展示、非公開リポジトリは製品カードに含めない。新しい製品の追加時は README、サイト、系列別件数、照合基準を一緒に見直す。
 - 「系列」は製品カードの分類欄で、元の Issue・PR にも付けてよい（2026-12-20 所有者の決定。同日時点で 33 件が該当し、状態は元と一致）。製品カードの Status、Focus、Priority、Iteration は空欄にする。製品カードを Issue に変換せず、作業は元の製品の Issue・PR で追う。製品カードの作成・更新・終了は自動化しない。型番別の図鑑の下書きは §8 で管理する。
 - 7Vn4 の型番別モデルカード（2026-12-23 時点で 24 枚。3 値・4 値・5 値に各 8 枚）は設計の進み具合を追う下書きで、製品カード 21 枚と図鑑カードには数えない。タイトルと PartNumber を同じ型番（例 `7V34AL04P`）、系列を 7Vn4 とし、Rarity は空欄にする。Status は使ってよい。同期処理は照合だけを行い、書き込まない。7Vn4 以外の独自 DIP IC を加えるときは、ビュー #9 の条件、`sync-ic.mjs` の期待値、`sync-project.mjs` の `isModel` を一緒に改める。
+- 2026-12-25 に各ロジック番号台帳の「予約」「仮予約」を方式別に管理することを決定した。[7V34](https://github.com/radiann-kswg/7V3400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) と [7V54](https://github.com/radiann-kswg/7V5400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) は各 51 番号、[7V44](https://github.com/radiann-kswg/7V4400SeriesDIPComponent/blob/main/docs/LOGIC_NUMBERS.md) は保留の 8933・8937・8945 を除く 48 番号。各番号の AL・IS を 1 枚ずつ、計 300 枚の初期状態を Backlog とする。本文に区分と台帳へのリンクを記す。カードは検討用で、型番の正式登録、方式の採用、試作の決定を意味しない。
 - 案件にも系列を設定できる。案内用の下書きと案件は元の Issue・PR の有無で区別し、Draft PR も案件として扱う。未分類の下書きは作成途中として点検する。
 
 ### R3　案件とビュー

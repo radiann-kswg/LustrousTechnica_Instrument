@@ -99,6 +99,8 @@ function test(){
   const model={type:'DRAFT_ISSUE',series:{name:'7Vn4'},part:{text:'7V34AL04P'},status:{name:'Backlog'},
     content:{title:'7V34AL04P',body:'Rev.0'}};
   assert.deepEqual(plan(expected,[model,draft]),{changes:[],other:[model]});
+  const reserved={...model,part:{text:'7V54IS8945P'},content:{title:'7V54IS8945P',body:'仮予約'}};
+  assert.deepEqual(plan(expected,[reserved,draft]),{changes:[],other:[reserved]});
   assert.throws(()=>diff({...model,series:{name:'自作CPU'}},draft));
   assert.throws(()=>diff({...model,part:{text:'74x00'}},draft));
   console.log('PASS: new, unchanged, interrupted, duplicate, manual, type, number, rank, removed, redacted, PR, issue series, 7Vn4 model');
