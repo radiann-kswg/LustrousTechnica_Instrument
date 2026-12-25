@@ -212,7 +212,7 @@ function attach({source,restore}) {
 // 7Vn4 model cards track the design of each part. Unlike catalog cards they carry a series, and may carry a status.
 function isModel(d) {
   const part = d.part?.text;
-  const match = /^(7V[345]4)(?:AL|IS)(\d{2,3}|405[123]|4066|4093|893[1-9]|894[1-5])P$/.exec(part);
+  const match = /^(7V[345]4)(?:AL|IS)(\d{2,3}|405[1236]|4066|4093|4500|4511|893[1-9]|894[1-5])P$/.exec(part);
   // The 7V44 ledger holds these functions because four levels have no single middle value.
   if (!match || (match[1] === '7V44' && ['8933','8937','8945'].includes(match[2]))) return false;
   return d.type === 'DRAFT_ISSUE' && d.series?.name === '7Vn4' &&
@@ -351,9 +351,11 @@ function test() {
     rarity:{name:'Original'},content:{title:'7V34AL04P',body:'Rev.0'}};
   assert(isModel(model) && isModel({...model,status:null}));
   const reserved = part=>({...model,part:{text:part},content:{title:part,body:'予約・仮予約'},status:{name:'Backlog'}});
+  for (const series of ['7V34','7V44','7V54']) for (const method of ['AL','IS'])
+    for (const code of ['4056','4500','4511']) assert(isModel(reserved(series+method+code+'P')));
   for (const part of ['7V34AL08P','7V44IS4051P','7V34AL8933P','7V54IS8945P'])
     assert(isModel(reserved(part)),part);
-  for (const part of ['7V44AL8933P','7V44IS8937P','7V44AL8945P','7V34IS4500P','7V54AL9000P'])
+  for (const part of ['7V44AL8933P','7V44IS8937P','7V44AL8945P','7V34IS4501P','7V54AL9000P'])
     assert(!isModel(reserved(part)),part);
   for (const change of [{series:null},{series:{name:'自作CPU'}},{part:null},{part:{text:'74x00'}},{part:{text:'7V34AL00P'}},
     {rarity:null},{rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])

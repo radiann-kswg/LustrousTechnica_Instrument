@@ -104,6 +104,8 @@ function test(){
   assert.deepEqual(plan(expected,[model,draft]),{changes:[],other:[model]});
   const reserved={...model,part:{text:'7V54IS8945P'},content:{title:'7V54IS8945P',body:'仮予約'}};
   assert.deepEqual(plan(expected,[reserved,draft]),{changes:[],other:[reserved]});
+  const controller={...model,part:{text:'7V34IS4500P'},content:{title:'7V34IS4500P',body:'予約'}};
+  assert.deepEqual(plan(expected,[controller,draft]),{changes:[],other:[controller]});
   assert.throws(()=>diff({...model,rarity:null},draft));
   assert.throws(()=>diff({...model,series:{name:'自作CPU'}},draft));
   assert.throws(()=>diff({...model,part:{text:'74x00'}},draft));
