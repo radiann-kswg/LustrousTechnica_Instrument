@@ -9,7 +9,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 **このリポジトリは製品カタログです。** 設計やコードは製品ごとのリポジトリにあり、ここでは製品の一覧と、製品どうしのつながりを紹介します。横断の進行は [GitHub Project](https://github.com/users/radiann-kswg/projects/1) で管理しています。
 
-![ラストラステクニカ・インストゥルメントの製品は 6 系列 21 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 4、MultiValuedLogic 7、7Vn4 3、PenchantManufacture 3](docs/design/images/maker_overview.png)
+![ラストラステクニカ・インストゥルメントのロゴと標語。製品は 6 系列 21 件。7400 シリーズ 2、4000 シリーズ 2、自作CPU 4、MultiValuedLogic 7、7Vn4 3、PenchantManufacture 3](docs/design/images/maker_overview.png)
 
 [製品サイト](https://lustrous-tech.radiann6631.net/) · [IC図鑑](https://lustrous-tech.radiann6631.net/ic/) · [製品をつないで読む](GUIDE.md) · [カタログの更新手順](CONTRIBUTING.md)
 
