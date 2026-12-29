@@ -48,7 +48,7 @@
 
 ## 位取りと算術
 
-- **ビット演算をほかの基数に移す**　[bit-logic-cheatsheat](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/README.md) で[二進の応用例](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/index.md)を選び、[2〜7 進の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/docs/radix.md)で成立条件を調べられます。
+- **ビット演算をほかの基数に移す**　[bit-logic-cheatsheet](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/README.md) で[二進の応用例](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/index.md)を選び、[2〜7 進の比較表](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/docs/radix.md)で成立条件を調べられます。
 - **桁数を決めて計算する**　[balanced-radix](https://github.com/radiann-kswg/balanced-radix/blob/main/README.md) は平衡 3・5・7 進と、2 本の信号で表す 4・6 進を扱います。[固定幅の演算表](https://github.com/radiann-kswg/balanced-radix/blob/main/docs/OPERATIONS.md)で桁上げやあふれを確認できます。三値論理の `null` と平衡三進の数字 `0` は別の概念です。
 - **数そのものを調べる**　[数字別索引](https://github.com/radiann-kswg/CheatSheet-of_Numbers/blob/main/index.md)から、数学的な性質や科学・文化にまつわる出典をたどれます。
 

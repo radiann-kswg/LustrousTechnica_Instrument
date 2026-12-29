@@ -41,7 +41,7 @@ PenchantManufacture の 3 製品は、各リポジトリの LICENSE に [CC BY 4
 | 自作CPU | 7400SeriesDecimalistProcessor | [MIT](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesDecimalistProcessor/blob/main/ROLEPLAY-LICENSE.md) |
 | 自作CPU | 7400SeriesEmulator | [MIT](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/ROLEPLAY-LICENSE.md) |
 | 自作CPU | BiQuinaryDecimalistStructure | [MIT](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/ROLEPLAY-LICENSE.md) |
-| MultiValuedLogic | bit-logic-cheatsheat | [MIT](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/bit-logic-cheatsheat/blob/main/ROLEPLAY-LICENSE.md) |
+| MultiValuedLogic | bit-logic-cheatsheet | [MIT](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/bit-logic-cheatsheet/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | trit-logic | [MIT](https://github.com/radiann-kswg/trit-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/trit-logic/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | quadit-logic | [MIT](https://github.com/radiann-kswg/quadit-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/quadit-logic/blob/main/ROLEPLAY-LICENSE.md) |
 | MultiValuedLogic | quint-logic | [MIT](https://github.com/radiann-kswg/quint-logic/blob/main/LICENSE) | [プロンプトの条件](https://github.com/radiann-kswg/quint-logic/blob/main/ROLEPLAY-LICENSE.md) |

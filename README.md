@@ -76,7 +76,7 @@ Meaning forever as lustrous, our machines' signals continue.
 
 | 製品 | 値の数 | 何であるか |
 | --- | --- | --- |
-| [bit-logic-cheatsheat](https://github.com/radiann-kswg/bit-logic-cheatsheat) | 2 | ビット演算の応用 18 例の早見集 |
+| [bit-logic-cheatsheet](https://github.com/radiann-kswg/bit-logic-cheatsheet) | 2 | ビット演算の応用 18 例の早見集 |
 | [trit-logic](https://github.com/radiann-kswg/trit-logic) | 3 | `true`・`null`・`false` の三値論理 |
 | [quadit-logic](https://github.com/radiann-kswg/quadit-logic) | 4 | W・X・Y・Z の四値論理 |
 | [quint-logic](https://github.com/radiann-kswg/quint-logic) | 5 | 五行の五値論理 |
@@ -85,7 +85,7 @@ Meaning forever as lustrous, our machines' signals continue.
 | [balanced-radix](https://github.com/radiann-kswg/balanced-radix) | 3〜7 | 平衡 n 進の、桁数の決まった数の算術 |
 
 <p align="center">
-<a href="https://github.com/radiann-kswg/bit-logic-cheatsheat"><img src="docs/images/products/bit-logic-cheatsheat.webp" width="24%" alt="bit-logic-cheatsheat の図" title="bit-logic-cheatsheat"></a>
+<a href="https://github.com/radiann-kswg/bit-logic-cheatsheet"><img src="docs/images/products/bit-logic-cheatsheet.webp" width="24%" alt="bit-logic-cheatsheet の図" title="bit-logic-cheatsheet"></a>
 <a href="https://github.com/radiann-kswg/trit-logic"><img src="docs/images/products/trit-logic.webp" width="24%" alt="trit-logic の図" title="trit-logic"></a>
 <a href="https://github.com/radiann-kswg/quadit-logic"><img src="docs/images/products/quadit-logic.webp" width="24%" alt="quadit-logic の図" title="quadit-logic"></a>
 <a href="https://github.com/radiann-kswg/quint-logic"><img src="docs/images/products/quint-logic.webp" width="24%" alt="quint-logic の図" title="quint-logic"></a>
