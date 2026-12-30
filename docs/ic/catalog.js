@@ -1,4 +1,4 @@
-import {searchRows, sortRows} from './results.mjs';
+import {searchRows, sortRows} from './results.mjs?v=4';
 const byId = id => document.getElementById(id);
 function el(tag,text,cls) {
   const node = document.createElement(tag);
@@ -196,6 +196,6 @@ function start({rows,sources,levels,grades,license}) {
   render();
   if(location.hash==='#results') results.scrollIntoView({block:'start'});
 }
-fetch('catalog.json?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
+fetch('catalog.json?v=4').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
   byId('count').textContent='図鑑を読み込めませんでした。ページを再読み込みしてください。';
 });

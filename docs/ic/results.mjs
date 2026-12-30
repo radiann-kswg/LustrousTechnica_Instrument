@@ -1,7 +1,8 @@
 const collator = new Intl.Collator('ja', {numeric:true});
 const byNumber = (a,b) => collator.compare(a.p,b.p);
 // К and K look alike, so fold Cyrillic part numbers to the Latin spelling used by the master.
-const latin = Object.fromEntries([...'абвгдеиклмнпрту'].map((c,i)=>[c,'abvgdeiklmnprtu'[i]]));
+const latin = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ж:'zh',и:'i',к:'k',л:'l',м:'m',
+  н:'n',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',ц:'ts'};
 export const normalize = s => s.normalize('NFKC').toLowerCase().trim().replace(/[а-я]/g,c=>latin[c]||c);
 
 // A single order code may hint at a generic number. Keep 74x4051 and 4051 distinct.

@@ -26,7 +26,7 @@ for(const [i,src] of data.sources.entries()){
   // 7400 and 4000 explain every part; К155 and VariousDIP link only the pages that exist.
   const missing=i<2?subset.filter(x=>x.structure!==true):[];
   console.log(src.n,src.rev.slice(0,10),counts,'structures',subset.filter(x=>x.structure).length,'/',subset.length);
-  assert(subset.length>=[743,140,85,50][i]);
+  assert(subset.length>=[743,140,1591,50][i]);
   assert(subset.filter(x=>x.structure).length>=[177,55,5,7][i],'Check structure paths');
   if(i<2 && process.argv.includes('--baseline')){
     assert.deepEqual(counts,matrix[i]);
@@ -50,6 +50,17 @@ const test={Schema:1,Parts:[
 const markdown='<a name="ccp8"></a> <a name="part-74x4051"></a> <a name="part-4051"></a> <a name="part-LM358"></a> <a name="part-К155ИД1"></a>';
 assert.deepEqual([...sourcingIndex(test,markdown)],[['7400:74x4051','single'],['4000:4051','other'],['VariousDIP:LM358','other'],['K1:К155ИД1','single']]);
 assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('K1','K155ID1',kit)]},markdown));
+assert.equal(sourcingIndex({Schema:1,Parts:[record('VariousDIP','LTV-851',available)]},
+  markdown+' <a name="part-LTV-851"></a>').get('VariousDIP:LTV-851'),'single');
+for(const p of ['LTV--851','LTV-851-','-851','LTV/851'])
+  assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('VariousDIP',p,unknown)]},markdown));
+for(const p of ['130ЛА1','И133ИМ1','М533ИР11А','Н133ИР13','Р531ИД7','К555КП11Б']) {
+  const anchor=markdown+' <a name="part-'+p+'"></a>';
+  assert.equal(sourcingIndex({Schema:1,Parts:[record('K1',p,available)]},anchor).get('K1:'+p),'single');
+}
+for(const p of ['130LA1','130ЛA1','К555КП11B','999ЛА1','130ЛА','130ЛА1/']) {
+  assert.throws(()=>sourcingIndex({Schema:1,Parts:[record('K1',p,unknown)]},markdown),p);
+}
 assert.throws(()=>sourcingIndex({...test,Schema:2},markdown));
 assert.throws(()=>sourcingIndex({...test,Parts:[...test.Parts,test.Parts[0]]},markdown));
 assert.throws(()=>sourcingIndex(test,''));
@@ -122,11 +133,13 @@ assert(linked.some(x=>x.n==='K1') && linked.some(x=>x.n===4000));
 const pairs=[{p:'74x00',x:['A','B']},{p:'A',x:['74x00'],note:'n'},{p:'B',note:'n'},{p:'C',x:['74x00'],note:'n'},{p:'D'}];
 linkRows(pairs);
 assert.deepEqual(pairs,[{p:'74x00',x:['A']},{p:'A',x:['74x00'],note:'n'},{p:'B'},{p:'C'},{p:'D'}]);
-for(const [part,other] of [['8214','74x414'],['8216','74x416']]) {
+for(const [part,other] of [['8205','74x405'],['8212','74x412'],['8214','74x414'],
+  ['8216','74x416'],['8228','74x428'],['8238','74x438']]) {
   const dip={p:part,n:'VariousDIP',x:[other]}, ttl={p:other,n:7400,x:[part]};
   const rows=[{...dip},{...ttl}];
   linkRows(rows);
-  assert(rows[0].note.includes(part));
+  assert(rows[0].note.includes(['8214','8216'].includes(part)?part:'WEMA'));
+  assert.match(rows[0].note,/未確認/);
   const master=[{...dip},{...ttl,note:'master'}];
   linkRows(master);
   assert.equal(master[0].note,undefined);
@@ -139,11 +152,20 @@ for(const [part,other] of [['8214','74x414'],['8216','74x416']]) {
   assert.equal(multiple[0].note,undefined);
 }
 const reference=(PartNumber,...CompatiblePartNumbers)=>({PartNumber,CompatiblePartNumbers,Category:'',Description_JP:'',ReferenceFunction:'f'});
+assert.equal(referenceRows([reference('533ИР11А'),reference('М533ИР11А','74x00')],new Map([['74x00','02_a']]))[0].Category,'02_a');
 assert.deepEqual(referenceRows([reference('К155ЛА7'),reference('К155ЛА3','74x00'),reference('К155АГ1')],new Map([['74x00','02_a']]))
   .map(x=>[x.Category,x.Description_JP]),[['02_a','f'],['02_a','f'],['99_other','f']]);
 const k1=data.rows.filter(x=>x.n==='K1');
-assert(k1.every(x=>normalize(x.p)===x.latin.toLowerCase()),'Check the Cyrillic folding');
+for(const row of k1) assert.equal(normalize(row.p),row.latin.toLowerCase(),'Check Latin spelling: '+row.p);
+assert.equal(new Set(k1.map(x=>x.latin)).size,k1.length);
 const find=q=>searchRows(data.rows,q).map(x=>x.p);
+for(const [p,latin] of [['130ЛА1','130LA1'],['533ВЖ1','533VZH1'],['К555ПЦ1','K555PTS1'],
+  ['КФ1531ЛА1','KF1531LA1'],['К555КП11Б','K555KP11B'],['К155ЛА10В','K155LA10V']]) {
+  assert.equal(at.get(p).latin,latin);
+  assert(find(latin).includes(p));
+  assert.deepEqual(find('"'+latin+'"').sort(),[p,...at.get(p).x].sort());
+}
+assert(find('K1x551D1').includes('К155ИД1'));
 for(const q of ['К155ЛА3','K155LA3','К155LA3']) assert.deepEqual(find(q),['К155ЛА3']); // Cyrillic, Latin, mixed
 assert.deepEqual(find('"74x53"').sort(),['74x53',...at.get('74x53').x].sort());
 assert(find('74x53').length>1 && !find('"4051"').includes('40511'));

@@ -54,8 +54,11 @@ async function apiGet(url) {
 }
 // Pages only. Keep store names, checks and prices out of the catalog and Project.
 // Keys are "series:part". The link target is the part number alone, so it stays unique across series.
-const cyrillic = /^К[А-Я]?\d+[А-Я]{2}\d+$/;
-const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'K1':cyrillic,'VariousDIP':/^[A-Z0-9]+$/};
+// K155SeriesCollection/scripts/check_overview.py (PART_RE). Capture the function
+// letters between the series and the part index, excluding any trailing grade.
+const cyrillic = /^(?:К[А-ЯЁ]*(?:1\d*|531|533|555|561|580|589)|И?(?:130|133|530|533|564|589|1526|153[013]|1554|1564|1594)|[НМ](?:133|530|533)|Р531)([А-ЯЁ]+)\d+[А-ЯЁ0-9]*$/;
+const variousDIP = /^(?=.*\d)[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
+const sourcingPart = {'7400':/^74x\d+$/,'4000':/^4\d{3,4}$/,'K1':cyrillic,'VariousDIP':variousDIP};
 export const sourcingKey = (series,part)=>series+':'+part;
 
 // Pages only. The public sourcing list authorizes a combination, never its grade.
@@ -91,7 +94,7 @@ export function sourcingIndex(doc, markdown) {
   assert(Array.isArray(doc.Parts) && doc.Parts.length>0,'Missing sourcing parts');
   assert(markdown.includes('<a name="ccp8"></a>'),'Missing BOM link target');
   const index=new Map(), seen=new Set();
-  const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-zА-Я0-9_-]+)"><\/a>/g)].map(m=>m[1]));
+  const anchors=new Set([...markdown.matchAll(/<a name="part-([A-Za-zА-ЯЁ0-9_-]+)"><\/a>/g)].map(m=>m[1]));
   for(const {Series,PartNumber:p,Routes} of doc.Parts) {
     assert(Object.hasOwn(sourcingPart,Series),'Unknown sourcing series');
     assert(typeof p==='string' && sourcingPart[Series].test(p));
@@ -116,10 +119,10 @@ const specs = [
     master:'overview/4000_series_ic_overview.json',min:140,part:/^4\d{3,4}$/},
   // K1 is the ledger name of the Cyrillic series. Its rows are listed unverified and marked as such.
   {n:'K1',label:'К155 系',collection:'K155SeriesCollection',structures:'K155SeriesStructure',
-    master:'overview/K1_series_ic_overview.json',min:85,part:cyrillic,reference:true},
+    master:'overview/K1_series_ic_overview.json',min:1591,part:cyrillic,reference:true},
   // Rows without a verified function, category and rarity stay off the site.
   {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',structures:'VariousDIPSeriesStructure',
-    master:'overview/various_dip_series_ic_overview.json',min:50,part:/^[A-Z0-9]+$/,verifiedOnly:true}
+    master:'overview/various_dip_series_ic_overview.json',min:50,part:variousDIP,verifiedOnly:true}
 ];
 // Pages order: function category, description, then series and part number.
 const collator = new Intl.Collator('ja',{numeric:true});
@@ -127,16 +130,26 @@ export const byFunction = (a,b)=>collator.compare(a.c,b.c)||collator.compare(a.d
   specs.findIndex(x=>x.n===a.n)-specs.findIndex(x=>x.n===b.n)||collator.compare(a.p,b.p);
 
 // K1 rows carry a reference function only. The category comes from the 74 series counterpart,
-// or from another row with the same two function letters when there is none.
+// or from another row with the same function letters when there is none.
 export function referenceRows(records, category) {
-  const letters=r=>r.PartNumber.match(/[А-Я]{2}(?=\d+$)/)[0];
-  const own=r=>r && (r.Category || category.get(r.CompatiblePartNumbers[0]));
-  return records.map(r=>({...r,Description_JP:r.Description_JP||r.ReferenceFunction,
-    Category:own(r) || own(records.find(o=>letters(o)===letters(r) && own(o))) || '99_other'}));
+  const byLetters=new Map();
+  const indexed=records.map(r=>{
+    const letters=cyrillic.exec(r.PartNumber)?.[1];
+    assert(letters,'Invalid K1 part number: '+r.PartNumber);
+    const own=r.Category || category.get(r.CompatiblePartNumbers[0]);
+    if(own && !byLetters.has(letters)) byLetters.set(letters,own);
+    return {r,letters,own};
+  });
+  return indexed.map(({r,letters,own})=>({...r,Description_JP:r.Description_JP||r.ReferenceFunction,
+    Category:own || byLetters.get(letters) || '99_other'}));
 }
-// Pages only. Summaries of VariousDIPSeriesCollection at 4e691016a4,
-// usage/parts/8214/8214.md and usage/parts/8216/8216.md.
+// Pages only. VariousDIPSeriesCollection at a2f8595370, usage/parts/<part>/<part>.md.
+const wemaNote='WEMA の対照表による機能上の対応です。端子・定格の一致は未確認です。';
 const usageNotes = [
+  ['8205','74x405',wemaNote],
+  ['8212','74x412',wemaNote],
+  ['8228','74x428',wemaNote],
+  ['8238','74x438',wemaNote],
   ['8214','74x414','Intel 8214 と UCY74S414N は資料上で 24 端子の配置と反転表記、オープンコレクタ出力が一致します。電気特性全般や外形、実機での置き換えは未確認です。'],
   ['8216','74x416','Intel 8216 と UCY74S416N は 16 端子の配置と転送方向が一致しますが、Low 入力の上限とバス出力の負荷条件が異なります。実機での置き換えは未確認です。']
 ];
@@ -178,7 +191,7 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
   assert(listed.length >= min,'Review missing or removed part numbers');
   const rows = listed.map(({PartNumber:p,Description_JP:d,Category:c,Rarity:r,CompatiblePartNumbers:x,CompatibilityNotes:note,
     LatinPartNumber:latin,Aliases:alias,Verified:verified})=>{
-    assert(typeof p==='string' && part.test(p));
+    assert(typeof p==='string' && part.test(p),'Invalid '+n+' part number: '+p);
     assert(/^\d\d_[a-z_]+$/.test(c),'Unknown category '+p);
     assert(typeof d==='string' && d.trim() && d.length<150 && !/[\r\n]/.test(d));
     const dir = n===7400?c:'parts';
@@ -186,7 +199,7 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
     const row={p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
     if(pages && x?.length) {row.x=x;if(note) row.note=note}
     if(reference) {
-      assert(/^K[A-Z0-9]+$/.test(latin));
+      assert(typeof latin==='string' && /^[A-Z0-9]+$/.test(latin),'Invalid Latin spelling for '+p);
       row.latin=latin;
       if(alias.length) row.alias=alias;
       if(!verified) row.unverified=true;
