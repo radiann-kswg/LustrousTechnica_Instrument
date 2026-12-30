@@ -171,6 +171,31 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 <a href="https://github.com/radiann-kswg/K155SeriesStructure"><img src="docs/images/products/K155SeriesStructure.webp" width="24%" alt="K155SeriesStructure の図" title="K155SeriesStructure"></a>
 </p>
 
+### TESLA 製 MH シリーズ
+
+[TeslaMHSeriesCollection](https://github.com/radiann-kswg/TeslaMHSeriesCollection) では、刻印の型番やロジック番号から、チェコスロバキアの TESLA 製 IC の機能・外形・出典を調べられます。調査候補や計画品も含みます。
+
+[TeslaMHSeriesStructure](https://github.com/radiann-kswg/TeslaMHSeriesStructure) では、出力段の回路とゲートの端子配置を読めます。たとえば MH74ALS00 と MH74ALS02 では、同じ 1 番端子が一方では入力、もう一方では出力になります。
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/TeslaMHSeriesCollection"><img src="docs/images/products/TeslaMHSeriesCollection.png" width="49%" alt="MH シリーズの型番から引ける資料"></a>
+<a href="https://github.com/radiann-kswg/TeslaMHSeriesStructure"><img src="docs/images/products/TeslaMHSeriesStructure.png" width="49%" alt="MH シリーズの内部回路資料の読み方"></a>
+</p>
+
+### 演算ブロックと表示器
+
+[NumberHardwareCalculateStructure](https://github.com/radiann-kswg/NumberHardwareCalculateStructure) では、符号付き 8 ビット整数の加算・乗算と桁あふれの判定を、ブロック単位の設計案とモデルで追えます。
+
+[NumberHardwareCalculateProcessor](https://github.com/radiann-kswg/NumberHardwareCalculateProcessor) では、ブロックの位置と向きで計算式を組む NumHwCP8x2 の論理モデルを試せます。3 と 5 から和の 8 と積の 15 を同時に求める例があります。実機での動作は未検証です。
+
+[NumberDisplay8x2_for-GFX-and-LVGL](https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL) は、符号付き整数や半精度浮動小数点数を表示する C++ の表示器です。128×64 ドットの画面で、十進値と十六進表記のビット列、桁あふれなどの状態を見比べられます。
+
+<p align="center">
+<a href="https://github.com/radiann-kswg/NumberHardwareCalculateStructure"><img src="docs/images/products/NumberHardwareCalculateStructure.png" width="32%" alt="100 と 50 の加算で起きる桁あふれ"></a>
+<a href="https://github.com/radiann-kswg/NumberHardwareCalculateProcessor"><img src="docs/images/products/NumberHardwareCalculateProcessor.png" width="32%" alt="3 と 5 の和と積を同時に求める配置"></a>
+<a href="https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL"><img src="docs/images/products/NumberDisplay8x2_for-GFX-and-LVGL.png" width="32%" alt="整数と浮動小数点数の表示例"></a>
+</p>
+
 作者のサイト [RadianNs_WebSite](https://www.numbertales-radiann.net/) の活動履歴では、これらの製品を公開した経緯を読めます。
 
 ## 製品どうしのつながり
@@ -236,6 +261,6 @@ flowchart LR
 
 ## ライセンス
 
-本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料（数字・HTTP ステータスコード・DIP の IC・キリル型番の IC）、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
+本体では新たな一括の利用許諾を設けていません。[ライセンスと権利の案内](RIGHTS.md) に、公開 21 製品のライセンス原文、会話用プロンプトの別条件、関連資料、製品サイト、GitHub Project、VRChat 展示と第三者素材の確認先をまとめています。
 
 ロゴ（紋章）の正本は [brand/](brand/README.md) にあり、[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja) で提供します。製品の各リポジトリに置いた写しも、それぞれの MIT License の対象に含みません。

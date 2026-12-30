@@ -17,7 +17,11 @@
 | DIP の IC の型番資料・引用 | [VariousDIPSeriesCollection の LICENSE](https://github.com/radiann-kswg/VariousDIPSeriesCollection/blob/main/LICENSE) と各型番ページのメーカー資料の出典を確認してください。 |
 | キリル型番の IC の資料・引用 | [K155SeriesCollection の LICENSE](https://github.com/radiann-kswg/K155SeriesCollection/blob/main/LICENSE) と各型番ページの参照資料の出典を確認してください。 |
 | DIP IC・キリル型番の IC の内部回路図と解説 | [VariousDIPSeriesStructure の LICENSE](https://github.com/radiann-kswg/VariousDIPSeriesStructure/blob/main/LICENSE) と [K155SeriesStructure の LICENSE](https://github.com/radiann-kswg/K155SeriesStructure/blob/main/LICENSE) のうち、利用する資料のライセンスと各図の出典を確認してください。 |
+| TESLA 製 MH シリーズの型番資料・内部回路 | [TeslaMHSeriesCollection の LICENSE](https://github.com/radiann-kswg/TeslaMHSeriesCollection/blob/main/LICENSE) と [TeslaMHSeriesStructure の LICENSE](https://github.com/radiann-kswg/TeslaMHSeriesStructure/blob/main/LICENSE)、引用元の資料を確認してください。 |
+| NumHwCP8x2 の演算ブロック・試験盤・表示器 | 各リポジトリの LICENSE（[演算ブロック](https://github.com/radiann-kswg/NumberHardwareCalculateStructure/blob/main/LICENSE)・[試験盤](https://github.com/radiann-kswg/NumberHardwareCalculateProcessor/blob/main/LICENSE)・[表示器](https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL/blob/main/LICENSE)）と、表示器の[フォントの条件](https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL/blob/main/OFL.txt)を確認してください。 |
 | VRChat の展示、Unity プロジェクト、モデル、テクスチャ、音源、フォント | 各制作元・配布元の条件、利用するサービスの規約、個別の契約を確認してください。 |
+
+2026-12-30 に追加した TESLA 製 MH シリーズと NumHwCP8x2 関連の挿絵 5 点は、[出典とライセンス原文](docs/images/products/NOTICES.txt)に参照した版を記載しています。
 
 本体の公開や GitHub の閲覧・フォーク機能だけから、外部での転載、改変、再配布の包括的な許諾を推定しないでください。[GitHub のライセンス案内](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)も参照できます。
 

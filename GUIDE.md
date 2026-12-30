@@ -15,12 +15,15 @@
 
 **十進 1 桁のしくみ**　[BiQuinaryDecimalistStructure](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/README.md) は X5Y2DP が使う 2×5 符号と一桁回路を扱います。たとえば 8 は「5 以上」と「5 で割った余り 3」の組です。[符号と桁上げ](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ARCHITECTURE.md)から[電気設計](https://github.com/radiann-kswg/BiQuinaryDecimalistStructure/blob/main/docs/ELECTRICAL.md)へ進めます。
 
+**ブロックで式を組む**　NumHwCP8x2 の[実行手順](https://github.com/radiann-kswg/NumberHardwareCalculateProcessor/blob/main/README.md#動かす)と[試験盤の配置例](https://github.com/radiann-kswg/NumberHardwareCalculateProcessor/blob/main/examples/board-pair.json)で、3 と 5 の和と積を同時に求める論理モデルを試せます。[演算の仕様](https://github.com/radiann-kswg/NumberHardwareCalculateStructure/blob/main/docs/ARCHITECTURE.md)と[表示器の例](https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL/blob/main/README.md)を見比べると、8 ビットの符号付き加算で `100 + 50` の表示が `−106` になり、桁あふれを示す `OV` が点灯する理由を追えます。
+
 ## ロジック IC
 
 | 系列 | 型番・使い方・資料の出典 | ゲートとトランジスタの構造 |
 | --- | --- | --- |
 | 7400 シリーズ | [7400SeriesCollection](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/index.md) · [展示基板](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/pcb-demo/index.md) | [7400SeriesStructure](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/README.md) · [仮想 IC の使い方](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/unity/Documentation~/usage.md) |
 | CMOS 4000 シリーズ | [4000SeriesCollection](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/README.md) · [型番一覧](https://github.com/radiann-kswg/4000SeriesCollection/blob/main/usage/index.md) | [4000SeriesStructure](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/README.md) · [4000B](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000b/README.md) · [4000UB](https://github.com/radiann-kswg/4000SeriesStructure/blob/main/families/cmos_4000ub/README.md) |
+| TESLA MH シリーズ | [型番一覧](https://github.com/radiann-kswg/TeslaMHSeriesCollection/blob/main/usage/index.md) · [ロジック番号別索引](https://github.com/radiann-kswg/TeslaMHSeriesCollection/blob/main/usage/checklist.md) | [ゲートと端子配置](https://github.com/radiann-kswg/TeslaMHSeriesStructure/blob/main/patterns/README.md) · [ALS の出力段](https://github.com/radiann-kswg/TeslaMHSeriesStructure/blob/main/families/ttl_als/README.md) |
 
 - **7400系・4000系の回路を動かして確かめる**　[7400SeriesEmulator](https://github.com/radiann-kswg/7400SeriesEmulator/blob/main/README.md) で、7400系と CMOS 4000系の論理回路を試せます。たとえば 74x00 の NAND と 4030 の XOR に同じ入力を与え、両方が L のときの出力を比べてみましょう。製品一覧では「自作 CPU」に掲載しています。
 - **4 ビットの演算器を 8 ビットに広げるには？**　[74x181 の使い方](https://github.com/radiann-kswg/7400SeriesCollection/blob/main/usage/10_arithmetic/74x181/74x181.md) → [内部の論理](https://github.com/radiann-kswg/7400SeriesStructure/blob/main/parts/74x181.md) → [7400sCCP8 で 2 個を組み合わせる回路](https://github.com/radiann-kswg/7400SeriesProcessor/blob/main/hw/cards/alu8/DESIGN.md)
