@@ -122,6 +122,22 @@ assert(linked.some(x=>x.n==='K1') && linked.some(x=>x.n===4000));
 const pairs=[{p:'74x00',x:['A','B']},{p:'A',x:['74x00'],note:'n'},{p:'B',note:'n'},{p:'C',x:['74x00'],note:'n'},{p:'D'}];
 linkRows(pairs);
 assert.deepEqual(pairs,[{p:'74x00',x:['A']},{p:'A',x:['74x00'],note:'n'},{p:'B'},{p:'C'},{p:'D'}]);
+for(const [part,other] of [['8214','74x414'],['8216','74x416']]) {
+  const dip={p:part,n:'VariousDIP',x:[other]}, ttl={p:other,n:7400,x:[part]};
+  const rows=[{...dip},{...ttl}];
+  linkRows(rows);
+  assert(rows[0].note.includes(part));
+  const master=[{...dip},{...ttl,note:'master'}];
+  linkRows(master);
+  assert.equal(master[0].note,undefined);
+  assert.equal(master[1].note,'master');
+  const unlinked=[{...dip,x:[]},{...ttl,x:[]}];
+  linkRows(unlinked);
+  assert(!unlinked[0].x && !unlinked[0].note);
+  const multiple=[{...dip,x:[other,'74x00']},{...ttl},{p:'74x00',n:7400,x:[part]}];
+  linkRows(multiple);
+  assert.equal(multiple[0].note,undefined);
+}
 const reference=(PartNumber,...CompatiblePartNumbers)=>({PartNumber,CompatiblePartNumbers,Category:'',Description_JP:'',ReferenceFunction:'f'});
 assert.deepEqual(referenceRows([reference('К155ЛА7'),reference('К155ЛА3','74x00'),reference('К155АГ1')],new Map([['74x00','02_a']]))
   .map(x=>[x.Category,x.Description_JP]),[['02_a','f'],['02_a','f'],['99_other','f']]);

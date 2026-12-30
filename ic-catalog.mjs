@@ -134,6 +134,12 @@ export function referenceRows(records, category) {
   return records.map(r=>({...r,Description_JP:r.Description_JP||r.ReferenceFunction,
     Category:own(r) || own(records.find(o=>letters(o)===letters(r) && own(o))) || '99_other'}));
 }
+// Pages only. Summaries of VariousDIPSeriesCollection at 4e691016a4,
+// usage/parts/8214/8214.md and usage/parts/8216/8216.md.
+const usageNotes = [
+  ['8214','74x414','Intel 8214 と UCY74S414N は資料上で 24 端子の配置と反転表記、オープンコレクタ出力が一致します。電気特性全般や外形、実機での置き換えは未確認です。'],
+  ['8216','74x416','Intel 8216 と UCY74S416N は 16 端子の配置と転送方向が一致しますが、Low 入力の上限とバス出力の負荷条件が異なります。実機での置き換えは未確認です。']
+];
 // Keep a link only when both masters list each other. One side alone is not evidence.
 export function linkRows(rows) {
   const at=new Map(rows.map(x=>[x.p,x]));
@@ -142,6 +148,11 @@ export function linkRows(rows) {
     const both=linked.get(row.p);
     for(const p of row.x||[]) if(!both.includes(p)) console.warn('One-sided counterpart',row.p,p);
     if(both.length) row.x=both; else {delete row.x;delete row.note}
+  }
+  for(const [part,other,note] of usageNotes) {
+    const row=at.get(part), mate=at.get(other);
+    if(row?.n==='VariousDIP' && mate?.n===7400 && row.x?.length===1 &&
+       row.x[0]===other && !row.note && !mate.note) row.note=note;
   }
 }
 async function series({n,label,collection,structures,master,min,part,verifiedOnly,reference}, apiRead, read, pages, category) {
