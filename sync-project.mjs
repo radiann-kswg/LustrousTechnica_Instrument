@@ -101,7 +101,12 @@ function sources(repos) {
   return rows;
 }
 
+function pausedIssue(source) {
+  return source.kind === 'issues' && /Structure$/i.test(source.repo.nameWithOwner);
+}
+
 function eligible(x) {
+  if (pausedIssue(x)) return false;
   return !x.closed || Date.parse(x.createdAt) >= start || Date.parse(x.closedAt) >= start ||
     x.timelineItems.nodes.some(event => Date.parse(event.createdAt) >= start);
 }
@@ -131,7 +136,7 @@ function compare(entries, board) {
     const item = index.get(source.id);
     index.delete(source.id);
     if (!item && eligible(source)) pending.push({source});
-    else if (item?.isArchived && !source.closed) pending.push({source, restore:item.id});
+    else if (item?.isArchived && !source.closed && !pausedIssue(source)) pending.push({source, restore:item.id});
     // A series on an issue or PR is allowed (owner decision 2026-12-20). A PartNumber is only for catalog cards.
     else if (item && (item.part || (!item.isArchived &&
       (!item.status || source.closed !== (item.status.name === 'Done'))))) conflicts.push(source);
@@ -193,11 +198,13 @@ function fillFeedbackField({source,itemId},field,value,api) {
 
 // Only attach the original issue/PR or restore its project item. Never set Done.
 function attach({source,restore}) {
+  assert(!pausedIssue(source), 'Structure issue sync is paused');
   const repo = source.repo;
   const current = query(`query{node(id:${quote(source.id)}){
-    ...on Issue{closed repository{id visibility}} ...on PullRequest{closed repository{id visibility}}
+    ...on Issue{closed repository{id nameWithOwner visibility}} ...on PullRequest{closed repository{id nameWithOwner visibility}}
   }}`).node;
-  assert(current.repository.id === repo.id && current.repository.visibility === repo.visibility &&
+  assert(current.repository.id === repo.id && current.repository.nameWithOwner === repo.nameWithOwner &&
+    current.repository.visibility === repo.visibility &&
     current.closed === source.closed, 'Source changed during reconciliation');
   const existing = items().find(x=>x.content?.id === source.id);
   if (existing && !existing.isArchived) return existing.id;
@@ -340,6 +347,16 @@ function test() {
     assert.equal(compare([closed],[{...done,...change}]).seriesPending.length,0);
   assert.deepEqual(compare([old,open,short,reopened],[card,draft]).pending.map(p=>p.source.id),['short','again']);
   assert.equal(compare([open],[{...card,isArchived:true}]).pending[0].restore,'card');
+  const structure = {...open,kind:'issues',repo:{nameWithOwner:owner+'/TeslaMHSeriesStructure'}};
+  const archived = {...issue,isArchived:true};
+  for (const board of [[],[archived]]) {
+    assert.equal(compare([structure],board).pending.length,0);
+    assert.equal(compare([{...structure,kind:'pullRequests'}],board).pending.length,1);
+    assert.equal(compare([{...structure,repo:{nameWithOwner:owner+'/TeslaMHSeriesCollection'}}],board).pending.length,1);
+  }
+  assert.equal(compare([{...structure,closed:true,closedAt:now}],[]).pending.length,0);
+  assert.equal(compare([structure],[issue]).active.length,1);
+  assert.throws(()=>attach({source:structure}),/Structure/);
   assert.equal(compare([open],[{...card,status:{name:'Done'}}]).conflicts.length,1);
   assert.equal(compare([open],[{...card,series:{name:'自作CPU'}}]).conflicts.length,0);
   assert.equal(compare([open],[{...card,part:{text:'74x00'}}]).conflicts.length,1);
@@ -360,7 +377,7 @@ function test() {
   for (const change of [{series:null},{series:{name:'自作CPU'}},{part:null},{part:{text:'74x00'}},{part:{text:'7V34AL00P'}},
     {rarity:null},{rarity:{name:'Common'}},{isArchived:true},{type:'ISSUE'},{content:{title:'7V34AL04P',body:'<!-- lti-ic:7400:74x00: -->'}}])
     assert(!isModel({...model,...change}));
-  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, conflict, issue series, VRChat, Priority order and P3, duplicate, redaction, pagination, 7Vn4 model');
+  console.log('PASS: cutover, reopen, short-lived, draft exclusion, archive, Structure issue pause, conflict, issue series, VRChat, Priority order and P3, duplicate, redaction, pagination, 7Vn4 model');
 }
 
 function run() {
@@ -372,6 +389,7 @@ function run() {
   const count = result.pending.length;
   console.log('%d repositories, %d eligible, %d missing/restorable, %d conflicts, %d drafts',
     repos.length,entries.filter(eligible).length,count,result.conflicts.length,result.drafts.length);
+  console.log('Structure issues (auto-add and restore paused): %d', entries.filter(pausedIssue).length);
   for (const {source:s} of result.pending) {
     if (s.repo.visibility === 'PUBLIC') console.log('Missing: %s#%d',s.repo.nameWithOwner,s.number);
     else console.log('Private item pending: inspect locally with authorized access');

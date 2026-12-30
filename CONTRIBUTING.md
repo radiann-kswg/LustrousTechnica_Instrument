@@ -31,6 +31,8 @@ README と [製品をつないで読む](GUIDE.md) の Markdown インライン�
 
 ## 複数のリポジトリに関わる作業
 
+リポジトリ名が `Structure` で終わる場合も公開資料に掲載します。これらの Issue の自動追加とアーカイブ解除は停止中です。PR の同期は継続します。
+
 個別の修正は対象リポジトリの Issue や PR で扱います。公開できる横断案件は、このリポジトリに目的と完了条件を記した Issue を作り、各リポジトリの公開 Issue へリンクします。非公開の案件は閲覧を許可された範囲で管理します。
 
 連携先の元の Issue と PR は [全件](https://github.com/users/radiann-kswg/projects/1/views/8) で扱います。非公開の項目には元の閲覧権限が必要です。[主要案件](https://github.com/users/radiann-kswg/projects/1/views/7) は公開案件に Focus の Featured を指定して選びます。Issue を Done に移すと元の Issue も閉じます。
