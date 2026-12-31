@@ -182,13 +182,15 @@ PenchantManufacture_ImageAssets-CJK は alpha で、収録字は五十音の一�
 <a href="https://github.com/radiann-kswg/TeslaMHSeriesStructure"><img src="docs/images/products/TeslaMHSeriesStructure.png" width="49%" alt="MH シリーズの内部回路資料の読み方"></a>
 </p>
 
-### 演算ブロックと表示器
+### 演算ブロック・表示器・エミュレーター
 
 [NumberHardwareCalculateStructure](https://github.com/radiann-kswg/NumberHardwareCalculateStructure) では、符号付き 8 ビット整数の加算・乗算と桁あふれの判定を、ブロック単位の設計案とモデルで追えます。
 
 [NumberHardwareCalculateProcessor](https://github.com/radiann-kswg/NumberHardwareCalculateProcessor) では、ブロックの位置と向きで計算式を組む NumHwCP8x2 の論理モデルを試せます。3 と 5 から和の 8 と積の 15 を同時に求める例があります。実機での動作は未検証です。
 
 [NumberDisplay8x2_for-GFX-and-LVGL](https://github.com/radiann-kswg/NumberDisplay8x2_for-GFX-and-LVGL) は、符号付き整数や半精度浮動小数点数を表示する C++ の表示器です。128×64 ドットの画面で、十進値と十六進表記のビット列、桁あふれなどの状態を見比べられます。
+
+[NumberHardwareCalculateEmulator](https://github.com/radiann-kswg/NumberHardwareCalculateEmulator) は、NumHwCP8x2 と NumHwCP16x2 の計算式をブループリント形式で組み立てる、WebGL 対応のエミュレーターの構想です。2026-12-31 時点で公開されているのはライセンスのみです。
 
 <p align="center">
 <a href="https://github.com/radiann-kswg/NumberHardwareCalculateStructure"><img src="docs/images/products/NumberHardwareCalculateStructure.png" width="32%" alt="100 と 50 の加算で起きる桁あふれ"></a>
