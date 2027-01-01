@@ -123,7 +123,12 @@ const specs = [
     master:'overview/K1_series_ic_overview.json',min:1591,part:cyrillic,reference:true},
   // Rows without a verified function, category and rarity stay off the site.
   {n:'VariousDIP',label:'VariousDIP',collection:'VariousDIPSeriesCollection',structures:'VariousDIPSeriesStructure',
-    master:'overview/various_dip_series_ic_overview.json',min:50,part:variousDIP,verifiedOnly:true}
+    master:'overview/various_dip_series_ic_overview.json',min:50,part:variousDIP,verifiedOnly:true},
+  // Split off from VariousDIP. Their own category codes map onto the shared ones.
+  {n:'Memory',label:'記憶器',collection:'MemoryDIPSeriesCollection',structures:'MemoryDIPSeriesStructure',
+    master:'overview/memory_dip_series_ic_overview.json',min:10,part:variousDIP,verifiedOnly:true,category:'12_memory_storage'},
+  {n:'Analog',label:'アナログ',collection:'MCPAndAnalogDIPSeriesCollection',structures:'MCPAndAnalogDIPSeriesStructure',
+    master:'overview/mcp_and_analog_dip_series_ic_overview.json',min:16,part:variousDIP,verifiedOnly:true,category:'16_analog_mixed_signal'}
 ];
 // Pages order: function category, description, then series and part number.
 const collator = new Intl.Collator('ja',{numeric:true});
@@ -169,7 +174,7 @@ export function linkRows(rows) {
        row.x[0]===other && !row.note && !mate.note) row.note=note;
   }
 }
-async function series({n,label,collection,structures,master,min,part,verifiedOnly,reference}, apiRead, read, pages, category) {
+async function series({n,label,collection,structures,master,min,part,verifiedOnly,reference,category:fixed}, apiRead, read, pages, category) {
   const source = api+collection;
   const commit = await apiRead(source+'/commits/main');
   const rev = commit.sha;
@@ -186,7 +191,7 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
   const usage = await tree(collection,root.get('usage').sha,true);
   const parts = structures ? await tree(structures,sub.sha,true) : new Map();
   const [records, license] = await Promise.all([read(raw+master), read(raw+'LICENSE',true)]);
-  assert(license.startsWith('MIT License') && license.includes('radiann-kswg'));
+  assert(license.startsWith('MIT License') && /radiann[-_]kswg/.test(license));
   const info = {n,label,collection,structures,rev,sub:sub?.sha,master,date:commit.commit.committer.date.slice(0,10)};
   const listed = reference ? referenceRows(records,category) : verifiedOnly ? records.filter(x=>x.Verified===true && x.Category && x.Description_JP && x.Rarity) : records;
   assert(listed.length >= min,'Review missing or removed part numbers');
@@ -197,7 +202,7 @@ async function series({n,label,collection,structures,master,min,part,verifiedOnl
     assert(typeof d==='string' && d.trim() && d.length<150 && !/[\r\n]/.test(d));
     const dir = n===7400?c:'parts';
     assert(/^[\w.-]+$/.test(dir) && usage.get(dir+'/'+p+'/'+p+'.md')?.type==='blob','Missing usage '+p);
-    const row={p,d,r:r||'',level:levelOf(r),dir,c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
+    const row={p,d,r:r||'',level:levelOf(r),dir,c:fixed||c,n,structure:parts.get('parts/'+p+'.md')?.type==='blob'};
     if(pages && x?.length) {row.x=x;if(note) row.note=note}
     if(reference) {
       assert(typeof latin==='string' && /^[A-Z0-9]+$/.test(latin),'Invalid Latin spelling for '+p);
@@ -225,13 +230,16 @@ export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
     sets.push(await series(spec,apiRead,read,pages,new Map(sets.flatMap(s=>s.rows).map(x=>[x.p,x.c]))));
   const rows = sets.flatMap(x=>x.rows);
   assert.equal(new Set(rows.map(x=>x.p)).size,rows.length,'Duplicate part number');
-  for(const x of sets) assert.equal(x.license.trim(),sets[0].license.trim(),'Review licenses');
+  // Same MIT text; some ledgers spell the holder radiann_kswg.
+  const terms=text=>text.trim().replace('radiann_kswg','radiann-kswg');
+  for(const x of sets) assert.equal(terms(x.license),terms(sets[0].license),'Review licenses');
   if(pages) {rows.sort(byFunction);linkRows(rows)}
   const routes=sets[0].sourcing;
   if(routes) {
     for(const row of rows) {
       const key=sourcingKey(row.n,row.p);
-      const kind=routes.get(key);
+      // The sourcing list still files the moved memory parts under VariousDIP.
+      const kind=routes.get(key) || (row.n==='Memory' ? routes.get(sourcingKey('VariousDIP',row.p)) : undefined);
       if(kind) row.s=kind;
       const variants=sets[0].variants.get(key);
       if(variants) row.variants=variants;

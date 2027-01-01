@@ -22,7 +22,7 @@ assert.equal(levelOf(''),null);
 assert.throws(()=>levelOf('unknown'));
 assert.equal(data.rows.length,new Set(data.rows.map(x=>x.p)).size);
 assert(data.rows.every(x=>levelOf(x.r)===x.level));
-assert.deepEqual(data.sources.map(src=>src.n),[7400,4000,'K1','VariousDIP']);
+assert.deepEqual(data.sources.map(src=>src.n),[7400,4000,'K1','VariousDIP','Memory','Analog']);
 assert(data.rows.every(x=>data.sources.some(src=>src.n===x.n) && /^\d\d_[a-z_]+$/.test(x.c)));
 // The site lists the series mixed in function order.
 assert.deepEqual(data.rows,[...data.rows].sort(byFunction));
@@ -35,13 +35,13 @@ for(const [i,src] of data.sources.entries()){
   // 7400 and 4000 explain every part; К155 and VariousDIP link only the pages that exist.
   const missing=i<2?subset.filter(x=>x.structure!==true):[];
   console.log(src.n,src.rev.slice(0,10),counts,'structures',subset.filter(x=>x.structure).length,'/',subset.length);
-  assert(subset.length>=[743,140,1591,50][i]);
+  assert(subset.length>=[743,140,1591,50,10,16][i]);
   if(src.n==='VariousDIP'){
     // 62256 moved to the separate MemoryDIP master. Keep checking each remaining link.
     for(const p of ['NE555','MC1488','MC1489','LM358','LM393','ULN2003A'])
       assert(subset.some(x=>x.p===p && x.structure),'Missing VariousDIP structure: '+p);
-    assert(!subset.some(x=>x.p==='62256' && !x.structure));
-  } else assert(subset.filter(x=>x.structure).length>=[177,55,5][i],'Check structure paths');
+    assert(!subset.some(x=>x.p==='62256'));
+  } else assert(subset.filter(x=>x.structure).length>=[177,55,5,0,1,1][i],'Check structure paths');
   if(i<2 && process.argv.includes('--baseline')){
     assert.deepEqual(counts,matrix[i]);
     assert.equal(subset.length,[743,140][i]);
@@ -50,6 +50,9 @@ for(const [i,src] of data.sources.entries()){
     assert.equal(missing.length,0,'Missing structures: '+missing.map(x=>x.p).join(', '));
   }
 }
+// Parts moved to the memory ledger stay searchable.
+for(const p of ['6264','62256','27C256','27C512'])
+  assert(data.rows.some(x=>x.p===p && x.n==='Memory'),'Missing moved part: '+p);
 assert(data.rows.every(x=>x.s===undefined||x.s==='single'||x.s==='other'));
 // Sourcing marks reach every series the sourcing list covers, VariousDIP included.
 for(const src of data.sources) console.log(src.n,'sourcing',data.rows.filter(x=>x.n===src.n && x.s).length);

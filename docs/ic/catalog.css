@@ -75,7 +75,7 @@ nav span{font-size:10px;max-width:140px;text-align:right}
 #levels{grid-template-columns:repeat(2,1fr);gap:6px}
 .choice{padding:8px 10px}.choice strong{margin:0;font-size:17px}
 .choice span{font-size:11px}
-.switch button{font-size:14px;padding:0 3px}
+.switch{flex-wrap:wrap}.switch button{flex:1 0 auto;font-size:14px;padding:0 10px;white-space:nowrap}
 input{font-size:16px}.search{padding:0 8px;gap:6px}
 .line{flex-wrap:wrap;gap:6px}
 .summary{margin-top:16px;flex-wrap:wrap;gap:8px}

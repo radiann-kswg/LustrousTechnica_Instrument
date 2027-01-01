@@ -90,7 +90,7 @@ const journal = ['4000-series', 'decimalist-processor', 'multivalued-logic-packa
 assert(existsSync(new URL('RIGHTS.md', import.meta.url)), 'RIGHTS.md is missing');
 assert(readme.includes('](' + siteUrl + 'ic/)') && existsSync(new URL('docs/ic/index.html', import.meta.url)));
 const navigation = ['ic/', projectUrl, hubUrl + '/blob/main/GUIDE.md', hubUrl + '/blob/main/RIGHTS.md', hubUrl,
-  authorSite, ...journal, feedback,
+  authorSite, ...journal, feedback, 'https://www.unauthedlogica-radiann.com/',
   // Viewer pages shown beside the screenshots in the related-resources section.
   ...['Numbers', 'HttpResponceDataCode'].map(name => 'https://radiann-kswg.github.io/CheatSheet-of_' + name + '/')];
 for (const url of navigation) assert(links.includes(url), 'Missing site link: ' + url);

@@ -6,6 +6,26 @@ https://github.com/radiann-kswg/TeslaMHSeriesCollection/blob/8455144e887fe2a2687
 TeslaMHSeriesStructure.png
 https://github.com/radiann-kswg/TeslaMHSeriesStructure/blob/f74cc171a0b7d79c1a2c50de43b0ca920875aae0/docs/design/images/repo_map.png
 
+MemoryDIPSeriesCollection.png
+https://github.com/radiann-kswg/MemoryDIPSeriesCollection/blob/c44f2875ba8c7a50be1f607fb3d5c9bb577d272e/docs/design/images/collection_features.png
+
+MemoryDIPSeriesStructure.png
+https://github.com/radiann-kswg/MemoryDIPSeriesStructure/blob/c1469a5497f1fcddd6410a39a646d2a0d8084334/docs/design/images/control_modes.png
+
+MCPAndAnalogDIPSeriesCollection.png
+https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesCollection/blob/0b606877a43a15a0dfead19103a70a060caad98c/docs/design/images/signal_chain.png
+
+MCPAndAnalogDIPSeriesStructure.png
+https://github.com/radiann-kswg/MCPAndAnalogDIPSeriesStructure/blob/1a4ad8671c62b0ca1b11db8e09bcd01c492cbcc6/docs/design/images/pin_roles.png
+
+K1802SeriesCollection.png
+https://github.com/radiann-kswg/K1802SeriesCollection/blob/5934872492351e7ce5fe13ee3fc82c95abce69f0/docs/design/images/part_number.png
+
+K1802SeriesStructure.png
+https://github.com/radiann-kswg/K1802SeriesStructure/blob/a3a2a58f27bf80895bfb4416b60c9664bd840d19/docs/design/images/repo_map.png
+
+記憶器・アナログ・K1802 の 6 件の LICENSE の著作権表示は Copyright (c) 2026 radiann_kswg または radiann-kswg で、許諾文は下と同じです。
+
 MIT License
 
 Copyright (c) 2026 radiann-kswg
