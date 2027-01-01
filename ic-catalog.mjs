@@ -10,7 +10,8 @@ export const levels = [
   ['Rare/Abolition','BLUE','Rare','Abolition(R+)'],
   ['SuperRare/Maniac','YELLOW','SuperRare','Maniac(SR+)'],
   ['UltraRare/VeryNerd','ORANGE','ManiacRare(SSR)','VeryNerd(UR)'],
-  ['LegendaryUltimate/LegendaryNerd','PINK','LegendaryNerd(LU)']
+  ['LegendaryUltimate/LegendaryNerd','PINK','LegendaryNerd(LU)'],
+  ['Archived','RED','Archived(XU)']
 ];
 export function levelOf(raw) {
   if (raw == null || raw === '') return null;
@@ -239,7 +240,11 @@ export async function catalog(apiRead=apiGet,{pages=false,read=get}={}) {
     assert.equal(rows.filter(row=>row.variants).length,sets[0].variants.size,'Missing public master entry');
   }
   const data={sources:sets.map(x=>x.info),levels:levels.map(x=>x[0]),rows,license:sets[0].license};
-  if(pages) data.grades=levels.flatMap(level=>level.slice(2));
+  if(pages) {
+    data.grades=levels.flatMap(level=>level.slice(2));
+    // A grade may occur only on a manufacturer variant.
+    data.gradeLevels=Object.fromEntries(data.grades.map(g=>[g,levelOf(g)]));
+  }
   return data;
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

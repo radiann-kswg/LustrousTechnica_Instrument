@@ -22,7 +22,7 @@ input::placeholder{color:#b0a397}
 .switch button,.pages button{min-height:44px;padding:0 18px;font-weight:bold}
 .switch [aria-pressed=true]{background:var(--lamp);color:var(--bg)}
 .line{margin:24px 0 10px;font-size:14px}.line span,.sub{font-size:12px}
-#levels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#levels{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .choice{text-align:left;padding:12px;color:var(--ink);min-width:0;border-top:2px solid var(--tone)}
 .choice[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,var(--bg))}
 .choice strong{display:flex;align-items:center;gap:9px;font-size:20px;color:var(--tone);margin-bottom:5px}
@@ -62,7 +62,7 @@ button:enabled:hover,tr:hover td,tr:hover th[scope]{background-color:#302720}
 .part:hover{text-decoration:underline}
 }
 @media(max-width:920px){
-#levels{grid-template-columns:repeat(3,1fr)}
+#levels{grid-template-columns:repeat(4,1fr)}
 .mast svg{width:28%}
 .bar{flex-direction:column;align-items:stretch}
 .switch button{flex:1}

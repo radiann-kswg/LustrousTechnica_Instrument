@@ -6,7 +6,16 @@ import {searchRows, sortRows, normalize} from './docs/ic/results.mjs';
 const data=JSON.parse(readFileSync(new URL('docs/ic/catalog.json',import.meta.url),'utf8'));
 assert.deepEqual(data.levels,levels.map(level=>level[0]));
 assert.deepEqual(data.grades,levels.flatMap(level=>level.slice(2)));
-assert.equal(new Set(data.grades).size,10);
+assert.equal(new Set(data.grades).size,11);
+assert.deepEqual(data.gradeLevels,Object.fromEntries(data.grades.map(g=>[g,levelOf(g)])));
+assert.equal(levelOf('LegendaryNerd(LU)'),5);
+assert.equal(levelOf('Archived(XU)'),6);
+assert.throws(()=>levelOf('XU'));
+const rare=[{r:''},{r:'Archived(XU)'},{r:'LegendaryNerd(LU)'}];
+for(const desc of [false,true]) {
+  assert.deepEqual(sortRows([...rare],'rarity',desc,data.grades).map(x=>x.r),
+    desc?['Archived(XU)','LegendaryNerd(LU)','']:['LegendaryNerd(LU)','Archived(XU)','']);
+}
 assert.equal(levelOf('ManiacRare(SSR)'),4);
 assert.equal(levelOf('Normal+'),1);
 assert.equal(levelOf(''),null);
@@ -19,7 +28,7 @@ assert(data.rows.every(x=>data.sources.some(src=>src.n===x.n) && /^\d\d_[a-z_]+$
 assert.deepEqual(data.rows,[...data.rows].sort(byFunction));
 const mixed=[{c:'02_a',d:'NAND',n:4000,p:'4011'},{c:'02_a',d:'NAND',n:7400,p:'74x00'},{c:'01_a',d:'ZZ',n:'VariousDIP',p:'LM1'}];
 assert.deepEqual(mixed.sort(byFunction).map(x=>x.p),['LM1','74x00','4011']);
-const matrix=[[31,119,211,217,149,16],[21,94,21,0,4,0]];
+const matrix=[[31,119,211,217,149,16,0],[21,94,21,0,4,0,0]];
 for(const [i,src] of data.sources.entries()){
   const subset=data.rows.filter(x=>x.n===src.n);
   const counts=levels.map((_,i)=>subset.filter(x=>x.level===i).length);
@@ -27,7 +36,12 @@ for(const [i,src] of data.sources.entries()){
   const missing=i<2?subset.filter(x=>x.structure!==true):[];
   console.log(src.n,src.rev.slice(0,10),counts,'structures',subset.filter(x=>x.structure).length,'/',subset.length);
   assert(subset.length>=[743,140,1591,50][i]);
-  assert(subset.filter(x=>x.structure).length>=[177,55,5,7][i],'Check structure paths');
+  if(src.n==='VariousDIP'){
+    // 62256 moved to the separate MemoryDIP master. Keep checking each remaining link.
+    for(const p of ['NE555','MC1488','MC1489','LM358','LM393','ULN2003A'])
+      assert(subset.some(x=>x.p===p && x.structure),'Missing VariousDIP structure: '+p);
+    assert(!subset.some(x=>x.p==='62256' && !x.structure));
+  } else assert(subset.filter(x=>x.structure).length>=[177,55,5][i],'Check structure paths');
   if(i<2 && process.argv.includes('--baseline')){
     assert.deepEqual(counts,matrix[i]);
     assert.equal(subset.length,[743,140][i]);
@@ -77,6 +91,7 @@ const published=[{Series:'7400',PartNumber:'74x00',Owned:[
   {MPN:'DEMO-N',Makers:['A','B'],ItemState:'private',SingleRoutes:['private']},
   {MPN:'OTHER',Makers:['未特定','UNKNOWN']}
 ]}];
+assert.equal(publicVariants(published,[{...sample,grade:'Archived(XU)'}]).get('7400:74x00')[0].grade,'Archived(XU)');
 const pair=[sample,{...sample,maker:'B',grade:'Rare'}];
 assert.deepEqual(publicVariants(published,pair).get('7400:74x00'),[
   {mpn:'DEMO-N',maker:'A',grade:'Normal+',source:sample.source},

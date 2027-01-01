@@ -11,7 +11,7 @@ function link(text,href,cls) {
   a.href=href;
   return a;
 }
-const tones=['#d2ccc5','#80db95','#83c1ff','#fadb69','#ff9959','#ff9ac4'];
+const tones=['#d2ccc5','#80db95','#83c1ff','#fadb69','#ff9959','#ff9ac4','#ff7878'];
 const base='https://github.com/radiann-kswg/';
 // Function categories of the masters (shared by all series); unknown codes fall back to the code itself.
 const categories={'01_buffers_inverters':'バッファ・インバータ','02_nand_and_gates':'NAND・AND ゲート','03_nor_or_gates':'NOR・OR ゲート',
@@ -29,7 +29,7 @@ function variantList(variants,open,gradeLevels){
     const item=el('div'), name=el('strong',mpn);
     name.append(el('span',maker,'sub'));
     const rating=el('span',grade,'rank');
-    rating.style.setProperty('--tone',tones[gradeLevels.get(grade)]||tones[0]);
+    rating.style.setProperty('--tone',tones[gradeLevels[grade]]||tones[0]);
     const ref=link('根拠',source);
     ref.rel='noreferrer';
     ref.setAttribute('aria-label',mpn+'（'+maker+'）の査定根拠');
@@ -57,13 +57,12 @@ function counterparts(row,at){
   }
   return box;
 }
-function start({rows,sources,levels,grades,license}) {
+function start({rows,sources,levels,grades,gradeLevels,license}) {
   const query=byId('q'), results=byId('results'), size=30;
   const sort=byId('sort'), direction=byId('direction');
   const params=new URLSearchParams(location.search);
   if(['number','rarity'].includes(params.get('sort'))) sort.value=params.get('sort');
   let descending=params.get('dir')==='desc';
-  const gradeLevels=new Map(rows.map(x=>[x.r,x.level]));
   const families=['',...sources.map(x=>String(x.n))];
   let family=families.includes(params.get('series'))?params.get('series'):'';
   let selected=levels.indexOf(params.get('rarity')), page=0;
@@ -93,7 +92,7 @@ function start({rows,sources,levels,grades,license}) {
     const b=makeButton('levels',null,()=>{selected=selected===i?-1:i;refresh()});
     b.className='choice';
     b.style.setProperty('--tone',tones[i]);
-    b.append(el('strong'),el('span',label.replace('/','/\u200b')));
+    b.append(el('strong'),el('span',label==='Archived'?'Archived (XU)':label.replace('/','/\u200b')));
     return b;
   });
   function move(step) {
@@ -196,6 +195,6 @@ function start({rows,sources,levels,grades,license}) {
   render();
   if(location.hash==='#results') results.scrollIntoView({block:'start'});
 }
-fetch('catalog.json?v=4').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
+fetch('catalog.json?v=5').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(start).catch(()=>{
   byId('count').textContent='図鑑を読み込めませんでした。ページを再読み込みしてください。';
 });

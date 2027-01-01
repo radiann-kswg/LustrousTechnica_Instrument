@@ -11,12 +11,18 @@ const mode=process.argv[2];
 assert(process.argv.length<=3 && [undefined,'--pilot','--apply','--test','--initial'].includes(mode));
 const write=mode==='--pilot'||mode==='--apply'||mode==='--initial';
 const quote=JSON.stringify;
+function checkOptions(options,rows){
+  const expected=levels.map(x=>x.slice(0,2));
+  if(options.length===levels.length){
+    assert(!rows.some(x=>x.r==='Archived(XU)'),'Add Archived to Project before syncing XU');
+    expected.pop();
+  }
+  assert.deepEqual(options.map(o=>[o.name,o.color]),[...expected,['Original','PURPLE']]);
+}
 function fields(){
   const p=project('fields(first:60){nodes{...on ProjectV2FieldCommon{id name dataType} ...on ProjectV2SingleSelectField{options{id name color}}}} views(first:50){nodes{number filter}}');
   const f=Object.fromEntries(p.fields.nodes.map(x=>[x.name,x]));
   assert(f.PartNumber.dataType==='TEXT' && f.Rarity.dataType==='SINGLE_SELECT');
-  // Original identifies in-house models. It is never a level in the public IC catalog.
-  assert.deepEqual(f.Rarity.options.map(o=>[o.name,o.color]),[...levels.map(x=>x.slice(0,2)),['Original','PURPLE']]);
   const views=new Map(p.views.nodes.map(v=>[v.number,v.filter]));
   // View numbers can have gaps after deletions; check every existing issue view.
   assert(views.has(7) && views.has(8),'Check issue views');
@@ -78,6 +84,15 @@ function inspect(expected){
 }
 
 function test(){
+  const options=[...levels,['Original','PURPLE']].map(([name,color])=>({name,color}));
+  const legacy=options.filter(x=>x.name!=='Archived');
+  const archived={p:'74x00',d:'test',level:6,r:'Archived(XU)',dir:'test'};
+  checkOptions(legacy,[]);
+  assert.throws(()=>checkOptions(legacy,[archived]));
+  checkOptions(options,[archived]);
+  assert.throws(()=>checkOptions(options.slice(0,-1),[]));
+  assert.throws(()=>checkOptions([...options,options[6]],[]));
+  assert.equal(card(archived,{n:7400,collection:'7400SeriesCollection'}).rank,'Archived');
   const target=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates'},{n:7400,collection:'7400SeriesCollection'});
   const structured=card({p:'74x00',d:'ゲート',level:0,r:'Commons',dir:'gates',structure:true},
     {n:7400,collection:'7400SeriesCollection',structures:'7400SeriesStructure',sub:'pinned'});
@@ -158,6 +173,7 @@ async function run(){
     return JSON.parse(execFileSync('gh',['api','--hostname','github.com',u.pathname+u.search],
       {encoding:'utf8',stdio:'pipe',maxBuffer:16777216}));
   });
+  checkOptions(f.Rarity.options,rows);
   const expected=new Map(rows.map(x=>[x.p,card(x,sources[x.p.startsWith('74x')?0:1])]));
   const pending=inspect(expected);
   if(!pending.length)return;
